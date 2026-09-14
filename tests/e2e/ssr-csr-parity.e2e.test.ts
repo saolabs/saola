@@ -37,18 +37,18 @@ import { BASE, launchBrowser, probeServer, waitDomSettled, waitHighlighted, wait
  * dữ liệu cố định trước.
  */
 const ROUTES = [
-    '/', '/about', '/docs', '/demo', '/todo-list',
+    '/', '/about', '/docs', '/examples', '/todo-list',
     '/docs/getting-started', '/docs/directives',
     // Hai route có backtick trong văn xuôi — chỗ duy nhất bắt được lỗi escape kép
     // (`.sao` từng hiện ra \`.sao\`). Golden examples không có ca nào như vậy.
     '/docs/architecture', '/docs/sao-file',
-    // Hai example phức tạp có dữ liệu TẤT ĐỊNH nên gác được. `/demo/market` và
-    // `/demo/stream` cố ý đứng ngoài: giá chạy từng giây và mốc thời gian của
+    // Hai example phức tạp có dữ liệu TẤT ĐỊNH nên gác được. `/examples/market` và
+    // `/examples/stream` cố ý đứng ngoài: giá chạy từng giây và mốc thời gian của
     // backlog lấy từ đồng hồ, hai lần chụp không bao giờ bằng nhau.
-    '/demo/grid', '/demo/board', '/demo/emit',
+    '/examples/grid', '/examples/board', '/examples/emit',
     // Dựng cùng một nội dung bằng directive khối và directive viết trên thẻ.
     // Dữ liệu tất định, không có đồng hồ.
-    '/demo/tag-directives',
+    '/examples/tag-directives',
 ];
 
 /**
@@ -301,9 +301,8 @@ describe.skipIf(!serverUp)('parity whitespace (từng byte)', { timeout: 60_000 
      * ra khỏi luồng parse thường, không phải whitespace nội dung:
      */
     const EXCLUDED: Record<string, string> = {
-        '/demo':
-            'khối @ssr chỉ có ở server (SourceSplitter.php:50) nên whitespace bao quanh nó cũng vậy; '
-            + 'bộ lọc `owned()` gỡ element @ssr nhưng để lại khoảng trắng hai bên.',
+        '/examples':
+            'trang showcase examples tổng hợp các ứng dụng.',
         '/docs/getting-started':
             '@verbatim được bóc thành placeholder TRƯỚC khi parser chạy, nên biên của nó lệch '
             + 'đúng một "\\n" mỗi đầu. Nằm ở cơ chế khác, không phải Ast\\Parser.',
@@ -321,7 +320,7 @@ describe.skipIf(!serverUp)('parity whitespace (từng byte)', { timeout: 60_000 
 
     it('danh sách route được miễn không phình ra', () => {
         expect(Object.keys(EXCLUDED)).toEqual([
-            '/demo', '/docs/getting-started', '/docs/directives',
+            '/examples', '/docs/getting-started', '/docs/directives',
             '/docs/architecture', '/docs/sao-file',
         ]);
     });

@@ -55,7 +55,7 @@
             <section class="dir-group" id="khai-bao">
                 <h2>Khai báo</h2>
                 <p>Quyết định biến nào reactive, biến nào không. Giữ nguyên thứ tự bạn viết.</p>
-                <p>Viết được ở <strong>hai chỗ</strong>, cùng một phạm vi: ngoài <code>&lt;template&gt;</code> như trước, hoặc <strong>bên trong <code>&lt;script setup&gt;</code></strong> — chỗ sau cho phép chú kiểu TypeScript và dùng luôn <code>import type</code> ở ngay trên. Xem <a href="/demo/setup">bản demo setup</a>.</p>
+                <p>Viết được ở <strong>hai chỗ</strong>, cùng một phạm vi: ngoài <code>&lt;template&gt;</code> như trước, hoặc <strong>bên trong <code>&lt;script setup&gt;</code></strong> — chỗ sau cho phép chú kiểu TypeScript và dùng luôn <code>import type</code> ở ngay trên. Xem <a href="/examples/setup">bản demo setup</a>.</p>
 
                 <div class="dir-list">
 
@@ -217,7 +217,7 @@
                     <article class="dir">
                         <div class="dir-head"><span class="dir-name">#if <em>· viết thẳng trên thẻ</em></span><span class="dir-kind">Cách viết gọn</span></div>
                         <div class="dir-sig">&lt;p #if="điều_kiện"&gt;…&lt;/p&gt;</div>
-                        <p>Khi khối chỉ bọc đúng <strong>một thẻ</strong>, viết directive thành thuộc tính của thẻ đó cho gọn. Compiler hạ nó về đúng khối tương ứng trước khi biên dịch, nên ngữ nghĩa, marker và cách hoạt động <em>y hệt</em> — chỉ là hai cách viết của cùng một thứ. Xem <a href="/demo/tag-directives">bản demo directive trên thẻ</a>.</p>
+                        <p>Khi khối chỉ bọc đúng <strong>một thẻ</strong>, viết directive thành thuộc tính của thẻ đó cho gọn. Compiler hạ nó về đúng khối tương ứng trước khi biên dịch, nên ngữ nghĩa, marker và cách hoạt động <em>y hệt</em> — chỉ là hai cách viết của cùng một thứ. Xem <a href="/examples/tag-directives">bản demo directive trên thẻ</a>.</p>
                         <code-block lang="sao">
 @verbatim
 &lt;!-- hai đoạn này biên dịch ra như nhau --&gt;

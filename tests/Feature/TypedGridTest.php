@@ -1,7 +1,7 @@
 <?php
 
 test('typed grid SSR renders rows and computed pagination without JavaScript', function () {
-    $response = $this->get('/demo/grid');
+    $response = $this->get('/examples/grid');
     $response->assertOk()->assertSee('3.800 gói');
     $html = preg_replace('/<!--[\s\S]*?-->/', '', $response->getContent());
     expect($html)->toMatch('/<button[^>]*disabled[^>]*>‹ Trước<\/button>/u');
@@ -11,7 +11,7 @@ test('typed grid SSR renders rows and computed pagination without JavaScript', f
 });
 
 test('typed grid empty search keeps both computed pagination controls disabled', function () {
-    $response = $this->get('/demo/grid?q=saola-no-such-package-xyz');
+    $response = $this->get('/examples/grid?q=saola-no-such-package-xyz');
     $response->assertOk()->assertSee('Không có gói nào khớp');
     $html = preg_replace('/<!--[\s\S]*?-->/', '', $response->getContent());
     expect($html)->toMatch('/<button[^>]*disabled[^>]*>‹ Trước<\/button>/u');

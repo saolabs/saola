@@ -80,7 +80,7 @@
     let source: EventSource | null = null;
 
     function started() {
-        source = new EventSource('/demo/stream/events');
+        source = new EventSource('/examples/stream/events');
         source.onmessage = (e) =&gt; setEvents([JSON.parse(e.data), ...events]);
     }
 
@@ -116,7 +116,7 @@
         const last = events.length > 0 ? events[0]['id'] : 1000;
         setConnection('đang nối…');
 
-        const source = new EventSource('/demo/stream/events?from=' + last);
+        const source = new EventSource('/examples/stream/events?from=' + last);
         _source = source;
 
         source.addEventListener('open', () => setConnection('đang nhận'));

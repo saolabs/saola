@@ -6,7 +6,7 @@ import path from 'node:path';
 const require = createRequire(import.meta.url);
 const ts = require(require.resolve('typescript', { paths: [require.resolve('@saolabs/client')] }));
 const root = path.resolve(__dirname, '../..');
-const view = path.join(root, 'resources/js/saola/web/views/modules/demo/setup.ts');
+const view = path.join(root, 'resources/js/saola/web/views/modules/examples/setup.ts');
 
 it('setup declarations preserve strict types, including a type imported from another file', () => {
     const config = ts.readConfigFile(path.join(root, 'tsconfig.setup.json'), ts.sys.readFile);

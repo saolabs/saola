@@ -9,22 +9,22 @@
                 <div @class([$__VIEW_ID__ . '-Bcontent111', 'docs-nav-inner'])>
                     <p @class([$__VIEW_ID__ . '-Bcontent1111', 'docs-nav-group'])>Examples / Ứng dụng thật</p>
                     <a @class([$__VIEW_ID__ . '-Bcontent1112']) @attr(['href' => '/examples'])>Tất cả ví dụ thực tế</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent1113']) @attr(['href' => '/demo/board'])>Kanban — Kéo thả</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent1114']) @attr(['href' => '/demo/grid'])>Bảng dữ liệu 3.800 dòng</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent1115']) @attr(['href' => '/demo/item-editor'])>Item Editor &amp; CRUD</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent1116']) @attr(['href' => '/demo/market'])>Biểu đồ giá Realtime</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent1117']) @attr(['href' => '/demo/stream'])>Luồng sự kiện SSE</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent1113']) @attr(['href' => '/examples/board'])>Kanban — Kéo thả</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent1114']) @attr(['href' => '/examples/grid'])>Bảng dữ liệu 3.800 dòng</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent1115']) @attr(['href' => '/examples/item-editor'])>Item Editor &amp; CRUD</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent1116']) @attr(['href' => '/examples/market'])>Biểu đồ giá Realtime</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent1117']) @attr(['href' => '/examples/stream'])>Luồng sự kiện SSE</a>
                     <a @class([$__VIEW_ID__ . '-Bcontent1118']) @attr(['href' => '/roster'])>Roster — Concurrent Sync</a>
                     <a @class([$__VIEW_ID__ . '-Bcontent1119']) @attr(['href' => '/todo-list'])>Todo — State &amp; PageCache</a>
 
                     <p @class([$__VIEW_ID__ . '-Bcontent111e10_', 'docs-nav-group'])>Minh họa Cú pháp &amp; Runtime</p>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e11_']) @attr(['href' => '/demo/setup'])>Setup typesafe</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e12_']) @attr(['href' => '/demo/declarations'])>Khai báo State &amp; Props</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e13_']) @attr(['href' => '/demo/tag-directives'])>Directive viết trên thẻ</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e14_']) @attr(['href' => '/demo/foreach'])>Danh sách &amp; reconciliation</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e15_']) @attr(['href' => '/demo/lifecycle'])>Vòng đời &amp; PageCache</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e16_']) @attr(['href' => '/demo/await'])>Nạp dữ liệu bất đồng bộ</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e17_']) @attr(['href' => '/demo/emit'])>Sự kiện con → cha</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e11_']) @attr(['href' => '/examples/setup'])>Setup typesafe</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e12_']) @attr(['href' => '/examples/declarations'])>Khai báo State &amp; Props</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e13_']) @attr(['href' => '/examples/tag-directives'])>Directive viết trên thẻ</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e14_']) @attr(['href' => '/examples/foreach'])>Danh sách &amp; reconciliation</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e15_']) @attr(['href' => '/examples/lifecycle'])>Vòng đời &amp; PageCache</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e16_']) @attr(['href' => '/examples/await'])>Nạp dữ liệu bất đồng bộ</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e17_']) @attr(['href' => '/examples/emit'])>Sự kiện con → cha</a>
 
                     <p @class([$__VIEW_ID__ . '-Bcontent111e18_', 'docs-nav-group'])>Tài liệu liên quan</p>
                     <a @class([$__VIEW_ID__ . '-Bcontent111e19_']) @attr(['href' => '/docs'])>Tài liệu Saola ↗</a>

@@ -1,9 +1,9 @@
 <?php
 
 test('setup declarations render through Laravel with context imports and assets', function () {
-    $response = $this->get('/demo/setup');
+    $response = $this->get('/examples/setup');
     $response->assertOk()->assertSee('Khai báo trong setup');
-    $response->assertSee('href="/demo/setup"', false)->assertSee('Setup typesafe');
+    $response->assertSee('href="/examples/setup"', false)->assertSee('Setup typesafe');
     $html = preg_replace('/<!--[\s\S]*?-->/', '', $response->getContent());
     expect($html)->toMatch('/id="setup-count"[^>]*>0<\/strong>/');
     expect($html)->toMatch('/id="setup-doubled"[^>]*>0<\/strong>/');
@@ -14,9 +14,12 @@ test('setup declarations render through Laravel with context imports and assets'
     expect($html)->not->toContain('@importView');
 });
 
-test('setup demo is listed on the demo overview', function () {
-    $this->get('/demo')
+test('setup demo is listed on the examples overview and legacy /demo redirects', function () {
+    $this->get('/examples')
         ->assertOk()
-        ->assertSee('href="/demo/setup"', false)
+        ->assertSee('href="/examples/setup"', false)
         ->assertSee('Setup typesafe');
+
+    $this->get('/demo')
+        ->assertRedirect('/examples');
 });

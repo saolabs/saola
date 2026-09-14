@@ -38,7 +38,7 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/grid">Mở ứng dụng Data Grid →</a>
+                            <a class="button button-primary" href="/examples/grid">Mở ứng dụng Data Grid →</a>
                         </div>
                     </article>
 
@@ -53,7 +53,7 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/item-editor">Mở Item Editor →</a>
+                            <a class="button button-primary" href="/examples/item-editor">Mở Item Editor →</a>
                         </div>
                     </article>
                 </div>
@@ -79,7 +79,7 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/board">Mở Bảng Kanban →</a>
+                            <a class="button button-primary" href="/examples/board">Mở Bảng Kanban →</a>
                         </div>
                     </article>
 
@@ -120,7 +120,7 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/market">Mở Thị Trường Realtime →</a>
+                            <a class="button button-primary" href="/examples/market">Mở Thị Trường Realtime →</a>
                         </div>
                     </article>
 
@@ -135,7 +135,7 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/stream">Mở Luồng Sự Kiện SSE →</a>
+                            <a class="button button-primary" href="/examples/stream">Mở Luồng Sự Kiện SSE →</a>
                         </div>
                     </article>
                 </div>
@@ -176,7 +176,108 @@
                             </div>
                         </div>
                         <div class="ex-card-footer">
-                            <a class="button button-primary" href="/demo/emit">Mở Demo Emit Sự Kiện →</a>
+                            <a class="button button-primary" href="/examples/emit">Mở Demo Emit Sự Kiện →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 5: Cú pháp View & Runtime --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">05 / CÚ PHÁP &amp; RUNTIME</span>
+                    <h2>Minh Họa Cú Pháp &amp; Vòng Đời Runtime</h2>
+                    <p>Các ví dụ cô đọng về script setup, khai báo typesafe, directive trên thẻ, reconciliation và nạp bất đồng bộ.</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">TypeScript &amp; Script Setup</span>
+                            <h3>Setup typesafe</h3>
+                            <p>Đặt props, state, computed và import view cạnh TypeScript trong <code>&lt;script setup&gt;</code> với kiểu dữ liệu chặt chẽ.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Đặc tính:</b> TypeScript setup</span>
+                                <span><b>Cú pháp:</b> &#64;props, &#64;state, &#64;computed</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/setup">Xem Setup typesafe →</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">Declarations &amp; Computed</span>
+                            <h3>Khai Báo State &amp; Props</h3>
+                            <p>Khai báo state, props và computed chuẩn TypeScript trong <code>&lt;script setup&gt;</code>, kèm các cú pháp tương đương.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Kỹ thuật:</b> Phẳng &amp; Object syntax</span>
+                                <span><b>Thành phần:</b> Counter component</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/declarations">Xem Khai báo State &amp; Props →</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">Tag Directives (#)</span>
+                            <h3>Directive Viết Trên Thẻ</h3>
+                            <p>#if, #foreach, #bind, #class, #attr... viết gọn trên chính thẻ HTML đơn. Compiler tự động hạ về cú pháp khối tương ứng.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Cú pháp:</b> #if, #foreach, #bind</span>
+                                <span><b>Cơ chế:</b> Tự động hạ về block directive</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/tag-directives">Xem Directive trên thẻ →</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">Reconciliation &amp; Keying</span>
+                            <h3>Danh Sách &amp; Reconciliation</h3>
+                            <p>Thêm, xoá, đảo thứ tự danh sách và kiểm tra bảo toàn DOM node qua cơ chế khóa &#64;key.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Kỹ thuật:</b> DOM reconciliation</span>
+                                <span><b>Tối ưu:</b> Tái dụng node chính xác</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/foreach">Xem Danh sách &amp; Reconciliation →</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">Lifecycle &amp; Cache</span>
+                            <h3>Vòng Đời &amp; PageCache</h3>
+                            <p>Theo dõi các hook mount, activate, deactivate, destroy của view khi điều hướng SPA và cách PageCache lưu giữ DOM.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Cơ chế:</b> Hook vòng đời</span>
+                                <span><b>Hiệu năng:</b> PageCache không reload</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/lifecycle">Xem Vòng đời &amp; PageCache →</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">Async Loading &amp; SSR/CSR</span>
+                            <h3>Nạp Dữ Liệu Bất Đồng Bộ</h3>
+                            <p>Cùng một URL trả HTML hoàn chỉnh cho trình duyệt (SSR) và JSON cho SPA fetch (CSR), hiển thị thời gian và nguồn sinh dữ liệu.</p>
+                            <div class="ex-card-specs">
+                                <span><b>Hỗ trợ:</b> &#64;await directive</span>
+                                <span><b>Thương lượng:</b> SSR Blade &amp; CSR Fetch</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="/examples/await">Xem Nạp Dữ Liệu Bất Đồng Bộ →</a>
                         </div>
                     </article>
                 </div>

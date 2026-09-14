@@ -23,7 +23,7 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('board', ['prefix' => '/demo/board', 'priority' => 5])
+        System::context('web')->module('board', ['prefix' => '/examples/board', 'priority' => 5])
             ->controller(BoardController::class)
             ->group(function ($module) {
                 $module->get('/', 'index')->name('index');

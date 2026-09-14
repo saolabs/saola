@@ -1,5 +1,5 @@
 /**
- * MarketStream — nguồn tick realtime cho /demo/market.
+ * MarketStream — nguồn tick realtime cho /examples/market.
  *
  * Ưu tiên WebSocket công khai của Binance; hỏng thì rơi sang bộ phát MÔ PHỎNG
  * chứ không để trang đứng im. Người xem luôn biết mình đang xem gì nhờ

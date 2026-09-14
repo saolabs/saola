@@ -31,7 +31,7 @@
         </label>
 
         <div @class([$__VIEW_ID__ . '-Bmain6', 'lab-toolbar'])>
-            <a @class([$__VIEW_ID__ . '-Bmain61', 'button', 'button-sm', 'button-primary']) @attr(['href' => '/demo/foreach'])>Rời trang (sang Danh sách)</a>
+            <a @class([$__VIEW_ID__ . '-Bmain61', 'button', 'button-sm', 'button-primary']) @attr(['href' => '/examples/foreach'])>Rời trang (sang Danh sách)</a>
             <button @class([$__VIEW_ID__ . '-Bmain62', 'button', 'button-sm'])>Quay lại bằng history.back()</button>
         </div>
 

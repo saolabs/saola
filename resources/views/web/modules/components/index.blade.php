@@ -386,10 +386,10 @@
                         <p @class([$__VIEW_ID__ . '-Bdoc21612'])>Ba fixture lớn hơn, mỗi cái tập trung vào một vấn đề thật.</p>
                     </div>
                     <div @class([$__VIEW_ID__ . '-Bdoc2162', 'ov-grid', 'ov-grid--3'])>
-                        <a @class([$__VIEW_ID__ . '-Bdoc21621', 'ov-card']) @attr(['href' => '/demo'])>
-                            <span @class([$__VIEW_ID__ . '-Bdoc216211'])>Cú pháp</span>
-                            <h3 @class([$__VIEW_ID__ . '-Bdoc216212'])>Interactive demo →</h3>
-                            <p @class([$__VIEW_ID__ . '-Bdoc216213'])>Chín nhóm cú pháp trong một trang, gồm cả phần chỉ chạy phía server.</p>
+                        <a @class([$__VIEW_ID__ . '-Bdoc21621', 'ov-card']) @attr(['href' => '/examples'])>
+                            <span @class([$__VIEW_ID__ . '-Bdoc216211'])>Ví dụ thực tế</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bdoc216212'])>Showcase &amp; Examples →</h3>
+                            <p @class([$__VIEW_ID__ . '-Bdoc216213'])>Các ứng dụng và kịch bản thực tế: Data Grid, Kanban, Modal CRUD, Realtime, SSE...</p>
                         </a>
                         <a @class([$__VIEW_ID__ . '-Bdoc21622', 'ov-card']) @attr(['href' => '/todo-list'])>
                             <span @class([$__VIEW_ID__ . '-Bdoc216221'])>Layout</span>

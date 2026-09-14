@@ -25,7 +25,7 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('tagdirectives', ['prefix' => '/demo/tag-directives', 'priority' => 5])
+        System::context('web')->module('tagdirectives', ['prefix' => '/examples/tag-directives', 'priority' => 5])
             ->controller(TagDirectivesController::class)
             ->group(function ($module) {
                 $module->get('/', 'index')->name('index');

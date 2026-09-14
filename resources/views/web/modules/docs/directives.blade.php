@@ -56,7 +56,7 @@
             <section @class([$__VIEW_ID__ . '-Bdoc23', 'dir-group']) @attr(['id' => 'khai-bao'])>
                 <h2 @class([$__VIEW_ID__ . '-Bdoc231'])>Khai báo</h2>
                 <p @class([$__VIEW_ID__ . '-Bdoc232'])>Quyết định biến nào reactive, biến nào không. Giữ nguyên thứ tự bạn viết.</p>
-                <p @class([$__VIEW_ID__ . '-Bdoc233'])>Viết được ở <strong @class([$__VIEW_ID__ . '-Bdoc2331'])>hai chỗ</strong>, cùng một phạm vi: ngoài <code @class([$__VIEW_ID__ . '-Bdoc2332'])>&lt;template&gt;</code> như trước, hoặc <strong @class([$__VIEW_ID__ . '-Bdoc2333'])>bên trong <code @class([$__VIEW_ID__ . '-Bdoc23331'])>&lt;script setup&gt;</code></strong> — chỗ sau cho phép chú kiểu TypeScript và dùng luôn <code @class([$__VIEW_ID__ . '-Bdoc2334'])>import type</code> ở ngay trên. Xem <a @class([$__VIEW_ID__ . '-Bdoc2335']) @attr(['href' => '/demo/setup'])>bản demo setup</a>.</p>
+                <p @class([$__VIEW_ID__ . '-Bdoc233'])>Viết được ở <strong @class([$__VIEW_ID__ . '-Bdoc2331'])>hai chỗ</strong>, cùng một phạm vi: ngoài <code @class([$__VIEW_ID__ . '-Bdoc2332'])>&lt;template&gt;</code> như trước, hoặc <strong @class([$__VIEW_ID__ . '-Bdoc2333'])>bên trong <code @class([$__VIEW_ID__ . '-Bdoc23331'])>&lt;script setup&gt;</code></strong> — chỗ sau cho phép chú kiểu TypeScript và dùng luôn <code @class([$__VIEW_ID__ . '-Bdoc2334'])>import type</code> ở ngay trên. Xem <a @class([$__VIEW_ID__ . '-Bdoc2335']) @attr(['href' => '/examples/setup'])>bản demo setup</a>.</p>
 
                 <div @class([$__VIEW_ID__ . '-Bdoc234', 'dir-list'])>
 
@@ -250,7 +250,7 @@
                     <article @class([$__VIEW_ID__ . '-Bdoc2531', 'dir'])>
                         <div @class([$__VIEW_ID__ . '-Bdoc25311', 'dir-head'])><span @class([$__VIEW_ID__ . '-Bdoc253111', 'dir-name'])>#if <em @class([$__VIEW_ID__ . '-Bdoc2531111'])>· viết thẳng trên thẻ</em></span><span @class([$__VIEW_ID__ . '-Bdoc253112', 'dir-kind'])>Cách viết gọn</span></div>
                         <div @class([$__VIEW_ID__ . '-Bdoc25312', 'dir-sig'])>&lt;p #if="điều_kiện"&gt;…&lt;/p&gt;</div>
-                        <p @class([$__VIEW_ID__ . '-Bdoc25313'])>Khi khối chỉ bọc đúng <strong @class([$__VIEW_ID__ . '-Bdoc253131'])>một thẻ</strong>, viết directive thành thuộc tính của thẻ đó cho gọn. Compiler hạ nó về đúng khối tương ứng trước khi biên dịch, nên ngữ nghĩa, marker và cách hoạt động <em @class([$__VIEW_ID__ . '-Bdoc253132'])>y hệt</em> — chỉ là hai cách viết của cùng một thứ. Xem <a @class([$__VIEW_ID__ . '-Bdoc253133']) @attr(['href' => '/demo/tag-directives'])>bản demo directive trên thẻ</a>.</p>
+                        <p @class([$__VIEW_ID__ . '-Bdoc25313'])>Khi khối chỉ bọc đúng <strong @class([$__VIEW_ID__ . '-Bdoc253131'])>một thẻ</strong>, viết directive thành thuộc tính của thẻ đó cho gọn. Compiler hạ nó về đúng khối tương ứng trước khi biên dịch, nên ngữ nghĩa, marker và cách hoạt động <em @class([$__VIEW_ID__ . '-Bdoc253132'])>y hệt</em> — chỉ là hai cách viết của cùng một thứ. Xem <a @class([$__VIEW_ID__ . '-Bdoc253133']) @attr(['href' => '/examples/tag-directives'])>bản demo directive trên thẻ</a>.</p>
                         @startMarker('component', 'Bdoc2531c1')
                         @exec($__env->startSection($__ONE_COMPONENT_REGISTRY__['code-block'].'_8'))
 @verbatim

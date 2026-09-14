@@ -6,22 +6,22 @@
                 <div class="docs-nav-inner">
                     <p class="docs-nav-group">Examples / Ứng dụng thật</p>
                     <a href="/examples">Tất cả ví dụ thực tế</a>
-                    <a href="/demo/board">Kanban — Kéo thả</a>
-                    <a href="/demo/grid">Bảng dữ liệu 3.800 dòng</a>
-                    <a href="/demo/item-editor">Item Editor &amp; CRUD</a>
-                    <a href="/demo/market">Biểu đồ giá Realtime</a>
-                    <a href="/demo/stream">Luồng sự kiện SSE</a>
+                    <a href="/examples/board">Kanban — Kéo thả</a>
+                    <a href="/examples/grid">Bảng dữ liệu 3.800 dòng</a>
+                    <a href="/examples/item-editor">Item Editor &amp; CRUD</a>
+                    <a href="/examples/market">Biểu đồ giá Realtime</a>
+                    <a href="/examples/stream">Luồng sự kiện SSE</a>
                     <a href="/roster">Roster — Concurrent Sync</a>
                     <a href="/todo-list">Todo — State &amp; PageCache</a>
 
                     <p class="docs-nav-group">Minh họa Cú pháp &amp; Runtime</p>
-                    <a href="/demo/setup">Setup typesafe</a>
-                    <a href="/demo/declarations">Khai báo State &amp; Props</a>
-                    <a href="/demo/tag-directives">Directive viết trên thẻ</a>
-                    <a href="/demo/foreach">Danh sách &amp; reconciliation</a>
-                    <a href="/demo/lifecycle">Vòng đời &amp; PageCache</a>
-                    <a href="/demo/await">Nạp dữ liệu bất đồng bộ</a>
-                    <a href="/demo/emit">Sự kiện con → cha</a>
+                    <a href="/examples/setup">Setup typesafe</a>
+                    <a href="/examples/declarations">Khai báo State &amp; Props</a>
+                    <a href="/examples/tag-directives">Directive viết trên thẻ</a>
+                    <a href="/examples/foreach">Danh sách &amp; reconciliation</a>
+                    <a href="/examples/lifecycle">Vòng đời &amp; PageCache</a>
+                    <a href="/examples/await">Nạp dữ liệu bất đồng bộ</a>
+                    <a href="/examples/emit">Sự kiện con → cha</a>
 
                     <p class="docs-nav-group">Tài liệu liên quan</p>
                     <a href="/docs">Tài liệu Saola ↗</a>

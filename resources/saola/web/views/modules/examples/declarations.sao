@@ -1,7 +1,7 @@
 @import('web.components.code-block')
-@import('web.modules.demo.counter-object' as counterobject)
-@import('web.modules.demo.counter-flat' as counterflat)
-@import('web.modules.demo.counter-quick' as counterquick)
+@import('web.modules.examples.counter-object' as counterobject)
+@import('web.modules.examples.counter-flat' as counterflat)
+@import('web.modules.examples.counter-quick' as counterquick)
 
 <script setup lang="ts">
     @states({step = 1}: {step: number})

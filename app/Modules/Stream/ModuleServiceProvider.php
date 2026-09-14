@@ -23,7 +23,7 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('stream', ['prefix' => '/demo/stream', 'priority' => 5])
+        System::context('web')->module('stream', ['prefix' => '/examples/stream', 'priority' => 5])
             ->controller(StreamController::class)
             ->group(function ($module) {
                 $module->get('/', 'index')->name('index');

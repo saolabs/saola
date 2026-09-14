@@ -1,7 +1,7 @@
 <?php
 
 test('item editor renders through Laravel SSR with initial users list and modal markup', function () {
-    $response = $this->get('/demo/item-editor');
+    $response = $this->get('/examples/item-editor');
     $response->assertOk();
     $response->assertSee('Modal Editor &amp; Quản lý Item.', false);
     $response->assertSee('Nguyễn Văn An');
@@ -14,7 +14,7 @@ test('item editor renders through Laravel SSR with initial users list and modal 
 });
 
 test('item editor json response returns users payload', function () {
-    $response = $this->getJson('/demo/item-editor', [
+    $response = $this->getJson('/examples/item-editor', [
         'X-Sao-Response' => 'json',
     ]);
 

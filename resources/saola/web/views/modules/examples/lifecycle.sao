@@ -34,7 +34,7 @@
         </label>
 
         <div class="lab-toolbar">
-            <a class="button button-sm button-primary" href="/demo/foreach">Rời trang (sang Danh sách)</a>
+            <a class="button button-sm button-primary" href="/examples/foreach">Rời trang (sang Danh sách)</a>
             <button class="button button-sm" @click(goBack())>Quay lại bằng history.back()</button>
         </div>
 

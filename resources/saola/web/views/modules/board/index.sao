@@ -154,7 +154,7 @@
         setBoard(moveLocally(board, dragId, column, index));
 
         await commit(
-            () => App.Http.post('/demo/board/move', { id: dragId, column, index }, options()),
+            () => App.Http.post('/examples/board/move', { id: dragId, column, index }, options()),
             snapshot,
         );
         setDragId(0);
@@ -197,7 +197,7 @@
         if (!title || busy) return;
 
         setNote('');
-        await commit(() => App.Http.post('/demo/board/card', { title }, options()), board);
+        await commit(() => App.Http.post('/examples/board/card', { title }, options()), board);
     }
 
     /**
@@ -219,7 +219,7 @@
 
         closeEditor();
         await commit(
-            () => App.Http.put('/demo/board/card/' + id, { title }, options()),
+            () => App.Http.put('/examples/board/card/' + id, { title }, options()),
             snapshot,
         );
     }
@@ -232,7 +232,7 @@
             cards: col['cards'].filter((card) => card['id'] !== id),
         })));
 
-        await commit(() => App.Http.delete('/demo/board/card/' + id, options()), snapshot);
+        await commit(() => App.Http.delete('/examples/board/card/' + id, options()), snapshot);
     }
 
     /** Gửi mutation; hỏng thì trả bảng về đúng ảnh chụp trước khi đổi. */

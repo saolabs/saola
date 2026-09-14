@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser } from 'playwright';
 import { BASE, collectErrors, launchBrowser, probeServer, waitHydrated } from './support';
 
-const serverUp = await probeServer('/demo/setup');
+const serverUp = await probeServer('/examples/setup');
 let browser: Browser;
 beforeAll(async () => { if (serverUp) browser = await launchBrowser(); });
 afterAll(async () => { await browser?.close(); });
@@ -15,12 +15,12 @@ describe.skipIf(!serverUp)('declarations inside setup', () => {
         try {
             // Docker bind mounts can miss Vite's file-change events. Request a
             // fresh transform of the generated fixture, still using the real server.
-            await page.route(/\/views\/modules\/demo\/setup\.[jt]s(?:\?.*)?$/, route => {
+            await page.route(/\/views\/modules\/examples\/setup\.[jt]s(?:\?.*)?$/, route => {
                 const url = new URL(route.request().url());
                 url.searchParams.set('setup-e2e', String(Date.now()));
                 return route.continue({ url: url.href });
             });
-            await page.goto(`${BASE}/demo/setup`);
+            await page.goto(`${BASE}/examples/setup`);
             await waitHydrated(page);
             await page.waitForSelector('.code-block code .token.keyword');
             expect(await page.locator('#setup-count').innerText()).toBe('0');

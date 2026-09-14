@@ -809,7 +809,7 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
 .ov-tag--brand { border-color: rgba(217,58,17,.25); background: var(--sky-soft); color: #b3300a; }
 .ov-tags--warn .ov-tag { border-color: rgba(217,58,17,.3); background: rgba(217,58,17,.06); color: #b3300a; }
 
-/* ── Khu /demo/* — shell hai cột, dùng lại nav của docs ─────────────────── */
+/* ── Khu /examples/* — shell hai cột, dùng lại nav của docs ─────────────────── */
 .lab-shell { padding: 40px var(--pad-shell) 80px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
 .lab-main { min-width: 0; }
 .lab-main h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -.02em; margin: 8px 0 16px; }
@@ -842,7 +842,7 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
 .lab-field span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .lab-field input { padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 
-/* Playground của /demo — style global chứ không <style scoped>: scoped chỉ được
+/* Playground của /examples — style global chứ không <style scoped>: scoped chỉ được
    inject lúc client hydrate nên phần trên màn hình đầu sẽ nhấp nháy một nhịp. */
 .lab-index { display: grid; gap: 12px; margin: 28px 0 8px; }
 .lab-index a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s ease, transform .2s ease; }
@@ -879,7 +879,7 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
 .sample-list li.is-enabled { background: var(--sky-soft); color: var(--river); font-weight: 600; }
 .runtime-result { padding: 8px 10px; border-radius: 6px; background: var(--mist); font-size: 13px; }
 
-/* /demo/await */
+/* /examples/await */
 .await-demo-meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
 .await-demo-meta strong { color: var(--text); }
 .await-demo-stats { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

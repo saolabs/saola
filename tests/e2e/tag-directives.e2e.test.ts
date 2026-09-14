@@ -2,7 +2,7 @@
 /**
  * Directive viết trên thẻ, trên trình duyệt thật.
  *
- * Trang `/demo/tag-directives` dựng CÙNG một nội dung bằng hai mặt chữ — cột
+ * Trang `/examples/tag-directives` dựng CÙNG một nội dung bằng hai mặt chữ — cột
  * `#viaBlock` dùng directive khối (`@if`…`@endif`), cột `#viaTag` dùng
  * directive viết trên thẻ (`#if="..."`). Compiler hạ cái sau về cái trước, nên
  * hai cột phải cho CÙNG kết quả ở mọi trạng thái. Lệch là đỏ, không cần biết
@@ -14,7 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import { BASE, launchBrowser, openHydrated, probeServer, waitDomSettled } from './support';
 
-const serverUp = await probeServer('/demo/tag-directives');
+const serverUp = await probeServer('/examples/tag-directives');
 
 /** Chữ nhìn thấy được của một cột, đã chuẩn hoá khoảng trắng. */
 async function readColumn(page: any, scope: string): Promise<string> {
@@ -34,11 +34,11 @@ async function bothColumns(page: any): Promise<[string, string]> {
     return [await readColumn(page, 'viaBlock'), await readColumn(page, 'viaTag')];
 }
 
-describe.skipIf(!serverUp)(`directive viết trên thẻ @ ${BASE}/demo/tag-directives`, () => {
+describe.skipIf(!serverUp)(`directive viết trên thẻ @ ${BASE}/examples/tag-directives`, () => {
     it('hai mặt chữ cho cùng kết quả ở mọi trạng thái', { timeout: 40_000 }, async () => {
         const browser = await launchBrowser();
         try {
-            const { page, errors } = await openHydrated(browser, '/demo/tag-directives');
+            const { page, errors } = await openHydrated(browser, '/examples/tag-directives');
 
             // Trạng thái ban đầu đến từ SSR rồi được hydrate.
             const [block0, tag0] = await bothColumns(page);

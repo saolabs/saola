@@ -1,5 +1,5 @@
 @addCssLink('/static/saola/declarations.css')
-@exec($__ONE_COMPONENT_REGISTRY__ = ['code-block' => 'web.components.code-block', 'counterobject' => 'web.modules.demo.counter-object', 'counterflat' => 'web.modules.demo.counter-flat', 'counterquick' => 'web.modules.demo.counter-quick']) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
+@exec($__ONE_COMPONENT_REGISTRY__ = ['code-block' => 'web.components.code-block', 'counterobject' => 'web.modules.examples.counter-object', 'counterflat' => 'web.modules.examples.counter-flat', 'counterquick' => 'web.modules.examples.counter-quick']) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
 
 @useState($step, 1)
 @extends($__layout__ . 'lab')
@@ -37,7 +37,7 @@
                     <span @class([$__VIEW_ID__ . '-Bmain4211', 'badge-recommended'])>★ Chuẩn khuyến nghị</span>
                 </header>
                 @startMarker('component', 'Bmain42c1')
-                @include('web.modules.demo.counter-object', ['step' => $step, 'label' => "Bộ đếm Counter"])
+                @include('web.modules.examples.counter-object', ['step' => $step, 'label' => "Bộ đếm Counter"])
                 @endMarker('component', 'Bmain42c1')
                 <p @class([$__VIEW_ID__ . '-Bmain422', 'dc-col__note'])>Khai báo chuẩn TypeScript trong <code @class([$__VIEW_ID__ . '-Bmain4221'])>&lt;script setup lang="ts"&gt;</code>: IDE kiểm tra kiểu tĩnh, báo lỗi ngay khi gõ nhầm.</p>
 
@@ -101,7 +101,7 @@
                         <span @class([$__VIEW_ID__ . '-Bmain52111', 'badge-alt'])>Cú pháp phẳng</span>
                     </header>
                     @startMarker('component', 'Bmain521c1')
-                    @include('web.modules.demo.counter-flat', ['step' => $step, 'label' => "Khai báo phẳng"])
+                    @include('web.modules.examples.counter-flat', ['step' => $step, 'label' => "Khai báo phẳng"])
                     @endMarker('component', 'Bmain521c1')
                     <p @class([$__VIEW_ID__ . '-Bmain5212', 'dc-col__note'])>Kiểu và mặc định khai báo trên từng biến. Thích hợp khi component chỉ có 1–2 state đơn giản.</p>
 
@@ -149,7 +149,7 @@
                         <span @class([$__VIEW_ID__ . '-Bmain52211', 'badge-alt'])>Cú pháp rút gọn</span>
                     </header>
                     @startMarker('component', 'Bmain522c1')
-                    @include('web.modules.demo.counter-quick', ['step' => $step, 'label' => "Gõ nhanh ngoài script"])
+                    @include('web.modules.examples.counter-quick', ['step' => $step, 'label' => "Gõ nhanh ngoài script"])
                     @endMarker('component', 'Bmain522c1')
                     <p @class([$__VIEW_ID__ . '-Bmain5222', 'dc-col__note'])>Khai báo dạng object ngoài thẻ <code @class([$__VIEW_ID__ . '-Bmain52221'])>&lt;script&gt;</code>. Tiện gõ nhanh khi làm prototype không cần định kiểu.</p>
 

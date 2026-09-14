@@ -249,7 +249,7 @@
                 <div @class([$__VIEW_ID__ . '-Bdoc2e32_1'])>
                     <strong @class([$__VIEW_ID__ . '-Bdoc2e32_11'])>Demo Directive viết trên thẻ:</strong> Trải nghiệm bộ nút chuyển đổi <code @class([$__VIEW_ID__ . '-Bdoc2e32_12'])>mode = a | b | x</code>, lặp bảng dữ liệu và xem cấu trúc mã nguồn đối đầu giữa cú pháp <code @class([$__VIEW_ID__ . '-Bdoc2e32_13'])>&#64;</code> và <code @class([$__VIEW_ID__ . '-Bdoc2e32_14'])>#</code>.
                 </div>
-                <a @class([$__VIEW_ID__ . '-Bdoc2e32_2', 'button', 'button-primary']) @attr(['href' => '/demo/tag-directives', 'style' => 'white-space: nowrap;'])>Mở Demo tương tác ↗</a>
+                <a @class([$__VIEW_ID__ . '-Bdoc2e32_2', 'button', 'button-primary']) @attr(['href' => '/examples/tag-directives', 'style' => 'white-space: nowrap;'])>Mở Demo tương tác ↗</a>
             </div>
         </div>
 

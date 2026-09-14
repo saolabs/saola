@@ -22,7 +22,7 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('grid', ['prefix' => '/demo/grid', 'priority' => 5])
+        System::context('web')->module('grid', ['prefix' => '/examples/grid', 'priority' => 5])
             ->controller(GridController::class)
             ->group(function ($module) {
                 $module->get('/', 'index')->name('index');

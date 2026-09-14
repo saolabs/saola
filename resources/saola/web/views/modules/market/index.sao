@@ -204,7 +204,7 @@
 
         if (!initial || initial.length === 0) {
             try {
-                const response = await App.Http.get('/demo/market?symbol=' + activeSymbol, null, requestOptions());
+                const response = await App.Http.get('/examples/market?symbol=' + activeSymbol, null, requestOptions());
                 const data = response.data.data;
                 initial = data.candles;
                 setBids(data.book.bids);
@@ -291,7 +291,7 @@
         teardown();
 
         try {
-            const response = await App.Http.get('/demo/market?symbol=' + code, null, requestOptions());
+            const response = await App.Http.get('/examples/market?symbol=' + code, null, requestOptions());
             const data = response.data.data;
 
             setActiveSymbol(data.symbol);

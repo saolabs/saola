@@ -37,7 +37,7 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain21212', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain212121', 'button', 'button-primary']) @attr(['href' => '/demo/grid'])>Mở ứng dụng Data Grid →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain212121', 'button', 'button-primary']) @attr(['href' => '/examples/grid'])>Mở ứng dụng Data Grid →</a>
                         </div>
                     </article>
 
@@ -52,7 +52,7 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain21222', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain212221', 'button', 'button-primary']) @attr(['href' => '/demo/item-editor'])>Mở Item Editor →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain212221', 'button', 'button-primary']) @attr(['href' => '/examples/item-editor'])>Mở Item Editor →</a>
                         </div>
                     </article>
                 </div>
@@ -78,7 +78,7 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain22212', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain222121', 'button', 'button-primary']) @attr(['href' => '/demo/board'])>Mở Bảng Kanban →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain222121', 'button', 'button-primary']) @attr(['href' => '/examples/board'])>Mở Bảng Kanban →</a>
                         </div>
                     </article>
 
@@ -119,7 +119,7 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain23212', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain232121', 'button', 'button-primary']) @attr(['href' => '/demo/market'])>Mở Thị Trường Realtime →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain232121', 'button', 'button-primary']) @attr(['href' => '/examples/market'])>Mở Thị Trường Realtime →</a>
                         </div>
                     </article>
 
@@ -134,7 +134,7 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain23222', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain232221', 'button', 'button-primary']) @attr(['href' => '/demo/stream'])>Mở Luồng Sự Kiện SSE →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain232221', 'button', 'button-primary']) @attr(['href' => '/examples/stream'])>Mở Luồng Sự Kiện SSE →</a>
                         </div>
                     </article>
                 </div>
@@ -175,7 +175,108 @@
                             </div>
                         </div>
                         <div @class([$__VIEW_ID__ . '-Bmain24222', 'ex-card-footer'])>
-                            <a @class([$__VIEW_ID__ . '-Bmain242221', 'button', 'button-primary']) @attr(['href' => '/demo/emit'])>Mở Demo Emit Sự Kiện →</a>
+                            <a @class([$__VIEW_ID__ . '-Bmain242221', 'button', 'button-primary']) @attr(['href' => '/examples/emit'])>Mở Demo Emit Sự Kiện →</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 5: Cú pháp View & Runtime --}}
+            <section @class([$__VIEW_ID__ . '-Bmain25', 'ex-group'])>
+                <div @class([$__VIEW_ID__ . '-Bmain251', 'ex-group-header'])>
+                    <span @class([$__VIEW_ID__ . '-Bmain2511', 'ex-badge'])>05 / CÚ PHÁP &amp; RUNTIME</span>
+                    <h2 @class([$__VIEW_ID__ . '-Bmain2512'])>Minh Họa Cú Pháp &amp; Vòng Đời Runtime</h2>
+                    <p @class([$__VIEW_ID__ . '-Bmain2513'])>Các ví dụ cô đọng về script setup, khai báo typesafe, directive trên thẻ, reconciliation và nạp bất đồng bộ.</p>
+                </div>
+
+                <div @class([$__VIEW_ID__ . '-Bmain252', 'ex-cards-grid'])>
+                    <article @class([$__VIEW_ID__ . '-Bmain2521', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25211', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252111', 'ex-tag'])>TypeScript &amp; Script Setup</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252112'])>Setup typesafe</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252113'])>Đặt props, state, computed và import view cạnh TypeScript trong <code @class([$__VIEW_ID__ . '-Bmain2521131'])>&lt;script setup&gt;</code> với kiểu dữ liệu chặt chẽ.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252114', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2521141'])><b @class([$__VIEW_ID__ . '-Bmain25211411'])>Đặc tính:</b> TypeScript setup</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2521142'])><b @class([$__VIEW_ID__ . '-Bmain25211421'])>Cú pháp:</b> &#64;props, &#64;state, &#64;computed</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25212', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252121', 'button', 'button-primary']) @attr(['href' => '/examples/setup'])>Xem Setup typesafe →</a>
+                        </div>
+                    </article>
+
+                    <article @class([$__VIEW_ID__ . '-Bmain2522', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25221', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252211', 'ex-tag'])>Declarations &amp; Computed</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252212'])>Khai Báo State &amp; Props</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252213'])>Khai báo state, props và computed chuẩn TypeScript trong <code @class([$__VIEW_ID__ . '-Bmain2522131'])>&lt;script setup&gt;</code>, kèm các cú pháp tương đương.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252214', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2522141'])><b @class([$__VIEW_ID__ . '-Bmain25221411'])>Kỹ thuật:</b> Phẳng &amp; Object syntax</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2522142'])><b @class([$__VIEW_ID__ . '-Bmain25221421'])>Thành phần:</b> Counter component</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25222', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252221', 'button', 'button-primary']) @attr(['href' => '/examples/declarations'])>Xem Khai báo State &amp; Props →</a>
+                        </div>
+                    </article>
+
+                    <article @class([$__VIEW_ID__ . '-Bmain2523', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25231', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252311', 'ex-tag'])>Tag Directives (#)</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252312'])>Directive Viết Trên Thẻ</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252313'])>#if, #foreach, #bind, #class, #attr... viết gọn trên chính thẻ HTML đơn. Compiler tự động hạ về cú pháp khối tương ứng.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252314', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2523141'])><b @class([$__VIEW_ID__ . '-Bmain25231411'])>Cú pháp:</b> #if, #foreach, #bind</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2523142'])><b @class([$__VIEW_ID__ . '-Bmain25231421'])>Cơ chế:</b> Tự động hạ về block directive</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25232', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252321', 'button', 'button-primary']) @attr(['href' => '/examples/tag-directives'])>Xem Directive trên thẻ →</a>
+                        </div>
+                    </article>
+
+                    <article @class([$__VIEW_ID__ . '-Bmain2524', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25241', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252411', 'ex-tag'])>Reconciliation &amp; Keying</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252412'])>Danh Sách &amp; Reconciliation</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252413'])>Thêm, xoá, đảo thứ tự danh sách và kiểm tra bảo toàn DOM node qua cơ chế khóa &#64;key.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252414', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2524141'])><b @class([$__VIEW_ID__ . '-Bmain25241411'])>Kỹ thuật:</b> DOM reconciliation</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2524142'])><b @class([$__VIEW_ID__ . '-Bmain25241421'])>Tối ưu:</b> Tái dụng node chính xác</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25242', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252421', 'button', 'button-primary']) @attr(['href' => '/examples/foreach'])>Xem Danh sách &amp; Reconciliation →</a>
+                        </div>
+                    </article>
+
+                    <article @class([$__VIEW_ID__ . '-Bmain2525', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25251', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252511', 'ex-tag'])>Lifecycle &amp; Cache</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252512'])>Vòng Đời &amp; PageCache</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252513'])>Theo dõi các hook mount, activate, deactivate, destroy của view khi điều hướng SPA và cách PageCache lưu giữ DOM.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252514', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2525141'])><b @class([$__VIEW_ID__ . '-Bmain25251411'])>Cơ chế:</b> Hook vòng đời</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2525142'])><b @class([$__VIEW_ID__ . '-Bmain25251421'])>Hiệu năng:</b> PageCache không reload</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25252', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252521', 'button', 'button-primary']) @attr(['href' => '/examples/lifecycle'])>Xem Vòng đời &amp; PageCache →</a>
+                        </div>
+                    </article>
+
+                    <article @class([$__VIEW_ID__ . '-Bmain2526', 'ex-card'])>
+                        <div @class([$__VIEW_ID__ . '-Bmain25261', 'ex-card-body'])>
+                            <span @class([$__VIEW_ID__ . '-Bmain252611', 'ex-tag'])>Async Loading &amp; SSR/CSR</span>
+                            <h3 @class([$__VIEW_ID__ . '-Bmain252612'])>Nạp Dữ Liệu Bất Đồng Bộ</h3>
+                            <p @class([$__VIEW_ID__ . '-Bmain252613'])>Cùng một URL trả HTML hoàn chỉnh cho trình duyệt (SSR) và JSON cho SPA fetch (CSR), hiển thị thời gian và nguồn sinh dữ liệu.</p>
+                            <div @class([$__VIEW_ID__ . '-Bmain252614', 'ex-card-specs'])>
+                                <span @class([$__VIEW_ID__ . '-Bmain2526141'])><b @class([$__VIEW_ID__ . '-Bmain25261411'])>Hỗ trợ:</b> &#64;await directive</span>
+                                <span @class([$__VIEW_ID__ . '-Bmain2526142'])><b @class([$__VIEW_ID__ . '-Bmain25261421'])>Thương lượng:</b> SSR Blade &amp; CSR Fetch</span>
+                            </div>
+                        </div>
+                        <div @class([$__VIEW_ID__ . '-Bmain25262', 'ex-card-footer'])>
+                            <a @class([$__VIEW_ID__ . '-Bmain252621', 'button', 'button-primary']) @attr(['href' => '/examples/await'])>Xem Nạp Dữ Liệu Bất Đồng Bộ →</a>
                         </div>
                     </article>
                 </div>

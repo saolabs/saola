@@ -77,7 +77,7 @@
     let source: EventSource | null = null;
 
     function started() {
-        source = new EventSource('/demo/stream/events');
+        source = new EventSource('/examples/stream/events');
         source.onmessage = (e) =&gt; setEvents([JSON.parse(e.data), ...events]);
     }
 

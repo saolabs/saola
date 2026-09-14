@@ -2,15 +2,15 @@
 import { expect, it } from 'vitest';
 import { BASE, launchBrowser, openHydrated, probeServer, waitHydrated } from './support';
 
-const serverUp = await probeServer('/demo/board');
+const serverUp = await probeServer('/examples/board');
 
 it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', { timeout: 30_000 }, async () => {
     const browser = await launchBrowser();
-    const { page, errors } = await openHydrated(browser, '/demo/board');
+    const { page, errors } = await openHydrated(browser, '/examples/board');
     const title = `Board delete regression ${Date.now()}`;
     let id: number | undefined;
     try {
-        const created = page.waitForResponse(r => r.url().endsWith('/demo/board/card') && r.request().method() === 'POST');
+        const created = page.waitForResponse(r => r.url().endsWith('/examples/board/card') && r.request().method() === 'POST');
         await page.getByLabel('Tiêu đề thẻ mới').fill(title);
         await page.locator('.kb-new button').click();
         const response = await created;
@@ -19,7 +19,7 @@ it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', 
         id = columns.flatMap((col: any) => col.cards).find((card: any) => card.title === title).id;
         const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
         expect(token).toBeTruthy();
-        const deleted = page.waitForResponse(r => r.url().endsWith(`/demo/board/card/${id}`) && r.request().method() === 'DELETE');
+        const deleted = page.waitForResponse(r => r.url().endsWith(`/examples/board/card/${id}`) && r.request().method() === 'DELETE');
         await page.locator('.kb-card').filter({ hasText: title }).getByRole('button', { name: 'Xoá', exact: true }).click();
         const removed = await deleted;
         expect(removed.request().headers()['x-sao-response']).toBe('json');
@@ -32,7 +32,7 @@ it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', 
     } finally {
         if (id !== undefined) {
             const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
-            await page.request.delete(`${BASE}/demo/board/card/${id}`, { headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token || '' } });
+            await page.request.delete(`${BASE}/examples/board/card/${id}`, { headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token || '' } });
         }
         await browser.close();
     }

@@ -2,14 +2,14 @@
 /**
  * Sự kiện con → cha, trên trình duyệt thật.
  *
- * Trang `/demo/emit` dựng CÙNG một view con bằng hai mặt chữ — thẻ component và
+ * Trang `/examples/emit` dựng CÙNG một view con bằng hai mặt chữ — thẻ component và
  * `@include` với khoá `on$`. Bài này chạy đúng một kịch bản trên từng cột rồi
  * SO HAI KẾT QUẢ: hai cách viết mà lệch nhau thì đỏ, không cần biết vì sao.
  */
 import { describe, expect, it } from 'vitest';
 import { BASE, launchBrowser, openHydrated, probeServer } from './support';
 
-const serverUp = await probeServer('/demo/emit');
+const serverUp = await probeServer('/examples/emit');
 
 /** Bấm hết một lượt trong một cột rồi đọc toàn bộ readout của cha. */
 async function runColumn(page: any, scope: string) {
@@ -43,12 +43,12 @@ async function runColumn(page: any, scope: string) {
     });
 }
 
-describe.skipIf(!serverUp)(`sự kiện con → cha @ ${BASE}/demo/emit`, () => {
+describe.skipIf(!serverUp)(`sự kiện con → cha @ ${BASE}/examples/emit`, () => {
     it('mọi dạng handler chạy đúng; ba cột — kể cả qua tầng trung gian — cho CÙNG kết quả', { timeout: 40_000 }, async () => {
         const browser = await launchBrowser();
         try {
             const viaTag = await (async () => {
-                const { page, errors } = await openHydrated(browser, '/demo/emit');
+                const { page, errors } = await openHydrated(browser, '/examples/emit');
                 const result = await runColumn(page, 'viaTag');
                 expect(errors, 'lỗi console ở cột thẻ').toEqual([]);
                 await page.context().close();
@@ -75,7 +75,7 @@ describe.skipIf(!serverUp)(`sự kiện con → cha @ ${BASE}/demo/emit`, () => 
             });
 
             for (const scope of ['viaInclude', 'viaGrandchild']) {
-                const { page, errors } = await openHydrated(browser, '/demo/emit');
+                const { page, errors } = await openHydrated(browser, '/examples/emit');
                 const result = await runColumn(page, scope);
                 expect(errors, `lỗi console ở cột ${scope}`).toEqual([]);
                 // viaGrandchild đi qua MỘT tầng trung gian chỉ chuyển tiếp

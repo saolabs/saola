@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Throwable;
 
 /**
- * Nguồn dữ liệu cho trang /demo/market.
+ * Nguồn dữ liệu cho trang /examples/market.
  *
  * Dữ liệu THẬT lấy từ Binance REST công khai (không cần khoá). Mất mạng, bị
  * chặn rate, hay Binance đổi shape → tự rơi sang feed MÔ PHỎNG tất định thay vì

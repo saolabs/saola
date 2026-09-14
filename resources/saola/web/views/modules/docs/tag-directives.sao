@@ -225,7 +225,7 @@
                 <div>
                     <strong>Demo Directive viết trên thẻ:</strong> Trải nghiệm bộ nút chuyển đổi <code>mode = a | b | x</code>, lặp bảng dữ liệu và xem cấu trúc mã nguồn đối đầu giữa cú pháp <code>&#64;</code> và <code>#</code>.
                 </div>
-                <a href="/demo/tag-directives" class="button button-primary" style="white-space: nowrap;">Mở Demo tương tác ↗</a>
+                <a href="/examples/tag-directives" class="button button-primary" style="white-space: nowrap;">Mở Demo tương tác ↗</a>
             </div>
         </div>
 

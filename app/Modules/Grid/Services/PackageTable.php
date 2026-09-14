@@ -3,7 +3,7 @@
 namespace App\Modules\Grid\Services;
 
 /**
- * Bộ dữ liệu TẤT ĐỊNH cho /demo/grid — không cần database.
+ * Bộ dữ liệu TẤT ĐỊNH cho /examples/grid — không cần database.
  *
  * Sinh bằng LCG có seed cố định nên mọi máy, mọi request đều ra đúng một bảng.
  * Nhờ vậy SSR và CSR khớp nhau và trang đưa được vào cổng parity SSR↔CSR.

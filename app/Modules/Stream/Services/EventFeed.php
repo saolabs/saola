@@ -3,7 +3,7 @@
 namespace App\Modules\Stream\Services;
 
 /**
- * Nguồn sự kiện cho /demo/stream.
+ * Nguồn sự kiện cho /examples/stream.
  *
  * Không có message broker: sự kiện được sinh tại chỗ từ một bộ đếm có seed, đủ
  * để demo mà không kéo theo hạ tầng. Mỗi sự kiện mang `id` tăng dần — client

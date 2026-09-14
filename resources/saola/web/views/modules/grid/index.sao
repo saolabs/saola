@@ -205,7 +205,7 @@
         setFailed('');
 
         try {
-            const url = '/demo/grid?q=' + encodeURIComponent(params.q)
+            const url = '/examples/grid?q=' + encodeURIComponent(params.q)
                 + '&status=' + encodeURIComponent(params.status)
                 + '&sort=' + params.sort + '&dir=' + params.dir + '&page=' + params.page;
 

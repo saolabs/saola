@@ -381,10 +381,10 @@
                         <p>Ba fixture lớn hơn, mỗi cái tập trung vào một vấn đề thật.</p>
                     </div>
                     <div class="ov-grid ov-grid--3">
-                        <a class="ov-card" href="/demo">
-                            <span>Cú pháp</span>
-                            <h3>Interactive demo →</h3>
-                            <p>Chín nhóm cú pháp trong một trang, gồm cả phần chỉ chạy phía server.</p>
+                        <a class="ov-card" href="/examples">
+                            <span>Ví dụ thực tế</span>
+                            <h3>Showcase &amp; Examples →</h3>
+                            <p>Các ứng dụng và kịch bản thực tế: Data Grid, Kanban, Modal CRUD, Realtime, SSE...</p>
                         </a>
                         <a class="ov-card" href="/todo-list">
                             <span>Layout</span>
