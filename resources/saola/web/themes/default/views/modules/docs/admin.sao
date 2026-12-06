@@ -1,0 +1,127 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.admin.meta.title'))
+    @section('meta:description', trans('docs.admin.meta.description'))
+    @section('meta:keywords', trans('docs.admin.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>04</span> {{ trans('docs.admin.hero.kicker') }}</p>
+                <h1>{{ trans('docs.admin.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.admin.hero.desc') !!}</p>
+                <dl>
+                    <div><dt>Composer</dt><dd>{{ trans('docs.admin.hero.composer_pkg') }}</dd></div>
+                    <div><dt>Frontend</dt><dd>{{ trans('docs.admin.hero.frontend_style') }}</dd></div>
+                    <div><dt>Protocol</dt><dd>{{ trans('docs.admin.hero.protocol') }}</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <div class="ov-note">
+                {!! trans('docs.admin.demo_note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.admin.s1_kicker') }}</span> {{ trans('docs.admin.s1_sub') }}</p>
+            <h2>{{ trans('docs.admin.s1_title') }}</h2>
+            <p>{!! trans('docs.admin.s1_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>app/Modules/User/ModuleServiceProvider.php</b></div>
+                <pre><code class="language-php">use Saola\Core\System;
+
+// Module registration for User
+System::context('admin')->module('users', ['prefix' => '/users', 'priority' => 10])
+    ->menu([
+        'label' => 'Users',
+        'icon'  => 'users',
+        'route' => 'admin.users.index',
+    ])
+    ->list([
+        'columns' => [
+            'id'    => ['label' => 'ID', 'sortable' => true],
+            'name'  => ['label' => 'Name', 'searchable' => true],
+            'email' => ['label' => 'Email', 'searchable' => true],
+        ],
+    ])
+    ->form([
+        'fields' => [
+            'name'  => ['type' => 'text', 'label' => 'Name', 'required' => true],
+            'email' => ['type' => 'email', 'label' => 'Email', 'required' => true],
+        ],
+    ]);</code></pre>
+            </div>
+
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Theme 01</span>
+                    <h3>{{ trans('docs.admin.theme1_title') }}</h3>
+                    <p>{{ trans('docs.admin.theme1_desc') }}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Theme 02</span>
+                    <h3>{{ trans('docs.admin.theme2_title') }}</h3>
+                    <p>{{ trans('docs.admin.theme2_desc') }}</p>
+                </div>
+            </div>
+
+            <p>{{ trans('docs.admin.cli_title') }}</p>
+            <div class="code-window">
+                <div class="window-bar"><span>BASH</span><b>Terminal</b></div>
+                <pre><code class="language-bash"># Dry run publish check
+php artisan admin:publish --dry-run
+
+# Publish admin frontend sources into resources/saola/admin
+php artisan admin:publish
+
+# Verify admin configuration, permissions and directories
+php artisan admin:doctor
+
+# Build admin context bundle
+npm run build:admin</code></pre>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.admin.s3_kicker') }}</span> {{ trans('docs.admin.s3_sub') }}</p>
+            <h2>{{ trans('docs.admin.s3_title') }}</h2>
+            <p>{!! trans('docs.admin.s3_desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>POST /admin/{module}/_api</code></div><span>{!! trans('docs.admin.api_post') !!}</span><b>idempotent</b></div>
+                <div><div class="dt-key"><code>PUT /admin/{module}/_api/{id}</code></div><span>{!! trans('docs.admin.api_put') !!}</span><b>optimistic lock</b></div>
+                <div><div class="dt-key"><code>POST /admin/{module}/_api/bulk</code></div><span>{{ trans('docs.admin.api_bulk') }}</span><b>bulk audit</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.admin.s4_kicker') }}</span> {{ trans('docs.admin.s4_sub') }}</p>
+            <h2>{{ trans('docs.admin.s4_title') }}</h2>
+            <p>{!! trans('docs.admin.s4_desc') !!}</p>
+            <ul>
+                <li>{!! trans('docs.admin.sec_li1') !!}</li>
+                <li>{!! trans('docs.admin.sec_li2') !!}</li>
+                <li>{!! trans('docs.admin.sec_li3') !!}</li>
+            </ul>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>config/saola-admin.php</b></div>
+                <pre><code class="language-php">return [
+    'enabled'      => env('SAOLA_ADMIN_ENABLED', false),
+    'prefix'       => 'admin',
+    'guard'        => 'web',
+    'default_home' => 'users',
+    'theme'        => env('SAOLA_ADMIN_THEME', 'classic'), // 'classic' or 'material'
+];</code></pre>
+            </div>
+
+            <div class="doc-next-steps">
+                <h3>{{ trans('docs.admin.next_title') }}</h3>
+                <p>{{ trans('docs.admin.next_desc') }}</p>
+                <div class="next-links">
+                    <a href="{{ site_url('docs/user-module') }}" class="button button-outline">{{ trans('docs.admin.btn_user_mod') }}</a>
+                    <a href="{{ site_url('examples') }}" class="button button-primary">{{ trans('docs.admin.btn_showcase') }}</a>
+                </div>
+            </div>
+        </div>
+    @endblock
+</template>

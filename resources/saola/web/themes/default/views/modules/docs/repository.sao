@@ -1,0 +1,252 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.repository.meta.title'))
+    @section('meta:description', trans('docs.repository.meta.description'))
+    @section('meta:keywords', trans('docs.repository.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>07</span> {{ trans('docs.repository.hero.kicker') }}</p>
+                <h1>{{ trans('docs.repository.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.repository.hero_desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>INIT</span> {{ trans('docs.repository.s1.kicker') }}</p>
+            <h2>{!! trans('docs.repository.s1.title') !!}</h2>
+            <p>{!! trans('docs.repository.p1_desc') !!}</p>
+            <code-window label="PHP" title="app/Modules/Post/Repositories/PostRepository.php" lang="php">
+@verbatim
+namespace App\Modules\Post\Repositories;
+
+use Saola\Core\Repositories\BaseRepository;
+use App\Modules\Post\Models\Post;
+
+class PostRepository extends BaseRepository
+{
+    /**
+     * Khai báo Model liên kết
+     * &#64;var string
+     */
+    protected $model = Post::class;
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>ARCHITECTURE</span> {{ trans('docs.repository.s2.kicker') }}</p>
+            <h2>{{ trans('docs.repository.s2.title') }}</h2>
+            <p>{!! trans('docs.repository.traits_desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>GettingAction</code></div><span>{!! trans('docs.repository.traits.getting') !!}</span><b>read</b></div>
+                <div><div class="dt-key"><code>CRUDAction</code></div><span>{!! trans('docs.repository.traits.crud') !!}</span><b>write</b></div>
+                <div><div class="dt-key"><code>FilterAction</code></div><span>{!! trans('docs.repository.traits.filter') !!}</span><b>filter</b></div>
+                <div><div class="dt-key"><code>BaseQuery</code></div><span>{!! trans('docs.repository.traits.query') !!}</span><b>query</b></div>
+                <div><div class="dt-key"><code>BaseSearchQuery</code></div><span>{!! trans('docs.repository.traits.search') !!}</span><b>search</b></div>
+                <div><div class="dt-key"><code>OwnerAction</code></div><span>{!! trans('docs.repository.traits.owner') !!}</span><b>owner</b></div>
+                <div><div class="dt-key"><code>CacheAction</code></div><span>{!! trans('docs.repository.traits.cache') !!}</span><b>cache</b></div>
+                <div><div class="dt-key"><code>DataAction</code> · <code>FileAction</code></div><span>{!! trans('docs.repository.traits.data') !!}</span><b>data</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s1_kicker') }}</span> {{ trans('docs.repository.s1_sub') }}</p>
+            <h2>{{ trans('docs.repository.s1_title') }}</h2>
+            <p>{{ trans('docs.repository.s1_desc') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>find($id)</code></div><span>{!! trans('docs.repository.getting_methods.find') !!}</span><b>ID</b></div>
+                <div><div class="dt-key"><code>findBy($prop, $val)</code></div><span>{!! trans('docs.repository.getting_methods.find_by') !!}</span><b>Single</b></div>
+                <div><div class="dt-key"><code>getBy($prop, $val)</code></div><span>{!! trans('docs.repository.getting_methods.get_by') !!}</span><b>List</b></div>
+                <div><div class="dt-key"><code>getAll()</code></div><span>{!! trans('docs.repository.getting_methods.get_all') !!}</span><b>All</b></div>
+                <div><div class="dt-key"><code>first($conditions)</code></div><span>{!! trans('docs.repository.getting_methods.first') !!}</span><b>First</b></div>
+                <div><div class="dt-key"><code>count($conditions)</code></div><span>{!! trans('docs.repository.getting_methods.count') !!}</span><b>Count</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s2_kicker') }}</span> {{ trans('docs.repository.s2_sub') }}</p>
+            <h2>{{ trans('docs.repository.s2_title') }}</h2>
+            <p>{!! trans('docs.repository.s2_desc') !!}</p>
+            <code-window label="PHP" :title="trans('docs.repository.cw.smart_get')" lang="php">
+@verbatim
+// Truy vấn danh sách bài viết với bộ tham số thông minh
+$posts = $postRepo->get([
+    // 1. Toán tử trực tiếp trong key: >, >=, <, <=, !=, <>, like, startwith, endwith
+    'status'         => 'published',           // tương đương where('status', '=', 'published')
+    'views >='       => 100,                   // tương đương where('views', '>=', 100)
+    'category_id'    => [1, 2, 5],             // mảng tự động chuyển thành whereIn('category_id', [1, 2, 5])
+    'title like'     => '%laravel%',           // tương đương where('title', 'like', '%laravel%')
+    
+    // 2. Các chỉ thị đặc biệt bắt đầu bằng dấu '&#64;'
+    '&#64;search'        => 'hệ sinh thái Saola',   // Tự động tìm kiếm full-text hoặc like đa cột
+    '&#64;select'        => ['id', 'title', 'slug', 'category_id', 'views', 'created_at'],
+    '&#64;with'          => ['category', 'author'],// Eager load quan hệ Eloquent
+    '&#64;withCount'     => ['comments', 'likes'], // Đếm số quan hệ kèm theo
+    '&#64;sortby'        => ['created_at' => 'desc', 'views' => 'desc'], // Sắp xếp nhiều cột
+    '&#64;paginate'      => 10                     // Tự động phân trang 10 bài/trang (hoặc dùng '&#64;limit' => [0, 10])
+]);
+@endverbatim
+            </code-window>
+
+            <h3>{!! trans('docs.repository.directives_title') !!}</h3>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>&#64;search</code></div><span>{{ trans('docs.repository.directives.search') }}</span><b>search</b></div>
+                <div><div class="dt-key"><code>&#64;with</code> / <code>&#64;load</code></div><span>{!! trans('docs.repository.directives.with') !!}</span><b>relations</b></div>
+                <div><div class="dt-key"><code>&#64;withCount</code></div><span>{!! trans('docs.repository.directives.with_count') !!}</span><b>count</b></div>
+                <div><div class="dt-key"><code>&#64;sortby</code> / <code>&#64;order_by</code></div><span>{!! trans('docs.repository.directives.sort') !!}</span><b>order</b></div>
+                <div><div class="dt-key"><code>&#64;paginate</code></div><span>{!! trans('docs.repository.directives.paginate') !!}</span><b>pagination</b></div>
+                <div><div class="dt-key"><code>&#64;limit</code></div><span>{!! trans('docs.repository.directives.limit') !!}</span><b>limit</b></div>
+                <div><div class="dt-key"><code>&#64;select</code></div><span>{!! trans('docs.repository.directives.select') !!}</span><b>select</b></div>
+                <div><div class="dt-key"><code>&#64;softdelete</code> / <code>&#64;trashed</code></div><span>{!! trans('docs.repository.directives.trashed') !!}</span><b>softdelete</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s3_kicker') }}</span> {{ trans('docs.repository.s3_sub') }}</p>
+            <h2>{{ trans('docs.repository.s3_title') }}</h2>
+            <p>{{ trans('docs.repository.s3_desc') }}</p>
+            <code-window label="PHP" :title="trans('docs.repository.cw.magic_methods')" lang="php">
+@verbatim
+// Tìm 1 bản ghi đầu tiên khớp thuộc tính
+$post = $postRepo->findBySlug('gioi-thieu-saola');
+$user = $userRepo->findByEmail('admin&#64;saola.dev');
+
+// Lấy danh sách bản ghi theo thuộc tính
+$activePosts = $postRepo->getByStatus('active');
+$categoryPosts = $postRepo->getByCategoryId(5);
+
+// Đếm số lượng bản ghi theo thuộc tính
+$totalActive = $postRepo->countByStatus('active');
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s4_kicker') }}</span> {{ trans('docs.repository.s4_sub') }}</p>
+            <h2>{{ trans('docs.repository.s4_title') }}</h2>
+            <p>{{ trans('docs.repository.s4_desc') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>create($data)</code></div><span>{!! trans('docs.repository.crud_methods.create') !!}</span><b>{{ trans('docs.repository.crud_labels.create') }}</b></div>
+                <div><div class="dt-key"><code>update($id, $data)</code></div><span>{!! trans('docs.repository.crud_methods.update') !!}</span><b>{{ trans('docs.repository.crud_labels.update') }}</b></div>
+                <div><div class="dt-key"><code>save($data, $id = null)</code></div><span>{!! trans('docs.repository.crud_methods.save') !!}</span><b>{{ trans('docs.repository.crud_labels.save') }}</b></div>
+                <div><div class="dt-key"><code>createMany($list)</code></div><span>{!! trans('docs.repository.crud_methods.create_many') !!}</span><b>{{ trans('docs.repository.crud_labels.create_many') }}</b></div>
+                <div><div class="dt-key"><code>delete($id)</code></div><span>{!! trans('docs.repository.crud_methods.delete') !!}</span><b>{{ trans('docs.repository.crud_labels.delete') }}</b></div>
+                <div><div class="dt-key"><code>restore($id)</code> · <code>forceDelete($id)</code></div><span>{!! trans('docs.repository.crud_methods.restore') !!}</span><b>{{ trans('docs.repository.crud_labels.restore') }}</b></div>
+            </div>
+
+            <div class="ov-note">
+                {!! trans('docs.repository.error_handling_note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s5_kicker') }}</span> {{ trans('docs.repository.s5_sub') }}</p>
+            <h2>{{ trans('docs.repository.s5_title') }}</h2>
+            <p>{!! trans('docs.repository.s5_desc') !!}</p>
+            <code-window label="PHP" title="Repositories/PostRepository.php" lang="php">
+@verbatim
+class PostRepository extends BaseRepository
+{
+    protected $model = Post::class;
+
+    // Các cột cho phép tìm kiếm qua ?search= hoặc ?keyword=
+    protected $searchable = ['title', 'slug', 'description'];
+
+    // Các cột tự động lọc chính xác qua ?status=active&category_id=5
+    protected $whereable = ['status', 'category_id', 'author_id'];
+
+    // Các cột cho phép sắp xếp qua ?sort=created_at&sort_type=desc
+    protected $sortable = ['id', 'title', 'view_count', 'created_at'];
+
+    // Các quan hệ Eloquent cho phép client eager load qua ?with=category,tags
+    protected $withable = ['category', 'tags', 'author'];
+}
+@endverbatim
+            </code-window>
+            <p>{!! trans('docs.repository.controller_response_desc') !!}</p>
+            <code-window label="PHP" title="Controllers/PostController.php" lang="php">
+@verbatim
+class PostController extends WebController
+{
+    protected $module = 'posts';
+
+    public function index(Request $request, PostRepository $postRepo)
+    {
+        // Tự động tìm kiếm, lọc theo whereable, sắp xếp và phân trang ?paginate=15
+        $posts = $postRepo->getResults($request);
+
+        // Trả dữ liệu qua $this->response (tự động thương lượng HTML cho SSR và JSON cho SPA)
+        return $this->response(['posts' => $posts]);
+    }
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s6_kicker') }}</span> {{ trans('docs.repository.s6_sub') }}</p>
+            <h2>{{ trans('docs.repository.s6_title') }}</h2>
+            <p>{{ trans('docs.repository.s6_desc') }}</p>
+            <code-window label="PHP" title="Repositories/PostRepository.php" lang="php">
+@verbatim
+class PostRepository extends BaseRepository
+{
+    protected $model = Post::class;
+
+    /**
+     * Hook chạy trước khi tạo mới bản ghi
+     */
+    public function beforeCreate(array $data)
+    {
+        if (empty($data['slug'])) {
+            $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+        }
+        $data['author_id'] = auth()->id();
+        return $data;
+    }
+
+    /**
+     * Hook chạy sau khi tạo mới thành công
+     */
+    public function afterCreate($post)
+    {
+        // Gửi thông báo, xóa cache danh mục hoặc ghi log hoạt động
+        event(new PostCreatedEvent($post));
+    }
+
+    /**
+     * Hook chạy trước khi cập nhật bản ghi
+     */
+    public function beforeUpdate(array $data, $id)
+    {
+        if (isset($data['title']) && empty($data['slug'])) {
+            $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+        }
+        return $data;
+    }
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s7_kicker') }}</span> {{ trans('docs.repository.s7_sub') }}</p>
+            <h2>{{ trans('docs.repository.s7_title') }}</h2>
+            <p>{!! trans('docs.repository.s7_desc') !!}</p>
+            <code-window label="PHP" :title="trans('docs.repository.cw.owner_action')" lang="php">
+@verbatim
+// Chỉ xem hoặc chỉnh sửa bài viết của chính người dùng hiện tại
+$userPosts = $postRepo->setActor('client')
+                      ->setOwnerID(auth()->id())
+                      ->getResults($request);
+
+// Bỏ qua lọc owner khi chạy tác vụ của quản trị viên (Admin)
+$allPosts = $postRepo->unOwnerQuery()->getResults($request);
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.repository.s8_kicker') }}</span> {{ trans('docs.repository.s8_sub') }}</p>
+            <h2>{{ trans('docs.repository.s8_title') }}</h2>
+            <p>{!! trans('docs.repository.s8_desc') !!}</p>
+            <code-window label="PHP" :title="trans('docs.repository.cw.cache_action')" lang="php">
+@verbatim
+// Cache kết quả truy vấn trong 3600 giây (1 giờ)
+$featuredPosts = $postRepo->cache(3600)->getBy('is_featured', true);
+@endverbatim
+            </code-window>
+
+            <div class="ov-note">
+                {!! trans('docs.repository.security_note', ['url' => site_url('docs/mask')]) !!}
+            </div>
+        </div>
+    @endblock
+</template>

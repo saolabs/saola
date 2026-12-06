@@ -14,21 +14,46 @@ class DocsController extends WebController
     protected $module = 'docs';
 
     public const PAGES = [
-        'getting-started', 'architecture', 'contexts', 'compiler',
+        'getting-started', 'architecture', 'contexts', 'context-packages', 'compiler',
         'services', 'repository', 'mask', 'validator', 'response', 'core-kit',
         'sao-file', 'directives', 'tag-directives', 'reactivity', 'system-vars', 'helpers',
         'runtime', 'lifecycle', 'router', 'client-services',
         'build', 'status',
+        'admin', 'permission', 'language', 'user-module',
+    ];
+
+    public const RUST_PAGES = [
+        'getting-started',
+        'architecture',
+        'saola-kit',
+        'auth-admin',
+        'migration',
     ];
 
     public function index()
     {
-        return $this->response([]);
+        return $this->responseModule([], 'index');
     }
 
-    /** Dùng chung cho mọi mục — view resolve theo route name (web.docs.{slug}). */
+    public function rustIndex()
+    {
+        return $this->responseModule([], 'rust.index');
+    }
+
+    public function rustPage()
+    {
+        $path = trim(request()->path(), '/');
+        $slug = basename($path);
+        $slug = str_ends_with($slug, '.html') ? substr($slug, 0, -5) : $slug;
+        return $this->responseModule([], 'rust.' . $slug);
+    }
+
+    /** Dùng chung cho mọi mục — view resolve theo slug trong request. */
     public function page()
     {
-        return $this->response([]);
+        $path = trim(request()->path(), '/');
+        $slug = basename($path);
+        $slug = str_ends_with($slug, '.html') ? substr($slug, 0, -5) : $slug;
+        return $this->responseModule([], $slug);
     }
 }

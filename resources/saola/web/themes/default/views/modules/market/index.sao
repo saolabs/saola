@@ -1,0 +1,301 @@
+@import(__component__ + 'code-block')
+@vars(
+    symbol = '', label = '', base = '', source = '', generatedAt = '',
+    candles = [], ticker = [], book = [], symbols = [], sparkline = '',
+    lastText = '', changeText = '', highText = '', lowText = '', volumeText = '',
+    risingSeed = true
+)
+
+{{-- Dữ liệu tới từ controller. Không có @await thì điều hướng SPA dựng view
+     KHI CHƯA có dữ liệu: mọi @foreach ra rỗng, chỉ tải thẳng URL mới đúng.
+     Cổng parity SSR↔CSR bắt được đúng lỗi này. --}}
+@await
+
+@states({
+    activeSymbol: symbol,
+    activeLabel: label,
+    priceText: lastText,
+    deltaText: changeText,
+    rising: risingSeed,
+    deltaUp: risingSeed,
+    feedSource: source,
+    chartReady: false,
+    busy: false,
+    trades: [],
+    bids: book['bids'],
+    asks: book['asks']
+})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.market_page.meta.title'))
+    @section('meta:description', trans('site.market_page.meta.description'))
+    @section('meta:keywords', 'market realtime demo, bieu do gia, order book, crypto stock ticker, saola realtime lab')
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.market_page.hero.kicker') }}</span></p>
+        <h1>{{ trans('site.market_page.hero.title', ['base' => base]) }}</h1>
+
+        <div class="mk-head">
+            <div class="mk-switch" role="group" aria-label="{{ trans('site.market_page.pair_select_aria') }}">
+                <button #foreach="symbols as item" #key="item['code']"
+                        type="button"
+                        @class({'mk-chip', 'is-on': activeSymbol === item['code']})
+                        @disabled(busy)
+                        @click(switchSymbol(item['code']))>{{ item['label'] }}</button>
+            </div>
+
+            <div class="mk-price">
+                <strong @class({'mk-last', 'up': rising, 'down': !rising})>{{ priceText }}</strong>
+                <span @class({'mk-delta', 'up': deltaUp, 'down': !deltaUp})>{{ deltaText }}%</span>
+            </div>
+        </div>
+
+        <p class="mk-source">
+            {{ trans('site.market_page.source_label') }}: <strong>{{ feedSource }}</strong> · {{ trans('site.market_page.snapshot_at') }} {{ generatedAt }}
+            <em #if="!chartReady"> · {{ trans('site.market_page.loading_chart_lib') }}</em>
+        </p>
+
+        <div class="mk-chart-wrap">
+            {{-- Node của THƯ VIỆN: template để rỗng và không bao giờ đặt vùng
+                 reactive vào trong. Framework tạo nó rồi thôi, nên hydrate và CSR
+                 cùng một điểm bắt đầu; lightweight-charts tiếp quản sau mount. --}}
+            <div class="mk-chart" data-chart-host></div>
+
+            {{-- Dự phòng SSR nằm ở node ANH EM chứ không nằm trong node trên —
+                 hai bên cùng một parent là giành nhau. Xem được cả khi tắt JS. --}}
+            <figure #if="!chartReady" class="mk-spark" aria-label="{{ trans('site.market_page.sparkline_aria') }}">
+                <svg viewBox="0 0 640 120" preserveAspectRatio="none" role="img">
+                    <polyline points="{{ sparkline }}" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <figcaption>{{ trans('site.market_page.sparkline_caption') }}</figcaption>
+            </figure>
+        </div>
+
+        <div class="mk-grid">
+            <section class="mk-panel">
+                <h2>{{ trans('site.market_page.hero.order_book') }}</h2>
+                <table class="mk-table">
+                    <tbody>
+                        <tr #foreach="asks as row" #key="row['priceText']" class="ask"><td>{{ row['priceText'] }}</td><td>{{ row['amountText'] }}</td></tr>
+                        <tr class="mk-spread"><td colspan="2">{{ priceText }}</td></tr>
+                        <tr #foreach="bids as row" #key="row['priceText']" class="bid"><td>{{ row['priceText'] }}</td><td>{{ row['amountText'] }}</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="mk-panel">
+                <h2>{{ trans('site.market_page.hero.recent_trades') }}</h2>
+                <p #if="trades.length === 0" class="mk-empty">{{ trans('site.market_page.hero.waiting_ticks') }}</p>
+                <table #else class="mk-table">
+                    <tbody>
+                        <tr #foreach="trades as row" #key="row['id']" @class({'buy': row['buy'], 'sell': !row['buy']})>
+                            <td>{{ row['at'] }}</td>
+                            <td>{{ row['priceText'] }}</td>
+                            <td>{{ row['amountText'] }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="mk-panel">
+                <h2>{{ trans('site.market_page.hero.stats_24h') }}</h2>
+                <dl class="mk-stats">
+                    <div><dt>{{ trans('site.market_page.hero.high') }}</dt><dd>{{ highText }}</dd></div>
+                    <div><dt>{{ trans('site.market_page.hero.low') }}</dt><dd>{{ lowText }}</dd></div>
+                    <div><dt>{{ trans('site.market_page.hero.volume') }}</dt><dd>{{ volumeText }}</dd></div>
+                    <div><dt>{{ trans('site.market_page.preloaded_candles') }}</dt><dd>{{ candles.length }}</dd></div>
+                </dl>
+            </section>
+        </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.market_page.hero.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.market_page.aside_item1') !!}</li>
+            <li>{!! trans('site.market_page.aside_item2') !!}</li>
+            <li>{!! trans('site.market_page.aside_item3') !!}</li>
+            <li>{!! trans('site.market_page.aside_item4') !!}</li>
+            <li>{!! trans('site.market_page.aside_item5') !!}</li>
+        </ul>
+        <p class="await-demo-note">
+            {{ trans('site.market_page.aside_footer_note') }}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.market_page.hero.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.market_page.hero.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;vars(symbol = '', candles = [], ticker = [])
+&#64;await
+
+&#64;states({ activeSymbol: symbol, priceText: lastText })
+
+&lt;template&gt;
+    &#64;foreach(symbols as item)
+        &lt;button &#64;class({'is-active': activeSymbol === item['code']})
+                &#64;click(select(item['code']))&gt;{{ item['label'] }}&lt;/button&gt;
+    &#64;endforeach
+
+    &lt;strong&gt;{{ priceText }}&lt;/strong&gt;
+&lt;/template&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/market.css">
+
+<script setup lang="ts">
+    import type { Tick, Trade } from '@web/app/services/MarketStream';
+    import { errorMessage } from '@web/app/services/Errors';
+    import ChartController from '@web/app/services/ChartService';
+    import { MarketStream } from '@web/app/services/MarketStream';
+
+    const MAX_TRADES = 14;
+
+    let _stream = null as MarketStream | null;
+    let _chart = null as ChartController | null;
+    let _lastClose = null as number | null;
+
+    function started() { boot(); }
+
+    // Trang được PageCache giữ lại: quay lại bằng back/forward thì started()
+    // không chạy nữa, phải nối lại luồng ở đây.
+    function resumed() {
+        if (!_stream) boot();
+    }
+
+    function stopped() { teardown(); }
+    function destroyed() { teardown(); }
+
+    /**
+     * Trên trang `@await`, `started()` và `mounted()` đều chạy TRƯỚC khi dữ
+     * liệu về — đo được: cả hai thấy `candles.length === 0` trong khi template
+     * sau đó hiện đủ 120 nến. Runtime không bắn hook nào lúc dữ liệu tới, nên
+     * view tự nạp phần nó cần, đúng khuôn `resumed() { load() }` của
+     * modules/home/todo.sao.
+     *
+     * Tải thẳng URL thì Blade đã điền sẵn `candles`, không tốn request nào.
+     */
+    async function boot() {
+        let initial = candles;
+
+        if (!initial || initial.length === 0) {
+            try {
+                const response = await App.Http.get('/examples/market?symbol=' + activeSymbol, null, requestOptions());
+                const data = response.data.data;
+                initial = data.candles;
+                setBids(data.book.bids);
+                setAsks(data.book.asks);
+                setPriceText(data.lastText);
+                setDeltaText(data.changeText);
+            } catch (error) {
+                setFeedSource(App.Helper.trans('site.market_page.candles_load_failed') + ': ' + errorMessage(error));
+                return;
+            }
+        }
+
+        if (!initial || initial.length === 0) return;
+
+        openStream(initial);
+        _chart = await ChartController.mount(document.querySelector<HTMLElement>('[data-chart-host]'), initial);
+        if (_chart) setChartReady(true);
+    }
+
+    function requestOptions() {
+        return { headers: { Accept: 'application/json', 'X-Sao-Response': 'json' } };
+    }
+
+    function openStream(initialCandles: Tick[]) {
+        const seed = initialCandles[initialCandles.length - 1];
+        _stream = new MarketStream(activeSymbol, seed, {
+            onCandle: (candle) => onCandle(candle),
+            onTrade: (trade) => onTrade(trade),
+            onSource: (name) => setFeedSource(name),
+        });
+        _stream.start();
+    }
+
+    function teardown() {
+        if (_stream) { _stream.stop(); _stream = null; }
+        if (_chart) { _chart.destroy(); _chart = null; }
+        setChartReady(false);
+    }
+
+    function onCandle(candle: Tick) {
+        // Biểu đồ đi thẳng vào thư viện, KHÔNG qua state: mỗi tick mà chạm
+        // state là một lượt re-render vùng reactive, trong khi thư viện tự vẽ.
+        if (_chart) _chart.update(candle);
+
+        const previous = _lastClose ?? candle.open;
+        _lastClose = candle.close;
+        setRising(candle.close >= previous);
+        setPriceText(money(candle.close));
+
+        // Màu GIÁ theo chiều tick, màu DELTA theo dấu của chính delta. Dùng
+        // chung một cờ thì tick tăng trong một cây nến đang giảm sẽ tô xanh
+        // cho con số âm — thấy ngay trên ảnh chụp đầu tiên.
+        const open = candle.open || 1;
+        const delta = ((candle.close - open) / open) * 100;
+        setDeltaUp(delta >= 0);
+        setDeltaText((delta >= 0 ? '+' : '') + delta.toFixed(2));
+    }
+
+    function onTrade(trade: Trade) {
+        // Danh sách CHỈ THÊM VÀO ĐẦU và cắt đuôi: id ổn định nên @key khớp
+        // được hàng cũ, runtime chỉ chèn một node thay vì dựng lại cả bảng.
+        const rows = [{
+            id: trade.id,
+            buy: trade.buy,
+            at: trade.at,
+            priceText: money(trade.price),
+            amountText: trade.amount.toFixed(3),
+        }, ...trades];
+
+        setTrades(rows.slice(0, MAX_TRADES));
+    }
+
+    /** Cùng quy tắc với number_format($v, 2) phía PHP. */
+    function money(value: number) {
+        return Number(value).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        });
+    }
+
+    async function switchSymbol(code: string) {
+        if (busy || code === activeSymbol) return;
+        setBusy(true);
+        teardown();
+
+        try {
+            const response = await App.Http.get('/examples/market?symbol=' + code, null, requestOptions());
+            const data = response.data.data;
+
+            setActiveSymbol(data.symbol);
+            setActiveLabel(data.label);
+            setPriceText(data.lastText);
+            setDeltaText(data.changeText);
+            setFeedSource(data.source);
+            setBids(data.book.bids);
+            setAsks(data.book.asks);
+            setTrades([]);
+            _lastClose = null;
+
+            openStream(data.candles);
+            if (_chart) _chart.replace(data.candles);
+            else {
+                _chart = await ChartController.mount(document.querySelector<HTMLElement>('[data-chart-host]'), data.candles);
+                if (_chart) setChartReady(true);
+            }
+        } catch (error) {
+            setFeedSource(App.Helper.trans('site.market_page.pair_load_failed') + ': ' + errorMessage(error));
+        } finally {
+            setBusy(false);
+        }
+    }
+</script>

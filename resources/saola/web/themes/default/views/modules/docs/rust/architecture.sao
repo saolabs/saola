@@ -1,0 +1,98 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.architecture.meta.title'))
+    @section('meta:description', trans('docs.rust.architecture.meta.description'))
+    @section('meta:keywords', trans('docs.rust.architecture.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>03</span> {{ trans('docs.rust.architecture.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.architecture.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.architecture.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>DIRECTORY</span> {{ trans('docs.rust.architecture.s1.kicker') }}</p>
+            <h2>{{ trans('docs.rust.architecture.s1.title') }}</h2>
+            <p>{!! trans('docs.rust.architecture.s1.desc') !!}</p>
+
+            <code-window label="DIRECTORY" title="saola-rust-app/" lang="none">
+@verbatim
+├── src/
+│   ├── main.rs                  # Entry binary (mimalloc + app::configure().run())
+│   ├── app.rs                   # ContextSpec (web/admin/api), Providers, Auth, Routing
+│   ├── http/saola.rs            # Page struct, build_boot_config, render_hybrid_page
+│   └── modules/<module>/        # Mỗi miền nghiệp vụ là một SaolaModule
+│       ├── mod.rs               # Đăng ký routes(ctx) và bảng PAGES cho router client
+│       ├── web_handlers.rs      # Tầng trình bày Web (HTML SSR + JSON Envelope)
+│       ├── handlers.rs          # Tầng trình bày API (/api/*)
+│       ├── service.rs           # Tầng nghiệp vụ & truy vấn DB (độc lập context)
+│       └── models.rs            # Model ánh xạ bảng (UUID v7, UTC)
+├── resources/
+│   ├── saola/                   # AUTHORED: giống 100% cấu trúc PHP
+│   │   ├── _app/                # Hệ thống dùng chung (@ / @sao/_app)
+│   │   ├── web/                 # Context web (@web)
+│   │   └── admin/               # Context admin (@admin)
+│   ├── js/saola/                # GENERATED: TypeScript từ rust-saoc view-file
+│   └── views/
+│       ├── _system/app.html     # Khung HTML gốc cho SSR + Hydration
+│       └── {web,admin}/         # GENERATED: MiniJinja HTML từ rust-saoc view-ssr
+└── tests/
+    ├── architecture.rs          # Cổng kiểm tra: cấm tầng trình bày gọi DB trực tiếp
+    └── ssr_pages.rs             # Kiểm tra mọi Page trong PAGES đều render SSR 200
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>LAYERS</span> {{ trans('docs.rust.architecture.s2.kicker') }}</p>
+            <h2>{{ trans('docs.rust.architecture.s2.title') }}</h2>
+            <p>{!! trans('docs.rust.architecture.s2.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>Presentation</code></div><span>{!! trans('docs.rust.architecture.s2.items.presentation') !!}</span><b>web / api / admin</b></div>
+                <div><div class="dt-key"><code>Service</code></div><span>{!! trans('docs.rust.architecture.s2.items.service') !!}</span><b>domain logic</b></div>
+                <div><div class="dt-key"><code>Model / DTO</code></div><span>{!! trans('docs.rust.architecture.s2.items.model') !!}</span><b>UUID v7 · UTC</b></div>
+                <div><div class="dt-key"><code>architecture.rs</code></div><span>{!! trans('docs.rust.architecture.s2.items.gate') !!}</span><b>cargo test</b></div>
+            </div>
+
+            <p class="kicker"><span>PAGES &amp; ROUTES</span> {{ trans('docs.rust.architecture.s3.kicker') }}</p>
+            <h2>{{ trans('docs.rust.architecture.s3.title') }}</h2>
+            <p>{!! trans('docs.rust.architecture.s3.desc') !!}</p>
+
+            <code-window label="RUST" title="src/modules/friends/mod.rs" lang="rust">
+@verbatim
+pub const PAGES: &[Page] = &[
+    Page::new("web.friends.index", "web.modules.friends.index").auth(),
+];
+
+impl SaolaModule for FriendsModule {
+    fn routes(&self, ctx: &mut ContextRoutes<'_>) {
+        if ctx.is("web") {
+            ctx.module("friends", |m| {
+                m.middleware(Authenticate::new()).group(|auth| {
+                    auth.get("/ban-be", web_handlers::index).name("index");
+                });
+            });
+        }
+        if ctx.is("api") {
+            ctx.module("friends", |m| {
+                m.middleware(Authenticate::via::<SanctumGuard<User>>()).group(|api| {
+                    api.get("/", handlers::index).name("index");
+                });
+            });
+        }
+    }
+}
+@endverbatim
+            </code-window>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/rust/saola-kit') }}">
+            <div><span>{{ trans('docs.rust.architecture.next.label') }}</span><strong>{{ trans('docs.rust.architecture.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.architecture.next.button') }}</span>
+        </a>
+    @endblock
+</template>

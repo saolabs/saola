@@ -1,0 +1,93 @@
+@import(__component__ + 'code-window')
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.system_vars.meta.title'))
+    @section('meta:description', trans('docs.system_vars.meta.description'))
+    @section('meta:keywords', trans('docs.system_vars.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>10</span> {{ trans('docs.system_vars.hero.kicker') }}</p>
+                <h1>{{ trans('docs.system_vars.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.system_vars.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>{{ trans('docs.system_vars.s1_kicker') }}</span> {{ trans('docs.system_vars.s1_sub') }}</p>
+            <h2>{{ trans('docs.system_vars.hero_title') }}</h2>
+            <p>{!! trans('docs.system_vars.hero_desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>__base__</code></div><span>{{ trans('docs.system_vars.vars.base') }}</span><b>web.</b></div>
+                <div><div class="dt-key"><code>__layout__</code></div><span>{!! trans('docs.system_vars.vars.layout') !!}</span><b>web.layouts.</b></div>
+                <div><div class="dt-key"><code>__module__</code></div><span>{{ trans('docs.system_vars.vars.module') }}</span><b>web.modules.</b></div>
+                <div><div class="dt-key"><code>__component__</code></div><span>{!! trans('docs.system_vars.vars.component') !!}</span><b>web.components.</b></div>
+                <div><div class="dt-key"><code>__partial__</code></div><span>{{ trans('docs.system_vars.vars.partial') }}</span><b>web.partials.</b></div>
+                <div><div class="dt-key"><code>__template__</code></div><span>{{ trans('docs.system_vars.vars.template') }}</span><b>web.templates.</b></div>
+                <div><div class="dt-key"><code>__page__</code></div><span>{{ trans('docs.system_vars.vars.page') }}</span><b>web.pages.</b></div>
+                <div><div class="dt-key"><code>__system__</code></div><span>{{ trans('docs.system_vars.vars.system') }}</span><b>_system.</b></div>
+                <div><div class="dt-key"><code>__context__</code></div><span>{!! trans('docs.system_vars.vars.context') !!}</span><b>web</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.system_vars.objects_title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>__site</code></div><span>{!! trans('docs.system_vars.vars.site') !!}</span><b>object</b></div>
+                <div><div class="dt-key"><code>__env</code></div><span>{!! trans('docs.system_vars.vars.env') !!}</span><b>object</b></div>
+                <div><div class="dt-key"><code>__helper</code></div><span>{!! trans('docs.system_vars.vars.helper') !!}</span><b>object</b></div>
+            </div>
+            <div class="ov-note ov-note--warn">
+                {!! trans('docs.system_vars.note_readonly') !!}
+            </div>
+            <p class="ov-sub">{{ trans('docs.system_vars.usage_title') }}</p>
+            <code-window label="SAO" title="modules/docs/mask.sao" lang="html">
+@verbatim
+&#64;import(__component__ + 'code-window')
+&#64;extends(__layout__ + 'docs')
+@endverbatim
+            </code-window>
+            <div class="ov-note">
+                {!! trans('docs.system_vars.note') !!}
+            </div>
+            <p>{!! trans('docs.system_vars.change_dir') !!}</p>
+            <code-window label="PHP" title="ModuleServiceProvider.php" lang="php">
+@verbatim
+System::context('admin', [
+    'prefix' => 'admin',
+    'directories' => ['layouts' => 'admin.shells'],
+]);
+// từ đây __layout__ của context admin là 'admin.shells.'
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.system_vars.s2_kicker') }}</span> {{ trans('docs.system_vars.s2_sub') }}</p>
+            <h2>{!! trans('docs.system_vars.s2_title') !!}</h2>
+            <p>{!! trans('docs.system_vars.s2_desc') !!}</p>
+            <code-window label="SAO" title="Trong template" lang="html">
+@verbatim
+&#64;foreach(items as item)
+    &lt;li&gt;{{ __loop.iteration }}. {{ item['name'] }}&lt;/li&gt;
+&#64;endforeach
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.system_vars.s3_kicker') }}</span> {{ trans('docs.system_vars.s3_sub') }}</p>
+            <h2>{{ trans('docs.system_vars.s3_title') }}</h2>
+            <p>{!! trans('docs.system_vars.s3_desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>$__VIEW_ID__</code> · <code>__VIEW_ID__</code></div><span>{!! trans('docs.system_vars.s3_vars.view_id') !!}</span><b>blade · js</b></div>
+                <div><div class="dt-key"><code>__VIEW_PATH__</code></div><span>{!! trans('docs.system_vars.s3_vars.view_path') !!}</span><b>js</b></div>
+                <div><div class="dt-key"><code>__VIEW_TYPE__</code></div><span>{{ trans('docs.system_vars.s3_vars.view_type') }}</span><b>js</b></div>
+                <div><div class="dt-key"><code>$__ONE_COMPONENT_REGISTRY__</code></div><span>{!! trans('docs.system_vars.s3_vars.component_registry') !!}</span><b>blade</b></div>
+                <div><div class="dt-key"><code>$__ONE_CHILDREN_CONTENT__</code></div><span>{!! trans('docs.system_vars.s3_vars.children_content') !!}</span><b>blade · js</b></div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.system_vars.note_dollar') !!}
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.system_vars.note_instance', { url: site_url('docs/directives'), link: trans('docs.system_vars.link_directives') }) !!}
+            </div>
+        </div>
+    @endblock
+</template>

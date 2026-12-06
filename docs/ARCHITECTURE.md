@@ -1,368 +1,88 @@
-# Kiến Trúc Hệ Thống
+# Kiến trúc starter Saola
 
-## Tổng Quan
+Cập nhật 01/11/2026. Tài liệu này mô tả ứng dụng `saola` với dependency trong lockfile; source sibling của từng package có thể chứa bản sửa chưa phát hành. Xem [bản nâng cấp và nghiệm thu](UPGRADE_2026-11-01.md).
 
-Saola là một Laravel SPA framework sử dụng kiến trúc modular multi-context. Hệ thống xây dựng trên Laravel 13 với:
+## Ranh giới package
 
-- **`saola/core`** (Composer) — Thư viện lõi PHP: routing, controllers, services, module system
-- **`@saolabs/builder`** (npm) — Điều phối build `.sao`, gọi `saola/compiler`, sinh registry và bundle
-- **`@saolabs/client`** (npm) — SPA runtime: Application, ViewController, reactive system
+| Package | Phiên bản khóa | Trách nhiệm |
+|---|---|---|
+| `saola/core` | 2.7.1 | Module/context routing, response, service/repository, model và SSR |
+| `saola/compiler` | 3.1.0 | Biên dịch `.sao` thành Blade và JS/TS qua parser/emitter chung |
+| `@saolabs/builder` | 1.3.3 | Điều phối compiler, registry, entry, types và Vite |
+| `@saolabs/client` | 1.5.2 | Hydration, view lifecycle, reactivity và SPA router |
+| `saola/admin` | 0.1.0-alpha.11 | Shell/theme, registry menu/list/form, renderer và giao thức mutation |
 
-```
-┌───────────────────────────────────────────────────────────┐
-│                     Client (Browser)                      │
-│  ┌───────────┐  ┌───────────┐  ┌───────────────────────┐  │
-│  │    Web    │  │   Admin   │  │     API (JSON)        │  │
-│  │   SPA     │  │    SPA    │  │                       │  │
-│  └─────┬─────┘  └─────┬─────┘  └───────────┬───────────┘  │
-└────────┼──────────────┼─────────────────────┼──────────────┘
-         │              │                     │
-┌────────┼──────────────┼─────────────────────┼──────────────┐
-│                  Laravel 13 Backend                        │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │              Routing (System::context)               │   │
-│  │  ┌──────────┐  ┌───────────┐  ┌─────────────────┐   │   │
-│  │  │   Web    │  │   Admin   │  │       API       │   │   │
-│  │  │ prefix:/ │  │prefix:/adm│  │  prefix:/api    │   │   │
-│  │  └────┬─────┘  └─────┬─────┘  └────────┬────────┘   │   │
-│  └───────┼──────────────┼──────────────────┼────────────┘   │
-│          │              │                  │                 │
-│  ┌───────┴──────────────┴──────────────────┴────────────┐   │
-│  │                     Modules                          │   │
-│  │  Home/ · User/ · PWA/ · Test/ · {YourModule}/        │   │
-│  │  (nested modules supported)                          │   │
-│  └──────────────────────────────────────────────────────┘   │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │                   saola/core                         │   │
-│  │    System · BaseWebController · BaseApiController    │   │
-│  │    ModuleServiceProvider · Blade Directives          │   │
-│  └──────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
+Các package được cài từ registry bằng `composer install`/`npm ci`; app không có path repository hay symlink sang sibling. Không sửa `vendor` để xử lý lỗi ứng dụng.
+
+## Dòng dữ liệu
+
+```mermaid
+flowchart LR
+    Request --> Middleware --> Controller --> Service --> Repository --> User
+    Provider[ModuleServiceProvider] --> Registry[Admin menu/list/form registry]
+    Registry --> Renderer[Shared admin renderer]
+    Controller --> Response[SSR hoặc JSON view]
+    Response --> Runtime[Client hydration và SPA]
 ```
 
-## Cấu Trúc Thư Mục Tổng Quan
+Model danh tính duy nhất là `App\Modules\User\Models\User`, kế thừa `Saola\Core\Models\Authenticatable`. Web/admin/API dùng chung service/repository. Profile lấy actor từ session; mutation quản trị kiểm Policy trên model đích. Service profile gọi repository `updateAccount()` để giữ hooks, subtype, connection và transaction; thông báo xác minh được gửi sau khi repository thành công.
 
-```
-saola/
-├── app/
-│   ├── Http/Controllers/          # Base controllers (Web, Admin, Api)
-│   ├── Modules/                   # Feature modules (auto-discovered)
-│   │   ├── Home/
-│   │   ├── User/
-│   │   ├── PWA/
-│   │   └── Test/
-│   ├── Models/
-│   └── Providers/
-│       ├── AppServiceProvider.php
-│       └── ModuleServiceProvider.php
-│
-├── resources/
-│   ├── saola/                     # SOURCE: Saola .sao single-file components
-│   │   ├── web/
-│   │   │   ├── views/             # .sao files (pages, layouts, components)
-│   │   │   └── app/               # Context-specific JS/TS code
-│   │   ├── admin/
-│   │   │   ├── views/
-│   │   │   └── app/
-│   │   ├── mobile/
-│   │   │   └── views/
-│   │   └── _shared/               # Cross-context shared code
-│   │
-│   ├── js/
-│   │   ├── saola/                 # AUTO-GENERATED: Compiled output
-│   │   │   ├── app.ts             # SPA entry point (typed)
-│   │   │   ├── app.js             # SPA entry point (Vite input)
-│   │   │   ├── views.ts           # Combined view registry
-│   │   │   ├── web/registry.ts    # Web context view map
-│   │   │   ├── admin/registry.ts  # Admin context view map
-│   │   │   └── mobile/            # Mobile context (khi có)
-│   │   ├── app.js                 # Legacy webpack entry
-│   │   └── bootstrap.js           # Axios setup
-│   │
-│   ├── views/                     # Blade templates (compiled + manual)
-│   │   ├── _system/               # System partials (begin, end, scripts)
-│   │   ├── web/                   # Compiled từ saola/web/views/
-│   │   ├── admin/                 # Compiled từ saola/admin/views/
-│   │   ├── mobile/                # Compiled từ saola/mobile/views/
-│   │   └── partials/
-│   │
-│   └── css/                       # Tailwind CSS
-│
-├── public/static/saola/           # BUILD OUTPUT: Production assets
-│   ├── web/js/app.js
-│   ├── admin/js/app.js
-│   └── mobile/js/app.js
-│
-├── config/
-│   ├── sao.php                    # PHP-side compiler config
-│   └── spa.php                    # SPA runtime config
-│
-├── sao.config.json                # Compiler paths & contexts config
-├── vite.config.js                 # Vite bundler config
-└── package.json                   # npm dependencies & build scripts
+## Context và quyền
+
+| Context | Prefix | Middleware/chính sách |
+|---|---|---|
+| web | `/` | `web`; profile thêm `session.auth` |
+| admin | `/admin` | `web`, `session.auth`, `can:access-admin`, `EnsureAdminEnabled` |
+| api | `/api` | `api`; riêng User thêm `web`, `session.auth`, UserPolicy |
+
+`bootstrap/app.php` để `apiPrefix: ''` vì System sở hữu prefix API. Không có `/api/api/*`. Metadata `Permission::ACCESS` mô tả capability; Gate/Policy mới thực thi quyền. Không có middleware `permission:admin` giả định.
+
+Host định nghĩa `access-admin` và các Gate `users.viewAny/view/create/update/delete` từ nguồn quyền thật. Chưa có Gate thì từ chối. Không tự tạo operator/role/is_admin. Panel tắt mặc định qua `SAOLA_ADMIN_ENABLED=false`; triển khai chỉ bật sau khi chuẩn bị schema, login và quyền. Profile web/API vẫn có contract riêng.
+
+## Module và admin registry
+
+Provider ứng dụng khai báo context rồi auto-discover `app/Modules/**/ModuleServiceProvider.php`, bỏ qua các thư mục nội bộ như Models/Services/Repositories. Provider module bind interface và khai báo route/metadata.
+
+User admin đăng ký trực tiếp `menu()`, `list()` và `form()` trên module `users`. `UserService` kế thừa `ModuleService`, cung cấp repository model, query và callable `saveFromAdmin`. App không cần tạo Resource subclass cho registry này.
+
+`App\Http\Controllers\AdminController` kế thừa `Saola\Admin\Http\AdminController`; controller User chỉ khai báo `$module = 'users'`. `UserController::routes()` đăng ký list/create/editor và `_api`. Package dựng `management` payload, revision, audit và form dùng chung. Editor cho phép xem read-only khi có `users.view` nhưng không có `users.update`. Password là write-only, confirmation không persist. Model hiện không soft delete nên manager không hiện trash/purge; API delete vẫn theo Policy hiện hữu. PWA admin ở `/admin/pwa`, nhường `/admin` cho home của package.
+
+## Source và output
+
+```text
+app/Modules/User/
+  Models/ Repositories/ Services/ Policies/ Http/
+resources/saola/
+  _app/                       helper dùng chung
+  web/themes/default/views/   source web, gồm profile
+  admin/app/                  bootstrap host + bundle được publish
+  admin/themes/classic/       source theme được publish
+  admin/themes/material/      source theme được publish
+resources/js/saola/            generated entries, views, registry, types
+resources/views/_system/       document partials của host
+resources/views/web/themes/default/views/  generated web Blade
+resources/views/admin/themes/{theme}/     generated admin Blade
+public/static/saola/{web,admin}/           production assets + .vite/manifest.json
 ```
 
-## Multi-Context Architecture
+Admin dùng mode `published` với `.publish-state.json`; package publisher kiểm hash trước khi thay source. Host bootstrap export bundle được publish. Namespace web là `web.themes.default.views`; admin là `admin.themes.classic` hoặc `admin.themes.material`. Package chọn base view/CSS theo theme. Bootstrap web/admin tách riêng.
 
-Hệ thống tổ chức theo 3 context chính, mỗi context có middleware, prefix và permission riêng:
+Mobile mới là cấu hình dự phòng, chưa có source/entry; không nằm trong `build:all`. Không tạo combined `default` bundle trùng toàn bộ context.
 
-| Context | Prefix | Middleware | Mục đích |
-|---------|--------|-----------|----------|
-| `web` | `/` | `web` | Website công khai |
-| `admin` | `/admin` | `web, auth, permission:admin` | Quản trị |
-| `api` | `/api` | `api` | RESTful API |
+## Build và runtime
 
-Context đăng ký trong `app/Providers/ModuleServiceProvider.php`:
+1. Builder gọi compiler trên source `.sao`, tạo Blade + JS/TS cùng metadata marker.
+2. Builder sinh registry theo context, entry `app.web.js`/`app.admin.js`, bootstrap và type declarations.
+3. Vite bundle entry và CSS. Manifest ánh xạ đường source CSS của theme tới artifact đã build.
+4. Controller trả SSR khi tải trang đầy đủ; request JSON/SPA nhận cùng view identifier và data. Runtime đăng ký bundle/registry rồi hydrate hoặc chuyển trang.
 
-```php
-System::context('admin', [
-    'as' => 'admin',
-    'display_name' => 'Admin',
-    'slug' => 'admin',
-    'prefix' => 'admin',
-    'middleware' => ['web', 'auth', 'permission:admin'],
-    'permission' => ['admin'],
-]);
-
-System::context('api', [
-    'prefix' => 'api',
-    'middleware' => ['api'],
-    'as' => 'api',
-]);
-
-System::context('web', [
-    'as' => 'web',
-    'display_name' => 'Web',
-    'slug' => 'web',
-    'middleware' => ['web'],
-    'prefix' => '/',
-]);
+```sh
+npm run check        # compile views + TypeScript
+npm run build:all    # web và admin
+npm run test:unit
+vendor/bin/pest
 ```
 
-## Module System
+Chỉ sửa authored source, không sửa riêng Blade/JS generated. Compiler 3 dùng bare `__()`/`@lang` cho text dictionary; Laravel file translator phải dùng `trans()`/`choice()`. Compiler 3.1.0 đã phát hành vẫn yêu cầu `@useBlock` trên dòng riêng; bản sửa inline hiện nằm ở source compiler và chờ phát hành.
 
-Mỗi module là một đơn vị tự chứa dưới `app/Modules/{Name}/`:
-
-```
-app/Modules/{Name}/
-├── ModuleServiceProvider.php    # Entry provider + routes()
-├── Http/
-│   ├── Controllers/
-│   │   ├── Web/                 # Web controllers
-│   │   ├── Admin/               # Admin controllers
-│   │   └── Api/                 # API controllers
-│   └── Requests/                # Form requests
-├── Models/                      # Eloquent models
-├── Repositories/                # Repository pattern + interfaces
-├── Services/                    # Business logic + interfaces
-└── Masks/                       # Attribute casting/masking
-```
-
-Modules được **auto-discover đệ quy** bởi `ModuleServiceProvider` — không cần đăng ký thủ công. Bất kỳ thư mục nào dưới `app/Modules/` chứa `ModuleServiceProvider.php` đều được tự động load.
-
-### Route Registration
-
-Routes đăng ký trong method `routes()` của mỗi module, sử dụng fluent API:
-
-```php
-class ModuleServiceProvider extends CoreModuleServiceProvider
-{
-    public function routes(): void
-    {
-        System::context('web')->module('home', ['prefix' => '/', 'priority' => 1])
-            ->controller(HomeController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index')->viewPage('home');
-            });
-
-        System::context('admin')
-            ->module('dashboard')
-            ->controller(DashboardController::class)
-            ->group(function ($module) {
-                $module->get('/', 'viewIndexPage')->name('index');
-            });
-
-        System::context('api')->module(['slug' => 'home', 'prefix' => '/', 'priority' => 1])
-            ->controller(ApiHomeController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
-            });
-    }
-}
-```
-
-## Request Flow
-
-```
-Request → Middleware → Context Router → Module Route → Controller → Service → Response
-                                                           │
-                                                    ┌──────┴──────┐
-                                                    │  Web: View  │
-                                                    │  API: JSON  │
-                                                    └─────────────┘
-```
-
-1. Request đi qua middleware stack theo context
-2. `System::context()` xác định context và match routes tương ứng
-3. Controller xử lý, gọi Service layer
-4. Response trả về Blade View (web/admin) hoặc JSON (api)
-
-## Service Providers
-
-| Provider | Vai trò |
-|----------|---------|
-| `AppServiceProvider` | Cấu hình mặc định (CarbonImmutable, Password rules, DB safety) |
-| `ModuleServiceProvider` | Đăng ký contexts, auto-discover modules, middleware aliases |
-| `BladeDirectiveServiceProvider` | Đăng ký Blade directives cho Saola View (từ `saola/core`) |
-| `SaolaServiceProvider` | Core framework services (từ `saola/core`) |
-
-## Base Controllers
-
-3 base controller abstract trong `app/Http/Controllers/`:
-
-| Controller | Extends | Context | Chức năng |
-|-----------|---------|---------|-----------|
-| `WebController` | `BaseWebController` | `web` | `response()`, `responseModule()`, index/list/detail views |
-| `AdminController` | `BaseWebController` | `admin` | CRUD pages: index, list, trash, detail, create, edit + validation |
-| `ApiController` | `BaseApiController` | `api` | JSON responses với format chuẩn |
-
-### Response Format (API)
-
-```json
-{
-    "success": true,
-    "statusCode": 200,
-    "statusText": "ok",
-    "message": "Success",
-    "errors": [],
-    "data": {}
-}
-```
-
-## Saola View System
-
-### Kiến trúc 2 giai đoạn
-
-Saola View sử dụng kiến trúc **2-stage build**:
-
-```
-Stage 1: sao-compile                     Stage 2: Vite
-─────────────────────                    ────────────────
-resources/saola/{ctx}/views/*.sao        resources/js/saola/app.js
-         │                                        │
-         ├──→ Blade templates                     ├──→ public/static/saola/{ctx}/js/app.js
-         │    resources/views/{ctx}/               │    (production bundle)
-         │                                        │
-         └──→ TypeScript views                    └──→ public/static/saola/{ctx}/manifest.json
-              resources/js/saola/{ctx}/views/           (Vite manifest)
-              resources/js/saola/{ctx}/registry.ts
-```
-
-### Stage 1: Builder (`@saolabs/builder`)
-
-Biên dịch `.sao` single-file components thành cả Blade template (server) và TypeScript (client):
-
-```bash
-# Compile theo context
-npm run build:views:web      # sao-compile web
-npm run build:views:admin    # sao-compile admin
-npm run build:views:mobile   # sao-compile mobile
-npm run build:views          # sao-compile all
-
-# Watch mode (dev)
-npm run dev:views            # sao-compile all --watch
-```
-
-**Input:** `resources/saola/{context}/views/*.sao`
-**Output:**
-- Blade: `resources/views/{context}/*.blade.php`
-- TypeScript: `resources/js/saola/{context}/views/*.ts`
-- Registry: `resources/js/saola/{context}/registry.ts`
-
-### Stage 2: Vite Bundler
-
-Bundle TypeScript compiled output → production JavaScript:
-
-```bash
-# Build theo context
-npm run build:web     # build:views:web + VITE_CONTEXT=web vite build
-npm run build:admin   # build:views:admin + VITE_CONTEXT=admin vite build
-
-# Dev server
-npm run dev:web       # build:views:web + VITE_CONTEXT=web vite
-```
-
-**Entry point:** `resources/js/saola/app.js`
-**Output:** `public/static/saola/{context}/js/app.js`
-
-### SPA Runtime (`@saolabs/client`)
-
-Entry point khởi tạo Application instance và đăng ký views:
-
-```typescript
-import { Application, app } from '@saolabs/client';
-import views from './views.js';
-
-const App: Application = app('App');
-App.View.setViewRegistry(views);
-App.init();
-```
-
-### .sao Single-File Component
-
-File `.sao` là single-file component gồm 4 phần: **Declarations** → **Template** → **`<script setup>`** → **`<style>`**.
-
-Ví dụ nhanh:
-
-```saola
-@states({ count: 0 })
-
-<template>
-<div>
-    <button @click(setCount(count + 1))>{{ count }}</button>
-</div>
-</template>
-
-<script setup lang="ts">
-    function started() {
-        console.log('Component mounted/started');
-    }
-</script>
-```
-
-> Chi tiết đầy đủ: [SAO_FILE.md](SAO_FILE.md)
-
-### Vite Aliases
-
-| Alias | Path | Mục đích |
-|-------|------|----------|
-| `@` | `resources/js` | Shared JavaScript |
-| `@saola` | `resources/saola` | Source .sao files |
-| `@compiled` | `resources/js/saola` | Compiled output |
-| `@views` | `resources/js/saola/{context}` | Context-specific views |
-
-### Config Files
-
-| File | Vai trò |
-|------|---------|
-| `sao.config.json` | Paths & contexts cho `sao-compile` CLI |
-| `config/sao.php` | PHP-side compiler config (contexts, options, features) |
-| `config/spa.php` | SPA runtime config (mode, debug, router) |
-| `vite.config.js` | Vite bundler: entry, aliases, output |
-
-## Packages
-
-| Package | Registry | Vai trò |
-|---------|----------|---------|
-| `saola/core` | Composer (Packagist) | PHP core: routing, controllers, services, module system |
-| `@saolabs/client` | npm | SPA runtime: Application, ViewController, reactive system |
-| `@saolabs/builder` | npm | CLI/build plugins; dùng `saola/compiler` để emit Blade + JS/TS |
-
-## Infrastructure
-
-Docker Compose cung cấp:
-- **Redis 7** (port 6379) — Cache & session
-- **Redis Commander** (port 8081) — Redis web UI
-- **PostgreSQL 15** (port 5432) — Database
-- **pgAdmin** (port 8080) — Database web UI
+Xem [Controllers](CONTROLLERS.md), [User](USER_MODULE.md), [Admin](ADMIN.md), [Dependencies](DEPENDENCIES.md) và [Testing](TESTING.md) để triển khai theo từng contract.

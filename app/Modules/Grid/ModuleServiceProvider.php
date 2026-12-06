@@ -3,29 +3,27 @@
 namespace App\Modules\Grid;
 
 use App\Modules\Grid\Http\Controllers\Web\GridController;
-use App\Modules\Grid\Services\PackageTable;
 use Saola\Core\Providers\ModuleServiceProvider as CoreModuleServiceProvider;
 use Saola\Core\System;
 
-/**
- * Grid — bảng dữ liệu lọc/sắp/phân trang phía server.
- *
- * Chứng minh trang đầu tiên vẫn render được bằng Blade (đọc được khi tắt JS,
- * và bot đọc được) trong khi mọi thao tác sau đó chạy CSR trên cùng URL.
- */
 class ModuleServiceProvider extends CoreModuleServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(PackageTable::class);
     }
 
     public function routes(): void
     {
-        System::context('web')->module('grid', ['prefix' => '/examples/grid', 'priority' => 5])
-            ->controller(GridController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
-            });
+        foreach (config('site.locales', ['en' => ['prefix' => '']]) as $locale => $settings) {
+            $prefix = trim($settings['prefix'] . '/examples/grid', '/');
+
+            System::context('web')->module('grid', ['prefix' => '/' . $prefix, 'priority' => 5])
+                ->controller(GridController::class)
+                ->group(function ($module) use ($locale) {
+                    $suffix = $locale === 'en' ? '' : '.' . $locale;
+                    $module->get('/', 'index')->name('index' . $suffix)->viewModule('index');
+                    $module->get('.html', 'index')->name('index.html' . $suffix)->viewModule('index');
+                });
+        }
     }
 }

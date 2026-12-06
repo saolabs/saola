@@ -254,11 +254,13 @@ Scaffold đầy đủ cấu trúc module với namespace và provider.
 | admin | `/admin/user/*` | `UserController` | Quản lý users |
 | api | `/api/user/*` | `UserController` | User API |
 
-- Model: `User` (custom, trong module)
+- Model duy nhất: `App\Modules\User\Models\User` — auth và mọi context dùng chung
 - Service: `UserService` → `UserServiceInterface`
 - Repository: `UserRepository` → `UserRepositoryInterface`
 - Requests: `CreateUserRequest`, `UpdateUserRequest`
 - Mask: `UserMask`
+
+Xem [User module](USER_MODULE.md) cho quy ước model, repository, tạo tài khoản và factory/seeder.
 
 ### Test
 

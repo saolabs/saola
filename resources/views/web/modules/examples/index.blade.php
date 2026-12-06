@@ -1,3 +1,101 @@
+<?php $__helper->addStyle('.ex-hero {
+    margin-bottom: 2.5rem;
+}
+.ex-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+.ex-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.ex-group-header {
+    border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+    padding-bottom: 0.75rem;
+}
+.ex-group-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0.25rem 0;
+}
+.ex-group-header p {
+    color: var(--text-muted, #666);
+    font-size: 0.95rem;
+    margin: 0;
+}
+.ex-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--primary, #0284c7);
+    text-transform: uppercase;
+}
+.ex-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+.ex-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, rgba(0,0,0,0.08));
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ex-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    border-color: var(--primary, #0284c7);
+}
+.ex-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(2, 132, 199, 0.08);
+    color: var(--primary, #0284c7);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+}
+.ex-card-body h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+.ex-card-body p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary, #4b5563);
+    margin-bottom: 1rem;
+}
+.ex-card-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--text-muted, #6b7280);
+    padding: 0.75rem;
+    background: rgba(0,0,0,0.02);
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+.ex-card-specs b {
+    color: var(--text, #111827);
+}
+.ex-card-footer {
+    padding-top: 0.5rem;
+}
+.ex-card-footer .button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+}'); ?>
 @exec($__ONE_COMPONENT_REGISTRY__ = ['code-block' => 'web.components.code-block']) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
 
 @extends($__layout__ . 'lab')

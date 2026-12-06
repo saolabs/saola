@@ -26,10 +26,10 @@ class StreamController extends WebController
 
     public function index()
     {
-        return $this->response([
+        return $this->responseModule([
             'backlog' => $this->feed->backlog(),
             'perConnection' => self::EVENTS_PER_CONNECTION,
-        ]);
+        ], 'index');
     }
 
     /** Endpoint SSE. `Last-Event-ID` cho phép nối lại mà không nhảy số. */

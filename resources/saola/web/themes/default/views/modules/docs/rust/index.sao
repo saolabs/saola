@@ -1,0 +1,136 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.index.meta.title'))
+    @section('meta:description', trans('docs.rust.index.meta.description'))
+    @section('meta:keywords', trans('docs.rust.index.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>01</span> {{ trans('docs.rust.index.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.index.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.index.hero.desc') !!}</p>
+                <dl>
+                    <div><dt>Backend</dt><dd>Laravel for Rust (0.2.x)</dd></div>
+                    <div><dt>SSR Engine</dt><dd>MiniJinja</dd></div>
+                    <div><dt>Compiler</dt><dd>saola-compiler (rust-saoc)</dd></div>
+                    <div><dt>Client</dt><dd>&#64;saolabs/client</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>CRATES</span> {{ trans('docs.rust.index.crates.kicker') }}</p>
+            <h2>{{ trans('docs.rust.index.crates.title') }}</h2>
+            <p>{!! trans('docs.rust.index.crates.desc') !!}</p>
+
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Cargo · saola/core</span>
+                    <h3>saola-kit</h3>
+                    <p>{!! trans('docs.rust.index.crates.cards.kit') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Cargo + CLI · saola/compiler</span>
+                    <h3>saola-compiler</h3>
+                    <p>{!! trans('docs.rust.index.crates.cards.compiler') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Cargo · saola/permission</span>
+                    <h3>saola-permission</h3>
+                    <p>{!! trans('docs.rust.index.crates.cards.permission') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Cargo · saola/admin</span>
+                    <h3>saola-admin</h3>
+                    <p>{!! trans('docs.rust.index.crates.cards.admin') !!}</p>
+                </div>
+            </div>
+
+            <div class="ov-note">
+                {!! trans('docs.rust.index.crates.note', ['php_url' => site_url('docs')]) !!}
+            </div>
+
+            <p class="kicker"><span>FLOW</span> {{ trans('docs.rust.index.flow.kicker') }}</p>
+            <h2>{{ trans('docs.rust.index.flow.title') }}</h2>
+            <p>{!! trans('docs.rust.index.flow.desc') !!}</p>
+
+            <ol class="flow-timeline">
+                <li>
+                    <span>01</span>
+                    <div>
+                        <strong>{{ trans('docs.rust.index.flow.s1.title') }}</strong>
+                        <p>{!! trans('docs.rust.index.flow.s1.desc') !!}</p>
+                    </div>
+                    <code>rust-saoc</code>
+                </li>
+                <li>
+                    <span>02</span>
+                    <div>
+                        <strong>{{ trans('docs.rust.index.flow.s2.title') }}</strong>
+                        <p>{!! trans('docs.rust.index.flow.s2.desc') !!}</p>
+                    </div>
+                    <code>ContextSpec</code>
+                </li>
+                <li>
+                    <span>03</span>
+                    <div>
+                        <strong>{{ trans('docs.rust.index.flow.s3.title') }}</strong>
+                        <p>{!! trans('docs.rust.index.flow.s3.desc') !!}</p>
+                    </div>
+                    <code>MiniJinja SSR</code>
+                </li>
+                <li>
+                    <span>04</span>
+                    <div>
+                        <strong>{{ trans('docs.rust.index.flow.s4.title') }}</strong>
+                        <p>{!! trans('docs.rust.index.flow.s4.desc') !!}</p>
+                    </div>
+                    <code>HYDRATE / SPA</code>
+                </li>
+            </ol>
+
+            <p class="kicker"><span>TOC</span> {{ trans('docs.rust.index.toc.kicker') }}</p>
+            <h2>{{ trans('docs.rust.index.toc.title') }}</h2>
+            <div class="ov-grid">
+                <a class="ov-card" href="{{ site_url('docs/rust/getting-started') }}">
+                    <span>01</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.getting_started.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.getting_started.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/rust/architecture') }}">
+                    <span>02</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.architecture.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.architecture.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/rust/saola-kit') }}">
+                    <span>03</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.saola_kit.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.saola_kit.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/rust/auth-admin') }}">
+                    <span>04</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.auth_admin.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.auth_admin.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/rust/migration') }}">
+                    <span>05</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.migration.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.migration.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/sao-file') }}">
+                    <span>Shared</span>
+                    <h3>{{ trans('docs.rust.index.toc.cards.sao_file.title') }}</h3>
+                    <p>{{ trans('docs.rust.index.toc.cards.sao_file.desc') }}</p>
+                </a>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/rust/getting-started') }}">
+            <div><span>{{ trans('docs.rust.index.next.label') }}</span><strong>{{ trans('docs.rust.index.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.index.next.button') }}</span>
+        </a>
+    @endblock
+</template>

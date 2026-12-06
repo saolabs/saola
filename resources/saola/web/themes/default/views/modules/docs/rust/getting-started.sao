@@ -1,0 +1,120 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.getting_started.meta.title'))
+    @section('meta:description', trans('docs.rust.getting_started.meta.description'))
+    @section('meta:keywords', trans('docs.rust.getting_started.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>02</span> {{ trans('docs.rust.getting_started.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.getting_started.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.getting_started.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>STEP 01</span> {{ trans('docs.rust.getting_started.s1.kicker') }}</p>
+            <h2>{{ trans('docs.rust.getting_started.s1.title') }}</h2>
+            <p>{!! trans('docs.rust.getting_started.s1.desc') !!}</p>
+
+            <code-window label="TOML" title="Cargo.toml" lang="toml">
+@verbatim
+[package]
+name = "my-saola-app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+laravel-rust = { version = "=0.2.0", default-features = false, features = ["minijinja", "database-postgres", "redis"] }
+saola-kit = { version = "0.2.0", default-features = false, features = ["context", "envelope", "i18n", "masks", "module", "repository", "smtp", "tokens", "view", "database-postgres"] }
+saola-permission = { version = "0.2.0", features = ["database-postgres"] }
+saola-admin = { version = "0.1.3", features = ["database-postgres"] }
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>STEP 02</span> {{ trans('docs.rust.getting_started.s2.kicker') }}</p>
+            <h2>{{ trans('docs.rust.getting_started.s2.title') }}</h2>
+            <p>{!! trans('docs.rust.getting_started.s2.desc') !!}</p>
+
+            <code-window label="RUST" title="src/app.rs" lang="rust">
+@verbatim
+use laravel::Application;
+use saola_kit::SaolaServiceProvider;
+use saola_kit::context::{ContextSpec, ContextTarget};
+use saola_permission::{PermissionServiceProvider, SubjectKeyType};
+
+pub fn configure() -> laravel::foundation::ApplicationBuilder {
+    let provider = modules::register(
+        SaolaServiceProvider::new()
+            .with_context(ContextSpec::new("web").with_prefix("/").with_target(ContextTarget::WebHydrate))
+            .with_context(ContextSpec::new("admin").with_prefix("/admin").with_target(ContextTarget::WebHydrate))
+            .with_context(ContextSpec::new("api").with_prefix("/api").with_target(ContextTarget::Api))
+            .with_language_store(modules::admin::language::store())
+            .with_minijinja_helpers(),
+    );
+
+    Application::configure()
+        .with_migrations(migrations())
+        .with_providers(move |providers| {
+            providers.add(provider);
+            providers.add(
+                PermissionServiceProvider::new()
+                    .with_subject_key_type(SubjectKeyType::Uuid)
+                    .with_registry(modules::admin::permission_registry()),
+            );
+        })
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>STEP 03</span> {{ trans('docs.rust.getting_started.s3.kicker') }}</p>
+            <h2>{{ trans('docs.rust.getting_started.s3.title') }}</h2>
+            <p>{!! trans('docs.rust.getting_started.s3.desc') !!}</p>
+
+            <code-window label="BASH" title="scripts/build-sao.sh" lang="bash">
+@verbatim
+# Cài đặt hoặc build rust-saoc từ saola-compiler
+cargo install saola-compiler
+
+# Biên dịch một view .sao sang TypeScript (client) và MiniJinja (SSR)
+rust-saoc view-file resources/saola/web/themes/default/views/modules/home/index.sao \
+  --view-path=web.modules.home.index > resources/js/saola/web/views/modules/home/index.ts
+
+rust-saoc view-ssr resources/saola/web/themes/default/views/modules/home/index.sao \
+  > resources/views/web/modules/home/index.html
+
+# Trong dự án: biên dịch toàn bộ và kiểm tra đồng bộ CI
+npm run build:sao
+scripts/build-sao.sh --check
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>STEP 04</span> {{ trans('docs.rust.getting_started.s4.kicker') }}</p>
+            <h2>{{ trans('docs.rust.getting_started.s4.title') }}</h2>
+            <p>{!! trans('docs.rust.getting_started.s4.desc') !!}</p>
+
+            <code-window label="BASH" title="Terminal" lang="bash">
+@verbatim
+cp .env.example .env
+cargo run -- key:generate
+cargo run -- migrate
+cargo run -- lang:sync
+
+# Chạy đồng thời Rust server, queue worker và Vite watcher
+npm run dev
+
+# Chạy kiểm thử toàn bộ (HTTP, SSR pages, ranh giới kiến trúc)
+cargo test
+@endverbatim
+            </code-window>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/rust/architecture') }}">
+            <div><span>{{ trans('docs.rust.getting_started.next.label') }}</span><strong>{{ trans('docs.rust.getting_started.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.getting_started.next.button') }}</span>
+        </a>
+    @endblock
+</template>

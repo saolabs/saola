@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use Saola\Core\Routing\ModuleService;
+use Saola\Core\Services\ModuleService;
 
 class WebService extends ModuleService
 {

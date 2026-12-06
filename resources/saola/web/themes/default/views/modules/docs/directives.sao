@@ -1,0 +1,778 @@
+@import(__component__ + 'code-block')
+@states({ activeTab: 'all' }: { activeTab: string })
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.directives.meta.title'))
+    @section('meta:description', trans('docs.directives.meta.description'))
+    @section('meta:keywords', trans('docs.directives.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>04</span> {{ trans('docs.directives.hero.kicker') }}</p>
+                <h1>{{ trans('docs.directives.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.directives.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <div class="ov-card" style="margin-bottom: 2rem; border-color: var(--primary, #0284c7); padding: 1.5rem;">
+                <span style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--primary, #0284c7); margin-bottom: 0.5rem; text-transform: uppercase;">{{ trans('docs.directives.demo.card_tag') }}</span>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem;">{{ trans('docs.directives.demo.title') }}</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-secondary, #4b5563);">{!! trans('docs.directives.demo.desc') !!}</p>
+
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                    <button type="button" class="button button-sm" @class({'button-primary': activeTab === 'all'}) @click(setActiveTab('all'))>{{ trans('docs.directives.demo.btn_all') }}</button>
+                    <button type="button" class="button button-sm" @class({'button-primary': activeTab === 'ssr'}) @click(setActiveTab('ssr'))>{{ trans('docs.directives.demo.btn_ssr') }}</button>
+                    <button type="button" class="button button-sm" @class({'button-primary': activeTab === 'csr'}) @click(setActiveTab('csr'))>{{ trans('docs.directives.demo.btn_csr') }}</button>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.03); border-radius: 8px; padding: 1rem; font-size: 0.9rem;">
+                    <p #if="activeTab === 'all'" style="margin: 0;">{!! trans('docs.directives.demo.msg_all') !!}</p>
+                    <p #elseif="activeTab === 'ssr'" style="margin: 0;">{!! trans('docs.directives.demo.msg_ssr') !!}</p>
+                    <p #else style="margin: 0;">{!! trans('docs.directives.demo.msg_csr') !!}</p>
+                </div>
+            </div>
+
+                        <nav class="dir-toc" aria-label="{{ trans('docs.directives.toc_aria') }}">
+                <a href="#khai-bao" data-nav="disabled">{{ trans('docs.directives.toc.decl') }}</a>
+                <a href="#xuat-gia-tri" data-nav="disabled">{{ trans('docs.directives.toc.output') }}</a>
+                <a href="#dieu-khien" data-nav="disabled">{{ trans('docs.directives.toc.flow') }}</a>
+                <a href="#thuoc-tinh" data-nav="disabled">{!! trans('docs.directives.toc.attrs') !!}</a>
+                <a href="#su-kien" data-nav="disabled">{{ trans('docs.directives.toc.events') }}</a>
+                <a href="#layout" data-nav="disabled">{!! trans('docs.directives.toc.layout') !!}</a>
+                <a href="#asset" data-nav="disabled">{{ trans('docs.directives.toc.assets') }}</a>
+                <a href="#tien-ich" data-nav="disabled">{!! trans('docs.directives.toc.utils') !!}</a>
+                <a href="#magic" data-nav="disabled">{{ trans('docs.directives.toc.magic') }}</a>
+            </nav>
+
+            <section class="dir-group" id="khai-bao">
+                <h2>{{ trans('docs.directives.sections.khai_bao.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.khai_bao.lead1') }}</p>
+                <p>{!! trans('docs.directives.sections.khai_bao.lead2', ['setup_url' => site_url('examples/setup')]) !!}</p>
+
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;vars</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.vars.kind') }}</span></div>
+                        <div class="dir-sig">&#64;vars(name_1, name_2 = default, ...)</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.vars.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+// controller: return $this-&gt;response(['results' =&gt; $rows, 'total' =&gt; 100]);
+&#64;vars(results = [], total = 0, filter = 'all')
+
+&lt;p&gt;Tổng số: {{ total }}&lt;/p&gt;
+&#64;foreach(results as row)
+    &lt;li&gt;{{ row.title }}&lt;/li&gt;
+&#64;endforeach
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;props</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.props.kind') }}</span></div>
+                        <div class="dir-sig">&#64;props({ prop_1: default_1, prop_2: default_2, ... })</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.props.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;!-- components/statcard.sao --&gt;
+&#64;props({ label: 'Thống kê', value: 0, tone: 'sky' })
+
+&lt;div class="card card--{{ tone }}"&gt;
+    &lt;span&gt;{{ label }}&lt;/span&gt;
+    &lt;strong&gt;{{ value }}&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;!-- Bên view cha gọi sang: --&gt;
+&lt;statcard label="Lượt bấm" value="{{ count }}" tone="emerald" /&gt;
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.khai_bao.items.props.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;states</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.states.kind') }}</span></div>
+                        <div class="dir-sig">&#64;states({ key: initial_value, ... })</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.states.desc') !!}</p>
+                        <p>{!! trans('docs.directives.items.states_init_p') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;states({ count: 0, name: 'Saola', items: [] })
+
+&lt;button &#64;click(setCount(count + 1))&gt;{{ count }}&lt;/button&gt;
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.khai_bao.items.states.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;state</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.state.kind') }}</span></div>
+                        <div class="dir-sig">&#64;state(name = initial_value, ...)</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.state.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;state(editMode = false, page = 1, perPage = 20)
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;const</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.const.kind') }}</span></div>
+                        <div class="dir-sig">&#64;const(NAME = value, ...)</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.const.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;const(API = '/api/v1', LIMIT = 20, TITLE = 'Quản trị')
+&#64;const([message, setMessage] = useState('Hello World'))
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;let</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.let.kind') }}</span></div>
+                        <div class="dir-sig">&#64;let(name = expression, ...)</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.let.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;let(total = price * qty, greeting = `Hello World ${name}`)
+@endverbatim
+                        </code-block>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.let_warn_note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;await</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.await.kind') }}</span></div>
+                        <div class="dir-sig">&#64;await</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.await.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;fetch</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.fetch.kind') }}</span></div>
+                        <div class="dir-sig">&#64;fetch('/duong-dan', 'GET')</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.fetch.desc') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.khai_bao.items.fetch.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;computed</span><span class="dir-kind">{{ trans('docs.directives.sections.khai_bao.items.computed.kind') }}</span></div>
+                        <div class="dir-sig">&#64;computed(name = expression)</div>
+                        <p>{!! trans('docs.directives.sections.khai_bao.items.computed.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;states({ users: [] })
+&#64;computed(activeCount = users.filter(u =&gt; u.active).length)
+@endverbatim
+                        </code-block>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.computed_warn_note') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="xuat-gia-tri">
+                <h2>{{ trans('docs.directives.sections.xuat_gia_tri.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.xuat_gia_tri.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#123;&#123; … &#125;&#125;</span><span class="dir-kind">{{ trans('docs.directives.sections.xuat_gia_tri.items.escaped.kind') }}</span></div>
+                        <div class="dir-sig">&#123;&#123; expression &#125;&#125;</div>
+                        <p>{!! trans('docs.directives.sections.xuat_gia_tri.items.escaped.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;h1&gt;{{ user['name'] }}&lt;/h1&gt;
+&lt;span&gt;{{ price * qty }}&lt;/span&gt;
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.xuat_gia_tri.items.escaped.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#123;!! … !!&#125;</span><span class="dir-kind">{{ trans('docs.directives.sections.xuat_gia_tri.items.raw.kind') }}</span></div>
+                        <div class="dir-sig">&#123;!! expression !!&#125;</div>
+                        <p>{!! trans('docs.directives.sections.xuat_gia_tri.items.raw.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#123;&#123;-- … --&#125;&#125;</span><span class="dir-kind">{{ trans('docs.directives.sections.xuat_gia_tri.items.comment.kind') }}</span></div>
+                        <div class="dir-sig">&#123;&#123;-- comment --&#125;&#125;</div>
+                        <p>{!! trans('docs.directives.sections.xuat_gia_tri.items.comment.desc') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="dieu-khien">
+                <h2>{{ trans('docs.directives.sections.dieu_khien.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.dieu_khien.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">{!! trans('docs.directives.items.tag_if_name') !!}</span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.tag_if.kind') }}</span></div>
+                        <div class="dir-sig">&lt;p #if="condition"&gt;…&lt;/p&gt;</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.tag_if.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;!-- hai đoạn này biên dịch ra như nhau --&gt;
+
+&#64;if(open)
+    &lt;p class="msg"&gt;{{ label }}&lt;/p&gt;
+&#64;endif
+
+&lt;p class="msg" #if="open"&gt;{{ label }}&lt;/p&gt;
+@endverbatim
+                        </code-block>
+                        <p>{!! trans('docs.directives.items.tag_if_sibling') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;a href="#" #if="a"&gt;A&lt;/a&gt;
+&lt;p #elseif="b"&gt;B&lt;/p&gt;
+&lt;span #else&gt;C&lt;/span&gt;
+@endverbatim
+                        </code-block>
+                        <p>{!! trans('docs.directives.items.tag_if_switch') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;div class="tabs" #switch="tab"&gt;
+    &lt;p #case="'a'"&gt;Tab A&lt;/p&gt;
+    &lt;p #case="'b'"&gt;Tab B&lt;/p&gt;
+    &lt;span #default&gt;Chưa chọn&lt;/span&gt;
+&lt;/div&gt;
+@endverbatim
+                        </code-block>
+                        <p>{!! trans('docs.directives.items.tag_if_loop') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;li class="row" #foreach="items as item" #key="item['id']"&gt;
+    {{ item['label'] }}
+&lt;/li&gt;
+@endverbatim
+                        </code-block>
+                        <table class="dir-table">
+                            <thead><tr><th>{{ trans('docs.directives.items.tag_table.col_tag') }}</th><th>{{ trans('docs.directives.items.tag_table.col_equiv') }}</th><th>{{ trans('docs.directives.items.tag_table.col_wraps') }}</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>#if</code> <code>#elseif</code> <code>#else</code></td><td><code>&#64;if</code> <code>&#64;elseif</code> <code>&#64;else</code></td><td>{{ trans('docs.directives.items.tag_table.entire_tag') }}</td></tr>
+                                <tr><td><code>#switch</code></td><td><code>&#64;switch</code></td><td>{!! trans('docs.directives.items.tag_table.inner_tag') !!}</td></tr>
+                                <tr><td><code>#case</code> <code>#default</code></td><td><code>&#64;case</code> <code>&#64;default</code></td><td>{{ trans('docs.directives.items.tag_table.child_tag') }}</td></tr>
+                                <tr><td><code>#foreach</code> <code>#for</code> <code>#while</code></td><td><code>&#64;foreach</code> <code>&#64;for</code> <code>&#64;while</code></td><td>{{ trans('docs.directives.items.tag_table.entire_tag') }}</td></tr>
+                                <tr><td><code>#key</code></td><td><code>&#64;key</code></td><td>{{ trans('docs.directives.items.tag_table.loop_companion') }}</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="dir-note">{!! trans('docs.directives.sections.dieu_khien.items.tag_if.note') !!}</p>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.tag_if_closed_set') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.items.tag_if_single_rule') !!}</p>
+                        <p class="dir-note" style="background: rgba(37, 99, 235, 0.08); border-left: 3px solid #2563eb; color: var(--ink);">
+                            {!! trans('docs.directives.items.tag_deep_link', ['url' => site_url('docs/tag-directives')]) !!}
+                        </p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;if <em>· &#64;elseif · &#64;else · &#64;endif</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.block_if.kind') }}</span></div>
+                        <div class="dir-sig">&#64;if(condition)
+    …
+&#64;elseif(other_condition)
+    …
+&#64;else
+    …
+&#64;endif</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.block_if.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;if(status === 'ready')
+    &lt;p&gt;Sẵn sàng&lt;/p&gt;
+&#64;elseif(status === 'building')
+    &lt;p&gt;Đang biên dịch…&lt;/p&gt;
+&#64;else
+    &lt;p&gt;Có lỗi&lt;/p&gt;
+&#64;endif
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.dieu_khien.items.block_if.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;foreach <em>· &#64;endforeach</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.foreach.kind') }}</span></div>
+                        <div class="dir-sig">&#64;foreach(items as item)
+&#64;foreach(items as key =&gt; item)</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.foreach.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;foreach(items as item)
+    &#64;key(item['id'])
+    &lt;li&gt;{{ item['label'] }}&lt;/li&gt;
+&#64;endforeach
+@endverbatim
+                        </code-block>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.foreach_slot_warn') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;key</span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.key.kind') }}</span></div>
+                        <div class="dir-sig">&#64;key(expression)</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.key.desc') !!}</p>
+                        <p>{!! trans('docs.directives.items.key_primitive_p') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;forelse <em>· &#64;empty · &#64;endforelse</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.forelse.kind') }}</span></div>
+                        <div class="dir-sig">&#64;forelse(items as item)
+    …
+&#64;empty
+    …
+&#64;endforelse</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.forelse.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;for <em>· &#64;while</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.for_while.kind') }}</span></div>
+                        <div class="dir-sig">&#64;for(i = 0; i &lt; n; i++) … &#64;endfor
+&#64;while(condition) … &#64;endwhile</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.for_while.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;for(i = 0; i &lt; count; i++)
+    &lt;li&gt;Ping #{{ i + 1 }}&lt;/li&gt;
+&#64;endfor
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;switch <em>· &#64;case · &#64;default · &#64;break</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.switch_case.kind') }}</span></div>
+                        <div class="dir-sig">&#64;switch(expression)
+    &#64;case('a')
+        …
+        &#64;break
+    &#64;default
+        …
+&#64;endswitch</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.switch_case.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;continue <em>· &#64;break</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.continue_break.kind') }}</span></div>
+                        <div class="dir-sig">&#64;continue
+&#64;break
+&#64;continue(condition)</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.continue_break.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;ssr <em>· &#64;endssr</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.ssr_block.kind') }}</span></div>
+                        <div class="dir-sig">&#64;ssr … &#64;endssr</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.ssr_block.desc') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.dieu_khien.items.ssr_block.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;csr <em>· &#64;endcsr</em></span><span class="dir-kind">{{ trans('docs.directives.sections.dieu_khien.items.csr_block.kind') }}</span></div>
+                        <div class="dir-sig">&#64;csr … &#64;endcsr</div>
+                        <p>{!! trans('docs.directives.sections.dieu_khien.items.csr_block.desc') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.dieu_khien.items.csr_block.note') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="thuoc-tinh">
+                <h2>{{ trans('docs.directives.sections.thuoc_tinh.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.thuoc_tinh.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;attr</span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.attr.kind') }}</span></div>
+                        <div class="dir-sig">&#64;attr({ name: value, ... })</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.attr.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;a &#64;attr({ href: link, title: docTitle })&gt;…&lt;/a&gt;
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;class</span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.class_dir.kind') }}</span></div>
+                        <div class="dir-sig">&#64;class({'static-class', 'conditional-class': expression})</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.class_dir.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;div &#64;class({'card', 'card--active': isActive, 'card--gone': record === null})&gt;
+@endverbatim
+                        </code-block>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.class_gt_lt_warn') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;style</span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.style_dir.kind') }}</span></div>
+                        <div class="dir-sig">&#64;style({ 'property': value })</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.style_dir.desc') !!}</p>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.style_obj_warn') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;bind <em>· &#64;val</em></span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.bind.kind') }}</span></div>
+                        <div class="dir-sig">&#64;bind(name_state)</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.bind.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;input type="text" &#64;bind(name)&gt;
+&lt;input type="checkbox" &#64;bind(agree)&gt;
+&lt;select &#64;bind(tone)&gt;…&lt;/select&gt;
+@endverbatim
+                        </code-block>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.bind_nested_warn') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">Boolean attribute</span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.boolean_attr.kind') }}</span></div>
+                        <div class="dir-sig">&#64;disabled(expression)  &#64;checked(…)  &#64;selected(…)
+&#64;required(…)  &#64;readonly(…)</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.boolean_attr.desc') !!}</p>
+                                                <table class="dir-mini">
+                            <tbody>
+                                <tr><td>__layout__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.layout') !!}</td></tr>
+                                <tr><td>__template__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.template') !!}</td></tr>
+                                <tr><td>__VIEW_PATH__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_path') !!}</td></tr>
+                                <tr><td>__VIEW_ID__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_id') !!}</td></tr>
+                                <tr><td>__context__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.context') !!}</td></tr>
+                                <tr><td>__base__ · __page__<br>__component__ · __partial__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.types') !!}</td></tr>
+                                <tr><td>__system__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.system') !!}</td></tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;show <em>· &#64;hide</em></span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.show_hide.kind') }}</span></div>
+                        <div class="dir-sig">&#64;show(expression)
+&#64;hide(expression)</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.show_hide.desc') !!}</p>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.show_hide_warn') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;transition</span><span class="dir-kind">{{ trans('docs.directives.sections.thuoc_tinh.items.transition.kind') }}</span></div>
+                        <div class="dir-sig">&#64;transition('name')</div>
+                        <p>{!! trans('docs.directives.sections.thuoc_tinh.items.transition.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;article &#64;transition('row')&gt;…&lt;/article&gt;
+
+.row-enter-active, .row-leave-active { transition: opacity .18s ease; }
+.row-enter-from,   .row-leave-to     { opacity: 0; }
+@endverbatim
+                        </code-block>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="su-kien">
+                <h2>{{ trans('docs.directives.sections.su_kien.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.su_kien.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">{!! trans('docs.directives.items.click_name') !!}</span><span class="dir-kind">{{ trans('docs.directives.sections.su_kien.items.click.kind') }}</span></div>
+                        <div class="dir-sig">&#64;click(methodName())            <span class="c">// invoke method in &lt;script setup&gt;</span>
+&#64;click(setCount(count + 1))    <span class="c">// inline expression</span>
+&#64;change(update(event))         <span class="c">// pass event object</span></code></div>
+                        <p>{!! trans('docs.directives.sections.su_kien.items.click.desc') !!}</p>
+                        <p>{!! trans('docs.directives.items.click_event_p') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;form &#64;submit(save(event))&gt;
+    &lt;input &#64;bind(name) &#64;keydown(onKey(event))&gt;
+    &lt;button type="submit"&gt;Lưu&lt;/button&gt;
+&lt;/form&gt;
+@endverbatim
+                        </code-block>
+                                                <table class="dir-mini">
+                            <tbody>
+                                <tr><td>__layout__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.layout') !!}</td></tr>
+                                <tr><td>__template__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.template') !!}</td></tr>
+                                <tr><td>__VIEW_PATH__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_path') !!}</td></tr>
+                                <tr><td>__VIEW_ID__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_id') !!}</td></tr>
+                                <tr><td>__context__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.context') !!}</td></tr>
+                                <tr><td>__base__ · __page__<br>__component__ · __partial__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.types') !!}</td></tr>
+                                <tr><td>__system__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.system') !!}</td></tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">Modifier</span><span class="dir-kind">{{ trans('docs.directives.sections.su_kien.items.modifiers.kind') }}</span></div>
+                        <div class="dir-sig">&#64;click.prevent(save())
+&#64;click.stop.once(remove(id))</div>
+                        <p>{!! trans('docs.directives.sections.su_kien.items.modifiers.desc') !!}</p>
+                                                <table class="dir-mini">
+                            <tbody>
+                                <tr><td>__layout__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.layout') !!}</td></tr>
+                                <tr><td>__template__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.template') !!}</td></tr>
+                                <tr><td>__VIEW_PATH__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_path') !!}</td></tr>
+                                <tr><td>__VIEW_ID__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_id') !!}</td></tr>
+                                <tr><td>__context__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.context') !!}</td></tr>
+                                <tr><td>__base__ · __page__<br>__component__ · __partial__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.types') !!}</td></tr>
+                                <tr><td>__system__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.system') !!}</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="dir-note dir-note--warn">{!! trans('docs.directives.items.modifier_warn') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="layout">
+                <h2>{{ trans('docs.directives.sections.layout.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.layout.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;extends</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.extends.kind') }}</span></div>
+                        <div class="dir-sig">&#64;extends(__layout__ + "public")</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.extends.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;block <em>· &#64;useBlock · &#64;endblock</em></span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.block.kind') }}</span></div>
+                        <div class="dir-sig"><span class="c">// trang:</span>
+&#64;block('content') … &#64;endblock
+
+<span class="c">// layout:</span>
+&#64;useBlock('content')</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.block.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;!-- layouts/docs.sao --&gt;
+&#64;extends(__layout__ + "public")
+&#64;block('content')
+    &lt;aside class="docs-nav"&gt;…&lt;/aside&gt;
+    &lt;main&gt;&#64;useBlock('doc')&lt;/main&gt;
+&#64;endblock
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;section <em>· &#64;yield</em></span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.section.kind') }}</span></div>
+                        <div class="dir-sig">&#64;section('name') … &#64;endsection
+&#64;yield('name', 'default')</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.section.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;import</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.import_dir.kind') }}</span></div>
+                        <div class="dir-sig">&#64;import(__template__ + 'counter')
+&#64;import(__template__ + 'card' as card)
+&#64;import({ a: 'path.a', b: __template__ + 'b' })</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.import_dir.desc') !!}</p>
+                        <code-block lang="sao">
+                        @verbatim
+&#64;import(__template__ + 'demo.featurecard')
+
+&lt;featurecard number="01" title="Reactive state"&gt;…&lt;/featurecard&gt;
+                        @endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.layout.items.import_dir.note') !!}</p>
+                        <p>{!! trans('docs.directives.items.import_alias_p') !!}</p>
+                        <code-block lang="sao">
+                        @verbatim
+&#64;import(__layout__ + 'docs' as layout)
+
+&#64;extends(layout)          {{-- y hệt &#64;extends(__layout__ + 'docs') --}}
+                        @endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;importView</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.import_view.kind') }}</span></div>
+                        <div class="dir-sig">&#64;importView(__base__ + 'components.card' as Card)</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.import_view.desc') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.layout.items.import_view.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;importInclude</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.import_include.kind') }}</span></div>
+                        <div class="dir-sig">&#64;importInclude(Card, ['title' =&gt; 'Hello World'])</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.import_include.desc') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.layout.items.import_include.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;include</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.include.kind') }}</span></div>
+                        <div class="dir-sig">&#64;include('view.path')
+&#64;include('view.path', {prop: expression})</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.include.desc') !!}</p>
+                        <p>{!! trans('docs.directives.items.include_props_p') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;foreach(ids as id)
+    &#64;key(id)
+    &#64;include('web.modules.roster.item', {uid: id, record: records[id] ?? null})
+    {{-- hoặc, sau &#64;import(... as rosteritem): --}}
+    &lt;rosteritem :uid="id" :record="records[id] ?? null" /&gt;
+&#64;endforeach
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.layout.items.include.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;children</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.children.kind') }}</span></div>
+                        <div class="dir-sig">&#64;children</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.children.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&lt;!-- card.sao --&gt;
+&lt;article class="card"&gt;&lt;h3&gt;{{ title }}&lt;/h3&gt;&#64;children&lt;/article&gt;
+
+&lt;!-- bên gọi --&gt;
+&lt;card title="Ví dụ"&gt;&lt;p&gt;Nội dung này đi qua slot&lt;/p&gt;&lt;/card&gt;
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;exec</span><span class="dir-kind">{{ trans('docs.directives.sections.layout.items.exec.kind') }}</span></div>
+                        <div class="dir-sig">&#64;exec(expression)</div>
+                        <p>{!! trans('docs.directives.sections.layout.items.exec.desc') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="asset">
+                <h2>{{ trans('docs.directives.sections.asset.title') }}</h2>
+                <p>{!! trans('docs.directives.items.asset_head_p1') !!}</p>
+                <p>{!! trans('docs.directives.items.asset_head_p2') !!}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;asset <em>· &#64;assets</em></span><span class="dir-kind">{{ trans('docs.directives.sections.asset.items.asset.kind') }}</span></div>
+                        <div class="dir-sig">&#64;asset(logo = 'images/logo.svg')<br>&#64;assets({icon: 'images/icon.svg', banner: 'images/b.png'})</div>
+                        <p>{!! trans('docs.directives.sections.asset.items.asset.desc') !!}</p>
+                        <p>{!! trans('docs.directives.items.asset_prefix_p') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.asset.items.asset.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;addCssLink</span><span class="dir-kind">{{ trans('docs.directives.sections.asset.items.add_css.kind') }}</span></div>
+                        <div class="dir-sig">&#64;addCssLink($href, $attributes = [])</div>
+                        <p>{!! trans('docs.directives.sections.asset.items.add_css.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;addCssLink('/static/saola/roster.css')
+&#64;addCssLink(asset('css/theme.css'), ['id' =&gt; 'theme', 'media' =&gt; 'print'])
+@endverbatim
+                        </code-block>
+                        <p class="dir-note">{!! trans('docs.directives.sections.asset.items.add_css.note') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;addScriptSrc</span><span class="dir-kind">{{ trans('docs.directives.sections.asset.items.add_script.kind') }}</span></div>
+                        <div class="dir-sig">&#64;addScriptSrc($src, $attributes = [])</div>
+                        <p>{!! trans('docs.directives.sections.asset.items.add_script.desc') !!}</p>
+                        <code-block lang="sao">
+@verbatim
+&#64;addScriptSrc('https://cdn.example.com/prism.min.js', ['data-manual' =&gt; true])
+@endverbatim
+                        </code-block>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">{{ trans('docs.directives.items.lifecycle_name') }}</span><span class="dir-kind">{{ trans('docs.directives.sections.asset.items.lifecycle.kind') }}</span></div>
+                        <p>{!! trans('docs.directives.sections.asset.items.lifecycle.desc') !!}</p>
+                                                <table class="dir-mini">
+                            <tbody>
+                                <tr><td>__layout__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.layout') !!}</td></tr>
+                                <tr><td>__template__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.template') !!}</td></tr>
+                                <tr><td>__VIEW_PATH__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_path') !!}</td></tr>
+                                <tr><td>__VIEW_ID__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_id') !!}</td></tr>
+                                <tr><td>__context__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.context') !!}</td></tr>
+                                <tr><td>__base__ · __page__<br>__component__ · __partial__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.types') !!}</td></tr>
+                                <tr><td>__system__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.system') !!}</td></tr>
+                            </tbody>
+                        </table>
+                        <p>{!! trans('docs.directives.items.asset_teardown_p') !!}</p>
+                        <p class="dir-note">{!! trans('docs.directives.sections.asset.items.lifecycle.note') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="tien-ich">
+                <h2>{{ trans('docs.directives.sections.tien_ich.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.tien_ich.lead') }}</p>
+                <div class="dir-list">
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;csrf <em>· &#64;method</em></span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.csrf_method.kind') }}</span></div>
+                        <div class="dir-sig">&#64;csrf
+&#64;method('PUT')</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.csrf_method.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;auth <em>· &#64;guest</em></span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.auth_guest.kind') }}</span></div>
+                        <div class="dir-sig">&#64;auth … &#64;endauth
+&#64;guest … &#64;endguest</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.auth_guest.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;can <em>· &#64;cannot</em></span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.can_cannot.kind') }}</span></div>
+                        <div class="dir-sig">&#64;can('permission', $model) … &#64;endcan</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.can_cannot.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;error</span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.error.kind') }}</span></div>
+                        <div class="dir-sig">&#64;error('field') … &#64;enderror</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.error.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;hasSection</span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.has_section.kind') }}</span></div>
+                        <div class="dir-sig">&#64;hasSection('name') … &#64;endhassection</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.has_section.desc') !!}</p>
+                    </article>
+
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">&#64;verbatim</span><span class="dir-kind">{{ trans('docs.directives.sections.tien_ich.items.verbatim.kind') }}</span></div>
+                        <div class="dir-sig">&#64;verbatim … &#64;endverbatim</div>
+                        <p>{!! trans('docs.directives.sections.tien_ich.items.verbatim.desc') !!}</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dir-group" id="magic">
+                <h2>{{ trans('docs.directives.sections.magic.title') }}</h2>
+                <p>{{ trans('docs.directives.sections.magic.lead') }}</p>
+                <div class="dir-list">
+                    <article class="dir">
+                        <div class="dir-head"><span class="dir-name">{{ trans('docs.directives.items.magic_list_name') }}</span><span class="dir-kind">{{ trans('docs.directives.sections.magic.items.magic_list.kind') }}</span></div>
+                                                <table class="dir-mini">
+                            <tbody>
+                                <tr><td>__layout__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.layout') !!}</td></tr>
+                                <tr><td>__template__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.template') !!}</td></tr>
+                                <tr><td>__VIEW_PATH__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_path') !!}</td></tr>
+                                <tr><td>__VIEW_ID__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.view_id') !!}</td></tr>
+                                <tr><td>__context__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.context') !!}</td></tr>
+                                <tr><td>__base__ · __page__<br>__component__ · __partial__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.types') !!}</td></tr>
+                                <tr><td>__system__</td><td>{!! trans('docs.directives.sections.magic.items.magic_list.table.system') !!}</td></tr>
+                            </tbody>
+                        </table>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/tag-directives') }}">
+            <div><span>{{ trans('docs.directives.next.label') }}</span><strong>{{ trans('docs.directives.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.directives.next.button') }}</span>
+        </a>
+    @endblock
+</template>

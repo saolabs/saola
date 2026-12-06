@@ -286,7 +286,7 @@ class PostController extends WebController
 @endverbatim
 @exec($__env->stopSection())
 @exec($__code_window__4_content = $__env->yieldContent($__ONE_COMPONENT_REGISTRY__['code-window'].'_4'))
-@include('web.components.code-window', ['label' => "SAOLA", 'title' => "resources/saola/web/views/modules/posts/detail.sao", 'lang' => "html", '__ONE_CHILDREN_CONTENT__' => $__code_window__4_content])
+@include('web.components.code-window', ['label' => "SAOLA", 'title' => "resources/saola/web/themes/default/views/modules/posts/detail.sao", 'lang' => "html", '__ONE_CHILDREN_CONTENT__' => $__code_window__4_content])
 @endMarker('component', 'Bdoc2c5')
 
             <div @class([$__VIEW_ID__ . '-Bdoc2e22_', 'ov-note'])>

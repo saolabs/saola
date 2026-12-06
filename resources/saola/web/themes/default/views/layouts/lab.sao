@@ -1,0 +1,99 @@
+<template>
+    @extends(__layout__ + "public")
+    @block('content')
+        <div class="lab-shell">
+            <aside class="docs-nav" aria-label="{{ trans('site.lab.aria.navigation') }}">
+                <div class="docs-nav-inner">
+                    <p class="docs-nav-group">{{ trans('site.lab.groups.real_apps') }}</p>
+                    <a href="{{ site_url('examples') }}">{{ trans('site.lab.links.all') }}</a>
+                    <a href="{{ site_url('examples/board') }}">{{ trans('site.lab.links.board') }}</a>
+                    <a href="{{ site_url('examples/grid') }}">{{ trans('site.lab.links.grid') }}</a>
+                    <a href="{{ site_url('examples/item-editor') }}">{{ trans('site.lab.links.item_editor') }}</a>
+                    <a href="{{ site_url('examples/market') }}">{{ trans('site.lab.links.market') }}</a>
+                    <a href="{{ site_url('examples/stream') }}">{{ trans('site.lab.links.stream') }}</a>
+                    <a href="{{ site_url('roster') }}">{{ trans('site.lab.links.roster') }}</a>
+                    <a href="{{ site_url('todo-list') }}">{{ trans('site.lab.links.todo') }}</a>
+
+                    <p class="docs-nav-group">{{ trans('site.lab.groups.syntax_runtime') }}</p>
+                    <a href="{{ site_url('examples/setup') }}">{{ trans('site.lab.links.setup') }}</a>
+                    <a href="{{ site_url('examples/declarations') }}">{{ trans('site.lab.links.declarations') }}</a>
+                    <a href="{{ site_url('examples/tag-directives') }}">{{ trans('site.lab.links.tag_directives') }}</a>
+                    <a href="{{ site_url('examples/foreach') }}">{{ trans('site.lab.links.foreach') }}</a>
+                    <a href="{{ site_url('examples/lifecycle') }}">{{ trans('site.lab.links.lifecycle') }}</a>
+                    <a href="{{ site_url('examples/await') }}">{{ trans('site.lab.links.await') }}</a>
+                    <a href="{{ site_url('examples/emit') }}">{{ trans('site.lab.links.emit') }}</a>
+
+                    <p class="docs-nav-group">{{ trans('site.lab.groups.related_docs') }}</p>
+                    <a href="{{ site_url('docs') }}">{{ trans('site.lab.links.docs') }}</a>
+                    <a href="{{ site_url('docs/directives') }}">{{ trans('site.lab.links.directives') }}</a>
+                    <a href="{{ site_url('docs/status') }}">{{ trans('site.lab.links.status') }}</a>
+                </div>
+            </aside>
+
+            <main class="docs-main lab-main">
+                {{-- Tên block KHÔNG được chứa dấu gạch ngang: nhánh Blade nhận
+                     đúng còn nhánh JS bỏ qua, biến @useBlock thành text thô —
+                     outlet biến mất khi CSR.
+
+                     Ở đây KHÔNG dùng @yield: khi layout được tái dùng qua điều
+                     hướng SPA, Yield bị dựng lại thành một cặp marker THỨ HAI
+                     cùng id thay vì claim cặp có sẵn, nên nội dung section của
+                     trang cũ nằm lại bên cạnh trang mới. Xem /docs/status. --}}
+                @useBlock('main')
+                {{-- Code ví dụ của chính trang demo, nằm ngay dưới phần chạy
+                     thật: xem được thứ vừa bấm là do đoạn nào sinh ra. --}}
+                @useBlock('source')
+                <hr class="lab-rule">
+                @useBlock('aside')
+            </main>
+        </div>
+    @endblock
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+{{-- Trang lab in code `lang="ts"` ở 17 chỗ nhưng layout chưa bao giờ nạp
+     grammar này, nên chúng hiển thị KHÔNG MÀU từ đầu: Prism gặp ngôn ngữ
+     lạ thì lặng lẽ để nguyên text, không lỗi gì. --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+
+<script setup lang="ts">
+    import HighlightService from '@web/app/services/HighlightService';
+
+    let _offNav = null as (() => void) | null;
+    let _offSettled = null as (() => void) | null;
+
+    // Layout được TÁI DÙNG khi điều hướng giữa các trang demo (layout diff),
+    // nên started() chỉ chạy đúng một lần. Nội dung trong outlet đổi mà
+    // layout không có hook nào bắn ra, nên phải nghe router.
+    //
+    // KHÔNG dùng MutationObserver: callback lên lịch bằng requestAnimationFrame,
+    // mà rAF bị treo khi tab/pane ẩn — nav và mục lục kẹt ở trang cũ.
+    // afterEach là tín hiệu tất định của router, và nay nhận nhiều hook.
+    function started() {
+        // `view:settled` bắn khi render `@await` thay skeleton bằng nội dung
+        // thật: node cũ (đã tô màu) bị thay, phải trang trí lại lượt nữa.
+        _offNav = App.Router.afterEach(() => sync());
+        _offSettled = App.Event.on('view:settled', () => sync());
+        sync();
+    }
+
+    function resumed() { sync(); }
+
+    function destroyed() {
+        if (_offNav) { _offNav(); _offNav = null; }
+        if (_offSettled) { _offSettled(); _offSettled = null; }
+    }
+
+    function sync() {
+        markCurrent();
+        const main = document.querySelector('.lab-main');
+        if (main) HighlightService.highlight(main);
+    }
+
+    function markCurrent() {
+        const here = window.location.pathname.replace(/\/+$/, '') || '/';
+        document.querySelectorAll('.docs-nav a').forEach(a => {
+            a.classList.toggle('is-current', a.getAttribute('href') === here);
+        });
+    }
+</script>

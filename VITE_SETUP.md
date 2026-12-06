@@ -1,6 +1,6 @@
 # Saola View + Vite Development Setup
 
-> **Updated**: 7/3/2026 | **Purpose**: Local development with Vite hot module replacement (HMR) and context-based builds
+> **Updated**: 2026-10-09 | **Purpose**: Local development with Vite hot module replacement (HMR) and context-based builds
 
 ---
 
@@ -18,16 +18,13 @@ npm run dev:admin
 npm run dev:mobile
 ```
 
-This runs 3 concurrent processes (`server`, `vite`, `client`):
+This runs 2 concurrent processes (`server`, `vite`):
 1. Starts Laravel at `http://127.0.0.1:8080`
-2. Starts Vite/HMR at `http://127.0.0.1:5173`
-3. Compiles `.sao` through the Saola Vite plugin
+2. Starts Vite/HMR at `http://127.0.0.1:5173`; the Saola Vite plugin compiles `.sao` files within this process
 4. Watches and auto-reloads on changes to:
    - `resources/saola/*/views/**` (.sao views) → recompile + full reload
    - `resources/saola/*/app/**` (helpers/services) → recompile + full reload
    - `app/**`, `routes/**`, `resources/views/**`, `lang/**` (PHP) → browser full reload
-   - `../client/dist/**` — the local `@saolabs/client` is watched via `tsc --watch`
-     (the `client` process), so editing the client lib hot-reloads too
 
 > Note: `php artisan serve` re-interprets PHP each request, so Controller/Model
 > edits take effect on the next request without a server restart. Editing `.env`
@@ -45,7 +42,7 @@ npm run build
 npm run build:web
 npm run build:admin
 npm run build:mobile
-npm run build:all          # All contexts at once
+npm run build:all          # Web and admin context bundles
 ```
 
 ---
@@ -62,7 +59,7 @@ npm run build:all          # All contexts at once
 │   - Serves the application at 127.0.0.1:8080            │
 │                                                          │
 │ • Vite + Saola compiler plugin                           │
-│   - Compiles resources/saola/web/views/**/*.sao         │
+│   - Compiles resources/saola/web/themes/default/views/**/*.sao         │
 │   - Outputs client views to resources/js/saola/web      │
 │   - Outputs Blade views to resources/views/web          │
 │   - Serves HMR at 127.0.0.1:5173                        │
@@ -161,13 +158,11 @@ server: {
 
 ### Issue: `Can't resolve view runtime package`
 
-**Solution**: Make sure the Saola view runtime package (`oneview`) is installed and built
+**Solution**: Install the locked packages from Packagist and npm. No sibling repository is required.
 
 ```bash
-cd ../oneview
-npm run build
-cd ../saola
-npm install
+composer install
+npm ci
 ```
 
 ### Issue: HMR not working
@@ -195,16 +190,15 @@ npm run build:views:web    # Compile .sao → .blade.php
 
 | Command | Purpose |
 |---------|---------|
-| `npm run dev` | Dev mode web context + HMR (server + vite + client watch) |
+| `npm run dev` | Dev mode web context + HMR (server + vite) |
 | `npm run dev:web` | Dev mode web context |
-| `npm run dev:client` | Watch/rebuild local `@saolabs/client` (`tsc --watch`) |
 | `npm run dev:admin` | Dev mode admin context |
 | `npm run dev:mobile` | Dev mode mobile context |
 | `npm run build` | Production build web context |
 | `npm run build:web` | Production build web |
 | `npm run build:admin` | Production build admin |
 | `npm run build:mobile` | Production build mobile |
-| `npm run build:all` | Build all contexts |
+| `npm run build:all` | Build web and admin context bundles |
 | `npm run build:views` | Compile .sao → .blade.php + TS (all contexts) |
 | `npm run build:views:web` | Compile web templates only |
 | `npm run dev:views` | Watch and auto-compile templates |

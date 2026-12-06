@@ -3,50 +3,58 @@
 namespace App\Modules\User\Http\Controllers\Api;
 
 use App\Http\Controllers\ApiController;
-use App\Modules\User\Services\UserServiceInterface;
 use App\Modules\User\Http\Requests\CreateUserRequest;
+use App\Modules\User\Http\Requests\ListUsersRequest;
 use App\Modules\User\Http\Requests\UpdateUserRequest;
+use App\Modules\User\Http\Resources\UserResource;
+use App\Modules\User\Models\User;
+use App\Modules\User\Services\UserServiceInterface;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends ApiController
 {
-    public function __construct(private UserServiceInterface $userService) {}
-
-    public function index()
+    public function __construct(private UserServiceInterface $userService)
     {
-        $users = $this->userService->getAll();
-        return $this->jsonSuccess($users, 'Users retrieved successfully');
+        parent::__construct();
     }
 
-    public function show($id)
+    public function index(ListUsersRequest $request)
     {
-        $user = $this->userService->find($id);
-        if (!$user) {
-            return $this->jsonNotFound('User not found');
-        }
-        return $this->jsonSuccess($user, 'User retrieved successfully');
+        $page = $this->userService->paginateUsers($request->validated());
+
+        return $this->jsonSuccess([
+            'users' => UserResource::collection($page->items())->resolve($request),
+            'pagination' => ['current_page' => $page->currentPage(), 'last_page' => $page->lastPage(), 'per_page' => $page->perPage(), 'total' => $page->total()],
+        ]);
+    }
+
+    public function show(User $user)
+    {
+        Gate::authorize('view', $user);
+
+        return $this->jsonSuccess(UserResource::make($user)->resolve());
     }
 
     public function store(CreateUserRequest $request)
     {
         $user = $this->userService->create($request->validated());
-        return $this->jsonCreated($user, 'User created successfully');
+
+        return $this->jsonCreated(UserResource::make($user)->resolve(), 'User created successfully');
     }
 
-    public function update(UpdateUserRequest $request, $id)
+    public function update(UpdateUserRequest $request, User $user)
     {
-        $user = $this->userService->update($id, $request->validated());
-        if (!$user) {
-            return $this->jsonNotFound('User not found');
-        }
-        return $this->jsonSuccess($user, 'User updated successfully');
+        $updated = $this->userService->update($user->getKey(), $request->userData());
+        abort_unless($updated, 404);
+
+        return $this->jsonSuccess(UserResource::make($updated)->resolve(), 'User updated successfully');
     }
 
-    public function destroy($id)
+    public function destroy(User $user)
     {
-        $result = $this->userService->delete($id);
-        if (!$result) {
-            return $this->jsonNotFound('User not found');
-        }
+        Gate::authorize('delete', $user);
+        abort_unless($this->userService->delete($user->getKey()), 404);
+
         return $this->jsonSuccess(null, 'User deleted successfully');
     }
 }

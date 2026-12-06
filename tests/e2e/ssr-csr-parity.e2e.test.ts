@@ -26,7 +26,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser } from 'playwright';
-import { BASE, launchBrowser, probeServer, waitDomSettled, waitHighlighted, waitHydrated, waitViewSettled } from './support';
+import { BASE, appPath, launchBrowser, probeServer, waitDomSettled, waitHighlighted, waitHydrated, waitViewSettled } from './support';
 
 /**
  * Route được gác. Thêm route mới vào đây là cách rẻ nhất để mở rộng vùng phủ.
@@ -37,11 +37,11 @@ import { BASE, launchBrowser, probeServer, waitDomSettled, waitHighlighted, wait
  * dữ liệu cố định trước.
  */
 const ROUTES = [
-    '/', '/about', '/docs', '/examples', '/todo-list',
+    '/', '/about.html', '/docs', '/examples', '/todo-list',
     '/docs/getting-started', '/docs/directives',
     // Hai route có backtick trong văn xuôi — chỗ duy nhất bắt được lỗi escape kép
     // (`.sao` từng hiện ra \`.sao\`). Golden examples không có ca nào như vậy.
-    '/docs/architecture', '/docs/sao-file',
+    '/docs/architecture', '/docs/sao-file', '/docs/context-packages',
     // Hai example phức tạp có dữ liệu TẤT ĐỊNH nên gác được. `/examples/market` và
     // `/examples/stream` cố ý đứng ngoài: giá chạy từng giây và mốc thời gian của
     // backlog lấy từ đồng hồ, hai lần chụp không bao giờ bằng nhau.
@@ -202,11 +202,15 @@ async function snapshotHydrated(browser: Browser, path: string): Promise<string>
 /** Vế B — vào route khác rồi điều hướng SPA: view dựng hoàn toàn bằng JS. */
 async function snapshotCsr(browser: Browser, path: string): Promise<string> {
     const page = await browser.newPage();
+    // Từ client 1.9 element tạo ở client KHÔNG mang class hydrate nữa (tối ưu
+    // tạo danh sách). Cổng này nhận diện element của compiler bằng chính class
+    // đó (xem APP_ROOT), nên bật công tắc kiểm thử để vế CSR gắn lại.
+    await page.addInitScript(() => { (window as any).__SAOLA_CSR_HYDRATE_CLASS__ = true; });
     try {
-        await page.goto(`${BASE}${path === '/' ? '/about' : '/'}`);
+        await page.goto(`${BASE}${path === '/' ? '/about.html' : '/'}`);
         await waitHydrated(page);
-        await page.evaluate((p) => (window as any).App.Router.push(p), path);
-        await page.waitForURL(`**${path}`, { timeout: 15000 });
+        await page.evaluate((p) => (window as any).App.Router.push(p), appPath(path));
+        await page.waitForURL(`**${appPath(path)}`, { timeout: 15000 });
         // Đợi SAU khi đã tới trang đích. Đặt trước push là đợi nhầm trang xuất
         // phát: nó không có khối code nào nên điều kiện đúng ngay, còn trang
         // đích thì bị chụp lúc chưa tô xong.

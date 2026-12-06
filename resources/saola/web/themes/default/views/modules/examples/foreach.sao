@@ -1,0 +1,153 @@
+@import(__component__ + 'code-block')
+@states({
+    rows: [
+        { id: 1, name: 'Blade output', hits: 0 },
+        { id: 2, name: 'JavaScript view', hits: 0 },
+        { id: 3, name: 'Scoped CSS', hits: 0 }
+    ],
+    nextId: 4,
+    log: []
+}: {rows: DemoRow[]; nextId: number; log: string[]})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.foreach_page.meta.title'))
+    @section('meta:description', trans('site.foreach_page.meta.description'))
+    @section('meta:keywords', trans('site.foreach_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.foreach_page.kicker') }}</span></p>
+        <h1>{{ trans('site.foreach_page.heading') }}</h1>
+        <p class="lab-lead">
+            {!! trans('site.foreach_page.lead') !!}
+        </p>
+
+        <div class="lab-toolbar">
+            <button class="button button-sm button-primary" @click(addRow())>{{ trans('site.foreach_page.btn_add') }}</button>
+            <button class="button button-sm" @click(shuffleRows())>{{ trans('site.foreach_page.btn_shuffle') }}</button>
+            <button class="button button-sm" @click(renameFirst())>{{ trans('site.foreach_page.btn_rename') }}</button>
+            <button class="button button-sm" @click(refetch())>{{ trans('site.foreach_page.btn_refetch') }}</button>
+            <button class="button button-sm" @click(clearLog())>{{ trans('site.foreach_page.btn_clear_log') }}</button>
+        </div>
+
+        {{-- Đọc bằng NGOẶC VUÔNG, không phải dấu chấm: `row.id` biên dịch thành
+             `$row->id` phía Blade, mà state khai báo trong @states là MẢNG PHP
+             nên SSR nổ trong khi CSR vẫn chạy. `row['id']` ra `$row['id']` /
+             `row['id']` — đúng ở cả hai phía. --}}
+        <ul class="lab-rows">
+            <li #foreach="rows as row" #key="row['id']">
+                <span class="lab-row-id">#{{ row['id'] }}</span>
+                <span class="lab-row-name">{{ row['name'] }}</span>
+                <span class="lab-row-hits">{{ row['hits'] }} {{ trans('site.foreach_page.hits') }}</span>
+                <button class="button button-xs" @click(bump(row['id']))>+1</button>
+                <button class="button button-xs" @click(removeRow(row['id']))>{{ trans('site.foreach_page.btn_delete') }}</button>
+            </li>
+        </ul>
+
+        {{-- KHÔNG dùng @show: Laravel đã có directive cùng tên (kết thúc section
+             rồi yield ngay) và nó nuốt mất bản của Saola. Xem /docs/status. --}}
+        <p @class({'lab-empty', 'is-hidden': rows.length !== 0})>{{ trans('site.foreach_page.empty') }}</p>
+
+        <h2>{{ trans('site.foreach_page.log_title') }}</h2>
+        {{-- @forelse có trong tài liệu nhưng compiler CHƯA cài: nó bị để nguyên
+             thành text, và nhánh Blade sinh ra PHP không hợp lệ → 500.
+             Dùng @foreach + một dòng rỗng có điều kiện. Xem /docs/status. --}}
+        <ol class="lab-log">
+            <li #foreach="log as entry">{{ entry }}</li>
+            <li @class({'is-muted', 'is-hidden': log.length !== 0})>{{ trans('site.foreach_page.log_empty') }}</li>
+        </ol>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.foreach_page.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.foreach_page.item1') !!}</li>
+            <li>{!! trans('site.foreach_page.item2') !!}</li>
+            <li>{!! trans('site.foreach_page.item3') !!}</li>
+        </ul>
+        <p class="lab-note">
+            {!! trans('site.foreach_page.aside_note') !!}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.foreach_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.foreach_page.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;states({ rows: [], nextId: 4 })
+
+&lt;template&gt;
+    &#64;foreach(rows as row)
+        &#64;key(row['id'])
+        &lt;li&gt;
+            &lt;span&gt;{{ row['name'] }}&lt;/span&gt;
+            &lt;button &#64;click(hit(row['id']))&gt;{{ row['hits'] }}&lt;/button&gt;
+        &lt;/li&gt;
+    &#64;endforeach
+&lt;/template&gt;
+
+&lt;script setup lang="ts"&gt;
+    /** Giữ ref cũ cho hàng không đổi → chỉ hàng thật sự đổi mới render lại. */
+    function hit(id: number) {
+        setRows(rows.map((r) =&gt; r['id'] === id ? { ...r, hits: r['hits'] + 1 } : r));
+    }
+&lt;/script&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    import type { DemoRow } from '@web/app/services/DemoTypes';
+    // Quy ước .sao: state và setter của nó là BIẾN trong closure của view —
+    // gọi trần (`rows`, `setRows(...)`), không qua `this`. Chỉ method do mình
+    // khai báo mới nằm trên `this`.
+    function note(text: string) {
+        const stamp = new Date().toLocaleTimeString('vi-VN');
+        setLog([`${stamp} — ${text}`, ...log].slice(0, 8));
+    }
+
+    function addRow() {
+        const id = nextId;
+        setNextId(id + 1);
+        setRows([...rows, { id, name: App.Helper.trans('site.foreach_page.new_row_name', { id }), hits: 0 }]);
+        note(App.Helper.trans('site.foreach_page.notes.add', { id }));
+    }
+
+    function removeRow(id: number) {
+        setRows(rows.filter(r => r.id !== id));
+        note(App.Helper.trans('site.foreach_page.notes.remove', { id }));
+    }
+
+    function bump(id: number) {
+        // Sửa TẠI CHỖ rồi set lại cùng reference: StateManager đối chiếu nội
+        // dung độ sâu một nên vẫn nhận, và slot các dòng khác không đổi.
+        const row = rows.find(r => r.id === id);
+        if (!row) return;
+        row.hits += 1;
+        setRows(rows);
+        note(App.Helper.trans('site.foreach_page.notes.bump', { id }));
+    }
+
+    function renameFirst() {
+        const first = rows[0];
+        if (!first) return;
+        first.name = first.name.endsWith('*') ? first.name.slice(0, -1) : first.name + '*';
+        setRows(rows);
+        note(App.Helper.trans('site.foreach_page.notes.rename_first'));
+    }
+
+    function shuffleRows() {
+        setRows([...rows].reverse());
+        note(App.Helper.trans('site.foreach_page.notes.shuffle'));
+    }
+
+    function refetch() {
+        // Mô phỏng dữ liệu vừa về từ server: CÙNG id, object mới hoàn toàn.
+        setRows(rows.map(r => ({ id: r.id, name: r.name, hits: r.hits })));
+        note(App.Helper.trans('site.foreach_page.notes.refetch'));
+    }
+
+    function clearLog() { setLog([]); }
+</script>

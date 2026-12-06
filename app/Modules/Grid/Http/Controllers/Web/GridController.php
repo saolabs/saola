@@ -29,7 +29,7 @@ class GridController extends WebController
             max(1, (int) $request->query('page', 1)),
         );
 
-        return $this->response($result + [
+        return $this->responseModule($result + [
             'search' => trim((string) $request->query('q', '')),
             'status' => (string) $request->query('status', ''),
             'sort' => (string) $request->query('sort', 'downloads'),
@@ -39,6 +39,6 @@ class GridController extends WebController
                 array_keys(PackageTable::STATUSES),
                 PackageTable::STATUSES,
             ),
-        ]);
+        ], 'index');
     }
 }

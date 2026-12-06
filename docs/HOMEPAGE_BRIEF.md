@@ -1,7 +1,7 @@
 # Brief trang chủ Saola
 
 Nguồn tham khảo: [inertiajs.com](https://inertiajs.com/), [laravel.com](https://laravel.com/).
-Trang đang xét: `saola/resources/saola/web/views/modules/home/index.sao` (292 dòng, **1.246 từ**).
+Trang đang xét: `saola/resources/saola/web/themes/default/views/modules/home/index.sao` (292 dòng, **1.246 từ**).
 
 ---
 

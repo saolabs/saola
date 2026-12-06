@@ -1,3 +1,4 @@
+<?php $__helper->addStyle('.contact-aside h1 em.s44ffe7d2 { color: var(--river); font-style: normal; }'); ?>
 @exec($__ONE_COMPONENT_REGISTRY__ = []) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
 
 @useState($name, '')
@@ -31,7 +32,7 @@
                     @endif
                     @endMarker('reactive', 'Bcontent12r1k2r1')
                     <label @class([$__VIEW_ID__ . '-Bcontent12r1k22', 's44ffe7d2'])><span @class([$__VIEW_ID__ . '-Bcontent12r1k221', 's44ffe7d2'])>What should we discuss?</span><select @class([$__VIEW_ID__ . '-Bcontent12r1k222', 's44ffe7d2']) @bind($topic)><option @class([$__VIEW_ID__ . '-Bcontent12r1k2221', 's44ffe7d2'])>Architecture review</option><option @class([$__VIEW_ID__ . '-Bcontent12r1k2222', 's44ffe7d2'])>Hydration migration</option><option @class([$__VIEW_ID__ . '-Bcontent12r1k2223', 's44ffe7d2'])>Compiler integration</option><option @class([$__VIEW_ID__ . '-Bcontent12r1k2224', 's44ffe7d2'])>Performance audit</option></select></label>
-                    <label @class([$__VIEW_ID__ . '-Bcontent12r1k23', 's44ffe7d2'])><span @class([$__VIEW_ID__ . '-Bcontent12r1k231', 's44ffe7d2'])>Context</span><textarea @class([$__VIEW_ID__ . '-Bcontent12r1k232', 's44ffe7d2']) @attr(['maxlength' => '500', 'placeholder' => 'What is the application doing today, and where does it become difficult?']) @bind($message)></textarea><small @class([$__VIEW_ID__ . '-Bcontent12r1k233', 's44ffe7d2'])>@startMarker('output', 'Bcontent12r1k233o1'){{ $messageLength }}@endMarker('output', 'Bcontent12r1k233o1') / 500</small></label>
+                    <label @class([$__VIEW_ID__ . '-Bcontent12r1k23', 's44ffe7d2'])><span @class([$__VIEW_ID__ . '-Bcontent12r1k231', 's44ffe7d2'])>Context</span><textarea @class([$__VIEW_ID__ . '-Bcontent12r1k232', 's44ffe7d2']) @attr(['maxlength' => '500', 'placeholder' => 'What is the application doing today, and where does it become difficult?']) @bind($message)>{{ $message }}</textarea><small @class([$__VIEW_ID__ . '-Bcontent12r1k233', 's44ffe7d2'])>@startMarker('output', 'Bcontent12r1k233o1'){{ $messageLength }}@endMarker('output', 'Bcontent12r1k233o1') / 500</small></label>
                     @startMarker('reactive', 'Bcontent12r1k2r2', ['stateKey' => ['attempted', 'messageLength'], 'type' => 'if'])
                     @if($attempted && $messageLength < 12)
                         <p @class([$__VIEW_ID__ . '-Bcontent12r1k2r2k11', 's44ffe7d2', 'form-error'])>Give us at least 12 characters of context.</p>

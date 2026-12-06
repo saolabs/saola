@@ -1,0 +1,75 @@
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.build.meta.title'))
+    @section('meta:description', trans('docs.build.meta.description'))
+    @section('meta:keywords', trans('docs.build.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>08</span> {{ trans('docs.build.hero.kicker') }}</p>
+                <h1>{{ trans('docs.build.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.build.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>BUILD</span> {{ trans('docs.build.section1.kicker') }}</p>
+            <h2>{{ trans('docs.build.section1.title') }}</h2>
+            <p>{!! trans('docs.build.section1.desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>sao-compile web</code></div><span>{!! trans('docs.build.commands.sao_compile') !!}</span><b>stage 1</b></div>
+                <div><div class="dt-key"><code>sao-compile all --watch</code></div><span>{!! trans('docs.build.commands.sao_watch') !!}</span><b>stage 1</b></div>
+                <div><div class="dt-key"><code>npm run build:web</code></div><span>{!! trans('docs.build.commands.npm_build') !!}</span><b>stage 2</b></div>
+                <div><div class="dt-key"><code>npm run dev:web</code></div><span>{!! trans('docs.build.commands.npm_dev') !!}</span><b>dev</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.build.section1.pipeline_title') }}</p>
+            <p>{!! trans('docs.build.section1.pipeline_desc') !!}</p>
+            <div class="code-window">
+                <div class="window-bar"><span>PIPELINE</span><b>{{ trans('docs.build.pipeline_box_title') }}</b></div>
+                <pre><code><span class="code-line">resources/saola/web/themes/default/views/modules/home/index.sao</span><span class="code-line code-indent-1">├─ resources/views/web/themes/default/views/modules/home/index.blade.php      (SSR)</span><span class="code-line code-indent-1">└─ resources/js/saola/web/views/modules/home/index.ts    (runtime)</span><span class="code-line code-gap"></span><span class="code-line">resources/js/saola/web/registry.ts   {{ trans('docs.build.pipeline_map_comment') }}</span><span class="code-line">public/static/saola/web/js/app.js    {{ trans('docs.build.pipeline_bundle_comment') }}</span></code></pre>
+            </div>
+            <p class="ov-sub">{{ trans('docs.build.section1.config_title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>sao.config.json</code></div><span>{{ trans('docs.build.configs.sao_config') }}</span><b>compiler</b></div>
+                <div><div class="dt-key"><code>config/sao.php</code></div><span>{{ trans('docs.build.configs.config_sao') }}</span><b>php</b></div>
+                <div><div class="dt-key"><code>config/spa.php</code></div><span>{{ trans('docs.build.configs.config_spa') }}</span><b>runtime</b></div>
+                <div><div class="dt-key"><code>vite.config.js</code></div><span>{!! trans('docs.build.configs.vite_config') !!}</span><b>bundler</b></div>
+            </div>
+
+            <p class="kicker"><span>QUALITY</span> {{ trans('docs.build.section2.kicker') }}</p>
+            <h2>{{ trans('docs.build.section2.title') }}</h2>
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Client</span>
+                    <h3>{{ trans('docs.build.section2.card1_title') }}</h3>
+                    <p>{{ trans('docs.build.section2.card1_desc') }}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Contract</span>
+                    <h3>{{ trans('docs.build.section2.card2_title') }}</h3>
+                    <p>{!! trans('docs.build.section2.card2_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Server</span>
+                    <h3>{{ trans('docs.build.section2.card3_title') }}</h3>
+                    <p>{{ trans('docs.build.section2.card3_desc') }}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.build.section2.card4_tag') }}</span>
+                    <h3>{{ trans('docs.build.section2.card4_title') }}</h3>
+                    <p>{{ trans('docs.build.section2.card4_desc') }}</p>
+                </div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.build.section2.tip') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/status') }}">
+            <div><span>{{ trans('site.docs.index.next.label') }}</span><strong>{{ trans('docs.status.hero.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('site.docs.index.next.button') }}</span>
+        </a>
+    @endblock
+</template>

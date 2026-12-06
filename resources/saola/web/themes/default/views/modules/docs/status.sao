@@ -1,0 +1,62 @@
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.status.meta.title'))
+    @section('meta:description', trans('docs.status.meta.description'))
+    @section('meta:keywords', trans('docs.status.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>09</span> {{ trans('docs.status.hero.kicker') }}</p>
+                <h1>{{ trans('docs.status.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.status.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>STATUS</span> {{ trans('docs.status.section.kicker') }}</p>
+            <h2>{{ trans('docs.status.section.title') }}</h2>
+            <p>{{ trans('docs.status.section.desc') }}</p>
+
+            <p class="ov-sub">{{ trans('docs.status.section.completed_title') }}</p>
+            <ul class="check-list">
+                <li>{{ trans('docs.status.section.item1') }}</li>
+                <li>{{ trans('docs.status.section.item2') }}</li>
+                <li>{{ trans('docs.status.section.item3') }}</li>
+                <li>{{ trans('docs.status.section.item4') }}</li>
+                <li>{{ trans('docs.status.section.item5') }}</li>
+                <li>{{ trans('docs.status.section.item6') }}</li>
+                <li>{!! trans('docs.status.section.item7') !!}</li>
+                <li>{!! trans('docs.status.section.item8') !!}</li>
+            </ul>
+
+            <p class="ov-sub">{{ trans('docs.status.section.limits_title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key">{!! trans('docs.status.limits.l1_key') !!}</div><span>{!! trans('docs.status.limits.l1_desc') !!}</span><b>runtime</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l2_key') !!}</div><span>{!! trans('docs.status.limits.l2_desc') !!}</span><b>runtime</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l3_key') !!}</div><span>{!! trans('docs.status.limits.l3_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l4_key') !!}</div><span>{!! trans('docs.status.limits.l4_desc') !!}</span><b>runtime</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l5_key') !!}</div><span>{!! trans('docs.status.limits.l5_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l6_key') !!}</div><span>{!! trans('docs.status.limits.l6_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l7_key') !!}</div><span>{!! trans('docs.status.limits.l7_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l8_key') !!}</div><span>{!! trans('docs.status.limits.l8_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l9_key') !!}</div><span>{!! trans('docs.status.limits.l9_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l10_key') !!}</div><span>{!! trans('docs.status.limits.l10_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l11_key') !!}</div><span>{!! trans('docs.status.limits.l11_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l12_key') !!}</div><span>{!! trans('docs.status.limits.l12_desc') !!}</span><b>compiler</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l13_key') !!}</div><span>{!! trans('docs.status.limits.l13_desc') !!}</span><b>runtime</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l14_key') !!}</div><span>{!! trans('docs.status.limits.l14_desc') !!}</span><b>contract</b></div>
+                <div><div class="dt-key">{!! trans('docs.status.limits.l15_key') !!}</div><span>{!! trans('docs.status.limits.l15_desc') !!}</span><b>routing</b></div>
+            </div>
+            <div class="ov-note ov-note--warn">
+                {{ trans('docs.status.section.note') }}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('components') }}">
+            <div><span>{{ trans('docs.status.next.label') }}</span><strong>{{ trans('docs.status.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.status.next.button') }}</span>
+        </a>
+    @endblock
+</template>

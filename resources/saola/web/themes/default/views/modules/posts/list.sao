@@ -1,0 +1,11 @@
+@props({
+    posts: [],
+    title: null,
+})
+<template>
+    <h1>{{ title }}</h1>
+    <ul>
+        <li #foreach="posts as post">{{ post.title }}</li>
+    </ul>
+    #test
+</template>

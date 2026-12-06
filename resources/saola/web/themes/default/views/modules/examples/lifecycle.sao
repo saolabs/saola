@@ -1,0 +1,114 @@
+@import(__component__ + 'code-block')
+@states({
+    counter: 0,
+    note: '',
+    events: []
+})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.lifecycle_page.meta.title'))
+    @section('meta:description', trans('site.lifecycle_page.meta.description'))
+    @section('meta:keywords', trans('site.lifecycle_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.lifecycle_page.kicker') }}</span></p>
+        <h1>{{ trans('site.lifecycle_page.heading') }}</h1>
+        <p class="lab-lead">
+            {!! trans('site.lifecycle_page.lead') !!}
+        </p>
+
+        <div class="lab-counter">
+            <div class="sao-stepper" style="padding: 4px;">
+                <button type="button" class="sao-stepper-btn" @click(setCounter(counter - 1)) aria-label="{{ trans('site.lifecycle_page.aria_dec') }}">−</button>
+                <span class="sao-stepper-val" style="min-width: 60px; font-size: 24px;">{{ counter }}</span>
+                <button type="button" class="sao-stepper-btn" @click(setCounter(counter + 1)) aria-label="{{ trans('site.lifecycle_page.aria_inc') }}">+</button>
+            </div>
+        </div>
+
+        <label class="lab-field">
+            <span>{{ trans('site.lifecycle_page.note_label') }}</span>
+            <input type="text" @bind(note) placeholder="{{ trans('site.lifecycle_page.note_placeholder') }}">
+        </label>
+
+        <div class="lab-toolbar">
+            <a class="button button-sm button-primary" href="{{ site_url('examples/foreach') }}">{{ trans('site.lifecycle_page.btn_leave') }}</a>
+            <button class="button button-sm" @click(goBack())>{{ trans('site.lifecycle_page.btn_back') }}</button>
+        </div>
+
+        <p class="lab-note">
+            {!! trans('site.lifecycle_page.page_note') !!}
+        </p>
+
+        <h2>{{ trans('site.lifecycle_page.hooks_title') }}</h2>
+        <ol class="lab-log">
+            <li #foreach="events as entry">{{ entry }}</li>
+            <li @class({'is-muted', 'is-hidden': events.length !== 0})>{{ trans('site.lifecycle_page.hooks_empty') }}</li>
+        </ol>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.lifecycle_page.aside_title') }}</h2>
+        <div class="directive-table">
+            <div><div class="dt-key"><code>mounting · mounted</code></div><span>{{ trans('site.lifecycle_page.st_mount') }}</span><b>mount</b></div>
+            <div><div class="dt-key"><code>starting · started</code></div><span>{{ trans('site.lifecycle_page.st_start') }}</span><b>start</b></div>
+            <div><div class="dt-key"><code>pausing · paused</code></div><span>{{ trans('site.lifecycle_page.st_pause') }}</span><b>pause</b></div>
+            <div><div class="dt-key"><code>resuming · resumed</code></div><span>{{ trans('site.lifecycle_page.st_resume') }}</span><b>resume</b></div>
+            <div><div class="dt-key"><code>stopping · stopped</code></div><span>{{ trans('site.lifecycle_page.st_stop') }}</span><b>stop</b></div>
+            <div><div class="dt-key"><code>unmounting · unmounted</code></div><span>{{ trans('site.lifecycle_page.st_unmount') }}</span><b>unmount</b></div>
+            <div><div class="dt-key"><code>destroying · destroyed</code></div><span>{{ trans('site.lifecycle_page.st_destroy') }}</span><b>destroy</b></div>
+        </div>
+        <p class="lab-note">
+            {!! trans('site.lifecycle_page.aside_note') !!}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.lifecycle_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.lifecycle_page.source_note') }}</p>
+        <code-block lang="sao">
+            @verbatim
+&lt;script setup lang="ts"&gt;
+    function mounted()   { log('mounted'); }
+    function started()   { log('started'); }
+    function paused()    { log('paused — vào PageCache'); }
+    function resumed()   { log('resumed — quay lại từ PageCache'); }
+    function destroyed() { log('destroyed'); }
+
+    function log(name: string) { setEvents([...events, name]); }
+&lt;/script&gt;
+            @endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    // state/setter gọi trần (biến closure); method của mình thì qua `this`.
+    function record(hook: string) {
+        const stamp = new Date().toLocaleTimeString("vi-VN");
+        setEvents([`${stamp} — ${hook}`, ...(events || [])].slice(0, 12));
+    }
+
+    function mounted() {
+        record("mounted");
+    }
+    function started() {
+        record(App.Helper.trans("site.lifecycle_demo.started"));
+    }
+    function paused() {
+        record(App.Helper.trans("site.lifecycle_demo.paused"));
+    }
+    function resumed() {
+        record(App.Helper.trans("site.lifecycle_demo.resumed"));
+    }
+    function stopped() {
+        console.info("[LifecycleDemo] stopped");
+    }
+    function destroyed() {
+        console.info("[LifecycleDemo] destroyed");
+    }
+
+    function goBack() {
+        window.history.back();
+    }
+</script>

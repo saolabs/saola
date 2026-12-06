@@ -1,0 +1,66 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.saola_kit.meta.title'))
+    @section('meta:description', trans('docs.rust.saola_kit.meta.description'))
+    @section('meta:keywords', trans('docs.rust.saola_kit.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>04</span> {{ trans('docs.rust.saola_kit.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.saola_kit.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.saola_kit.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>FEATURES</span> {{ trans('docs.rust.saola_kit.s1.kicker') }}</p>
+            <h2>{{ trans('docs.rust.saola_kit.s1.title') }}</h2>
+            <p>{!! trans('docs.rust.saola_kit.s1.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>context</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.context') !!}</span><b>default</b></div>
+                <div><div class="dt-key"><code>envelope</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.envelope') !!}</span><b>default</b></div>
+                <div><div class="dt-key"><code>view</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.view') !!}</span><b>SSR MiniJinja</b></div>
+                <div><div class="dt-key"><code>i18n</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.i18n') !!}</span><b>default</b></div>
+                <div><div class="dt-key"><code>tokens</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.tokens') !!}</span><b>Sanctum</b></div>
+                <div><div class="dt-key"><code>permission</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.permission') !!}</span><b>RBAC</b></div>
+                <div><div class="dt-key"><code>smtp</code> · <code>masks</code> · <code>repository</code></div><span>{!! trans('docs.rust.saola_kit.s1.items.extras') !!}</span><b>optional</b></div>
+            </div>
+
+            <p class="kicker"><span>SSR &amp; ENVELOPE</span> {{ trans('docs.rust.saola_kit.s2.kicker') }}</p>
+            <h2>{{ trans('docs.rust.saola_kit.s2.title') }}</h2>
+            <p>{!! trans('docs.rust.saola_kit.s2.desc') !!}</p>
+
+            <code-window label="RUST" title="PageResponse SSR + JSON Envelope" lang="rust">
+@verbatim
+use saola_kit::envelope::{render, ClientAuthProjection};
+
+render("web.landing", props)
+    .auth(ClientAuthProjection::guest("web"))
+    .title("Trang chủ")
+    .locale("vi")
+    .context("web")
+    .shell("_system.app")
+    .ssr_document("web.landing")
+    .ssr_site(site_object)
+    .ssr_system("__layout__", "web.layouts.")
+    .ssr_system("__component__", "web.components.")
+    .boot_config(boot)
+    .into_response_for(&request)
+@endverbatim
+            </code-window>
+
+            <div class="ov-note">
+                {!! trans('docs.rust.saola_kit.s2.note') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/rust/auth-admin') }}">
+            <div><span>{{ trans('docs.rust.saola_kit.next.label') }}</span><strong>{{ trans('docs.rust.saola_kit.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.saola_kit.next.button') }}</span>
+        </a>
+    @endblock
+</template>

@@ -1,0 +1,266 @@
+@import(__component__ + 'code-block')
+@import(__module__ + 'roster.item' as rosteritem)
+@states({
+    ids: [],
+    records: {},
+    editing: {},
+    lastSync: '',
+    syncError: '',
+    creating: false,
+    fName: '',
+    fEmail: '',
+    fGender: 'other',
+    fBirthdate: ''
+}: {ids: string[]; records: Record<string, RosterRecord | null>; editing: Record<string, boolean>; lastSync: string; syncError: string; creating: boolean; fName: string; fEmail: string; fGender: string; fBirthdate: string})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', 'Roster CRUD & Concurrent Sync Demo - Saola Lab')
+    @section('meta:description', trans('site.roster_page.meta.description'))
+    @section('meta:keywords', 'roster demo, concurrent editing, saola crud, api sync, component state isolation')
+
+    @block('main')
+        <div class="rs-page">
+            <p class="kicker"><span>{{ trans('site.roster_page.hero.kicker') }}</span></p>
+            <div class="workspace-topbar">
+                <div>
+                    <h1>{{ trans('site.roster_page.hero.title') }}</h1>
+                    <p class="lab-lead">{{ trans('site.roster_page.hero.lead') }}</p>
+                </div>
+                <div class="completion-ring">
+                    <strong>{{ ids.length }}</strong><span>users</span>
+                </div>
+            </div>
+
+            <p class="rs-lead">{{ trans('site.roster_page.lead') }}</p>
+
+            <dl class="rs-stats">
+                <div class="rs-stat">
+                    <dt>{{ trans('site.roster_page.stats.users') }}</dt>
+                    <dd>{{ ids.length }}</dd>
+                </div>
+                <div class="rs-stat">
+                    <dt>{{ trans('site.roster_page.stats.sync_interval') }}</dt>
+                    <dd>30 <small>{{ trans('site.roster_page.stats.seconds') }}</small></dd>
+                </div>
+                <div class="rs-stat">
+                    <dt>{{ trans('site.roster_page.stats.last_sync') }}</dt>
+                    <dd #if="lastSync === ''"><small>{{ trans('site.roster_page.stats.not_run') }}</small></dd>
+                    <dd #else>{{ lastSync }}</dd>
+                </div>
+            </dl>
+
+            <p #if="syncError !== ''" class="rs-alert rs-alert--danger rs-alert--error">{{ syncError }}</p>
+
+            <section class="rs-card">
+                <div class="rs-card-head">
+                    <h2>{{ trans('site.roster_page.hero.add_user') }}</h2>
+                    <p>{{ trans('site.roster_page.create_form.desc') }}</p>
+                </div>
+                <form class="rs-form-grid" @submit(createUser(event))>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.create_form.name_label') }}</span>
+                        <input type="text" placeholder="{{ trans('site.roster_page.create_form.name_placeholder') }}" @bind(fName)>
+                    </label>
+                    <label class="rs-field">
+                        <span>Email</span>
+                        <input type="email" placeholder="a@saola.dev" @bind(fEmail)>
+                    </label>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.create_form.gender_label') }}</span>
+                        <select @bind(fGender)>
+                            <option value="male">male</option>
+                            <option value="female">female</option>
+                            <option value="other">other</option>
+                        </select>
+                    </label>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.create_form.birth_label') }}</span>
+                        <input type="date" @bind(fBirthdate)>
+                    </label>
+                    <div class="rs-form-actions">
+                        <button type="submit" class="rs-btn rs-btn-primary" @disabled(creating)>{{ trans('site.roster_page.hero.btn_add') }}</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="rs-list-head">
+                <h2>{{ trans('site.roster_page.hero.records') }}</h2>
+                <div class="rs-list-tools">
+                    <span class="rs-pulse"><span class="rs-pulse-dot"></span> {{ trans('site.roster_page.auto_sync_30s') }}</span>
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-ghost" @click(load())>{{ trans('site.roster_page.hero.btn_sync') }}</button>
+                </div>
+            </div>
+
+            <div class="rs-list">
+                <div #foreach="ids as id" #key="id" class="rs-slot">
+                    {{-- record đổi ref ⇒ Component đẩy prop mới vào ĐÚNG instance con
+                         đang sống, nên state form của nó không bị thổi bay. --}}
+                    <rosteritem :uid="id" :record="records[id] ?? null" />
+                </div>
+            </div>
+
+            <p #if="ids.length === 0" class="rs-empty">{{ trans('site.roster_page.hero.empty') }}</p>
+        </div>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.roster_page.hero.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.roster_page.hero.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+@import(__module__ + 'roster.item' as rosteritem)
+@states({ ids: [], records: {} })
+
+<template>
+    <div class="rs-list">
+        @foreach(ids as id)
+            @key(id)
+            <div class="rs-slot">
+                {{-- Prop mới truyền vào đúng instance con đang sống --}}
+                <rosteritem :uid="id" :record="records[id] ?? null" />
+            </div>
+        @endforeach
+    </div>
+</template>
+@endverbatim
+        </code-block>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.roster_page.hero.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.roster_page.aside_item1') !!}</li>
+            <li>{!! trans('site.roster_page.aside_item2') !!}</li>
+            <li>{!! trans('site.roster_page.aside_item3') !!}</li>
+            <li>{!! trans('site.roster_page.aside_item4') !!}</li>
+        </ul>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    import type { RosterRecord } from '@web/app/services/DemoTypes';
+    import { errorMessage } from '@web/app/services/Errors';
+    const API = '/api/roster';
+
+    let _timer = undefined as ReturnType<typeof setInterval> | undefined;
+    let _off = [] as (() => void)[];
+
+    // ─── Lifecycle ──────────────────────────────────────────
+    // started/stopped: kích hoạt & huỷ kích hoạt bình thường.
+    // resumed/paused : quay lại & rời PageCache (DOM còn, view ngủ).
+    function started() { activate(); }
+    function resumed() { activate(); }
+    function stopped() { deactivate(); }
+    function paused() { deactivate(); }
+    function destroyed() { deactivate(); }
+
+    function activate() {
+        if (_timer) return;
+        _timer = setInterval(() => load(), 30000);
+        _off = [
+            // Hàng con báo lên "tôi đang mở form" — parent cần biết để KHÔNG
+            // gỡ hàng khi server đã xoá bản ghi đó.
+            App.Event.on('roster:editing', (uid: string, on: boolean) => {
+                const next = { ...editing };
+                if (on) next[uid] = true; else delete next[uid];
+                setEditing(next);
+            }),
+            // Bản ghi vừa lưu do chính hàng con đẩy lên — gộp ngay để hàng
+            // không hiện dữ liệu cũ trong lúc chờ lượt fetch kế tiếp.
+            App.Event.on('roster:record', (rec: RosterRecord) => {
+                if (!rec || !rec.uuid) return;
+                setRecords({ ...records, [rec.uuid]: rec });
+                if (!ids.includes(rec.uuid)) setIds([...ids, rec.uuid]);
+            }),
+            App.Event.on('roster:refresh', () => load())
+        ];
+        load();
+    }
+
+    function deactivate() {
+        clearInterval(_timer);
+        _timer = undefined;
+        (_off || []).forEach(off => off());
+        _off = [];
+    }
+
+    // ─── Fetch ──────────────────────────────────────────────
+    async function load() {
+        try {
+            const res = await App.Http.get(API);
+            setSyncError('');
+            applyServer(res.data.data || []);
+        } catch (e) {
+            setSyncError(App.Helper.trans('site.roster_page.errors.fetch_failed') + ': ' + errorMessage(e));
+        }
+    }
+
+    /**
+     * Hoà bản server vào state hiện tại.
+     *
+     * Hai quy tắc giữ cho form đang mở không bị đập:
+     *   1. updated_at không đổi ⇒ GIỮ NGUYÊN object ref cũ. Ref không đổi
+     *      thì Component không đẩy prop, hàng đó không render lại.
+     *   2. Bản ghi biến mất mà hàng đó đang được sửa ⇒ giữ id lại trong
+     *      danh sách và đặt record = null. null chính là tín hiệu "bia mộ"
+     *      để item view hiện khối "người khác vừa xoá".
+     */
+    function applyServer(list: RosterRecord[]) {
+        const byId: Record<string, RosterRecord> = {};
+        for (const u of list) byId[u.uuid] = u;
+
+        const nextIds = [];
+        for (const id of ids) {
+            if (byId[id] || editing[id]) nextIds.push(id);
+        }
+        for (const u of list) {
+            if (!ids.includes(u.uuid)) nextIds.push(u.uuid);
+        }
+
+        const nextRecords: Record<string, RosterRecord | null> = {};
+        let changed = nextIds.length !== ids.length;
+        for (let i = 0; i < nextIds.length; i++) {
+            const id = nextIds[i];
+            if (id !== ids[i]) changed = true;
+
+            const fresh = byId[id] || null;
+            const cur = records[id];
+            const same = fresh && cur && cur.updated_at === fresh.updated_at;
+            nextRecords[id] = same ? cur : fresh;
+            if (nextRecords[id] !== cur) changed = true;
+        }
+
+        if (changed) {
+            setIds(nextIds);
+            setRecords(nextRecords);
+        }
+        setLastSync(new Date().toLocaleTimeString());
+    }
+
+    // ─── Create ─────────────────────────────────────────────
+    async function createUser(event: Event) {
+        event.preventDefault();
+        if (creating) return;
+        setCreating(true);
+        try {
+            await App.Http.post(API, {
+                name: fName,
+                email: fEmail,
+                gender: fGender,
+                birthdate: fBirthdate
+            });
+            setFName('');
+            setFEmail('');
+            setFBirthdate('');
+            setSyncError('');
+            await load();
+        } catch (e) {
+            setSyncError(App.Helper.trans('site.roster_page.errors.create_failed') + ': ' + errorMessage(e));
+        } finally {
+            setCreating(false);
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="/static/saola/roster.css">

@@ -1,0 +1,163 @@
+@import(__component__ + 'code-block')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.sao_file.meta.title'))
+    @section('meta:description', trans('docs.sao_file.meta.description'))
+    @section('meta:keywords', trans('docs.sao_file.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>03</span> {{ trans('docs.sao_file.hero.kicker') }}</p>
+                <h1>{{ trans('docs.sao_file.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.sao_file.hero_desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>SFC</span> {{ trans('docs.sao_file.s1.kicker') }}</p>
+            <h2>{{ trans('docs.sao_file.s1.title') }}</h2>
+            <p>{!! trans('docs.sao_file.s1.desc') !!}</p>
+
+            <div class="stack-diagram">
+                <article>
+                    <span>01 / DECLARATIONS</span>
+                    <strong>{{ trans('docs.sao_file.s1.p1_title') }}</strong>
+                    <div class="stack-detail">
+                        <p>{!! trans('docs.sao_file.p1_desc') !!}</p>
+                        <p>{!! trans('docs.sao_file.p1_note') !!}</p>
+                    </div>
+                </article>
+                <article>
+                    <span>02 / TEMPLATE</span>
+                    <strong>{{ trans('docs.sao_file.s1.p2_title') }}</strong>
+                    <div class="stack-detail">
+                        <p>{!! trans('docs.sao_file.p2_desc') !!}</p>
+                    </div>
+                </article>
+                <article>
+                    <span>03 / SCRIPT SETUP</span>
+                    <strong>{{ trans('docs.sao_file.s1.p3_title') }} ({{ trans('docs.sao_file.p3_sub') }})</strong>
+                    <div class="stack-detail">
+                        <p>{!! trans('docs.sao_file.p3_desc1') !!}</p>
+                        <p>{!! trans('docs.sao_file.p3_desc2') !!}</p>
+                    </div>
+                </article>
+                <article>
+                    <span>04 / STYLE</span>
+                    <strong>{{ trans('docs.sao_file.s1.p4_title') }}</strong>
+                    <div class="stack-detail">
+                        <p>{!! trans('docs.sao_file.p4_desc') !!}</p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.sao_file.script_setup_title') }}</p>
+            <p>{{ trans('docs.sao_file.script_setup_desc') }}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.script_setup_table.fn_key') }}</code></div><span>{!! trans('docs.sao_file.script_setup_table.fn') !!}</span><b>methods</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.script_setup_table.state_key') }}</code></div><span>{!! trans('docs.sao_file.script_setup_table.state') !!}</span><b>closure</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.script_setup_table.lifecycle_key') }}</code></div><span>{!! trans('docs.sao_file.script_setup_table.lifecycle') !!}</span><b>lifecycle</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.script_setup_table.vars_key') }}</code></div><span>{!! trans('docs.sao_file.script_setup_table.vars') !!}</span><b>scope</b></div>
+            </div>
+
+            <div class="ov-note">
+                {!! trans('docs.sao_file.backward_compat') !!}
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.sao_file.modern_vs_legacy_title') }}</p>
+            <p>{{ trans('docs.sao_file.modern_vs_legacy_desc') }}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.modern_table.var_key') }}</code></div><span>{!! trans('docs.sao_file.modern_table.var') !!}</span><b>expression</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.modern_table.loop_key') }}</code></div><span>{!! trans('docs.sao_file.modern_table.loop') !!}</span><b>control</b></div>
+                <div><div class="dt-key"><code>Object Literal</code></div><span>Modern: <code>&#123;key: value&#125;</code> &nbsp;—&nbsp; Legacy: <code>['key' =&gt; $value]</code></span><b>literal</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.modern_table.concat_key') }}</code></div><span>{!! trans('docs.sao_file.modern_table.concat') !!}</span><b>string</b></div>
+                <div><div class="dt-key"><code>{{ trans('docs.sao_file.modern_table.ternary_key') }}</code></div><span>{!! trans('docs.sao_file.modern_table.ternary') !!}</span><b>operator</b></div>
+            </div>
+
+            <div class="ov-note">
+                {!! trans('docs.sao_file.preprocessor_note') !!}
+            </div>
+
+            <p class="kicker" style="margin-top: 56px;"><span>{{ trans('docs.sao_file.full_example.kicker') }}</span> {{ trans('docs.sao_file.full_example.title') }}</p>
+            <h2>{{ trans('docs.sao_file.full_source_title') }}</h2>
+            <p>{!! trans('docs.sao_file.full_source_desc') !!}</p>
+
+            <code-block lang="sao">
+@verbatim
+<!-- 1. KHAI BÁO ĐẦU FILE (Giữ đúng thứ tự) -->
+&#64;import('web.components.user-avatar')
+&#64;vars(currentUser: User, title: string = 'Hồ sơ người dùng')
+&#64;props({ theme: 'dark', showBio: true }: { theme: string; showBio: boolean })
+&#64;states({ count: 0, isEditing: false }: { count: number; isEditing: boolean })
+&#64;const(MAX_BIO_LENGTH: number = 250)
+&#64;let(canEdit: boolean = currentUser.id === 1)
+
+<!-- 2. TEMPLATE (Giao diện + Directives) -->
+&lt;template&gt;
+    &#64;extends(__layout__ + "public")
+    &#64;block('content')
+        &lt;div class="profile-card profile-card--{{ theme }}"&gt;
+            &lt;user-avatar :user="currentUser" size="large" /&gt;
+            &lt;h2&gt;{{ currentUser.name }}&lt;/h2&gt;
+            &lt;p class="title"&gt;{{ title }}&lt;/p&gt;
+
+            &#64;if(showBio)
+                &lt;p class="bio"&gt;{{ currentUser.bio }}&lt;/p&gt;
+            &#64;endif
+
+            &lt;div class="actions"&gt;
+                &lt;button &#64;click(setCount(count + 1))&gt;
+                    👍 {{ trans('docs.sao_file.full_example.likes') }}: {{ count }}
+                &lt;/button&gt;
+                &#64;if(canEdit)
+                    &lt;button &#64;click(setIsEditing(!isEditing))&gt;
+                        {{ isEditing ? trans('docs.sao_file.full_example.close') : trans('docs.sao_file.full_example.edit') }}
+                    &lt;/button&gt;
+                &#64;endif
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &#64;endblock
+&lt;/template&gt;
+
+<!-- 3. SCRIPT SETUP (Logic tương tác Client) -->
+&lt;script setup lang="ts"&gt;
+    function started() {
+        console.log('Component mounted for user:', currentUser.name);
+    }
+
+    function customMethod() {
+        setCount(0);
+    }
+&lt;/script&gt;
+
+<!-- 4. STYLE (CSS Scoped hoặc Global) -->
+&lt;style scoped&gt;
+    .profile-card {
+        padding: 24px;
+        border-radius: 12px;
+        background: #ffffff;
+    }
+    .profile-card--dark {
+        background: #18181b;
+        color: #ffffff;
+    }
+    .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+    }
+&lt;/style&gt;
+@endverbatim
+            </code-block>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/directives') }}">
+            <div><span>{{ trans('docs.sao_file.next.label') }}</span><strong>{{ trans('docs.sao_file.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.sao_file.next.button') }}</span>
+        </a>
+    @endblock
+</template>

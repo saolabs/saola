@@ -1,118 +1,48 @@
-# Controllers & Responses
+# Controllers và response
 
-## Base Controllers
+Cập nhật theo bộ package khóa ngày 01/11/2026; xem [kiến trúc](ARCHITECTURE.md).
 
-Saola cung cấp các base controller trong `app/Http/Controllers/`:
+## Các lớp cơ sở
 
-### WebController
+| Lớp ứng dụng | Kế thừa | Vai trò |
+|---|---|---|
+| `WebController` | `Saola\Core\Http\Controllers\BaseWebController` | SSR/JSON view của context web |
+| `AdminController` | `Saola\Admin\Http\AdminController` | Panel data, registry và shared list/form |
+| `ApiController` | `Saola\Core\Http\Controllers\BaseApiController` | JSON API |
 
-Kế thừa `Saola\Core\Http\Controllers\BaseWebController`.
+Web controller khai báo view rõ ràng hoặc dùng convention của route/module. Ví dụ trong controller User:
 
 ```php
-use App\Http\Controllers\WebController;
+return $this->response(['user' => $publicUser], '@module:profile');
+```
 
-class HomeController extends WebController
+`response()` chọn HTML/JSON theo request và giữ view identifier cho SPA. View route phải khớp namespace compiler; không suy đường Blade bằng cách nối chuỗi route name tùy ý. Không trả nguyên model credential vào payload.
+
+## User admin
+
+```php
+class UserController extends \App\Http\Controllers\AdminController
 {
-    public function index()
-    {
-        return $this->response([
-            'title' => 'Home',
-            'data' => [...],
-        ]);
-    }
+    protected $module = 'users';
 }
 ```
 
-`response()` tự động:
-- Resolve blade path từ route name (vd: `home.index` → `web/home/index.blade.php`)
-- Trả JSON nếu request expects JSON
-- Trả View nếu request là web
+Module provider đăng ký `menu/list/form`, service/query/save callable và gọi `UserController::routes($module)`. Các action kế thừa gồm `listPage`, `createPage`, `editPage`, `apiRecords`, `apiRecord`, `apiTransition`, `apiBulk`. Module có thể thêm action nghiệp vụ riêng. Registry này không yêu cầu một Resource subclass ở app.
 
-### AdminController
+GET page trả `view: admin.themes.classic.pages.resource` (hoặc theme được chọn) và `data.management`; HTML dùng cùng renderer. Editor có thể read-only. Mutation `_api` dùng JSON chuyên biệt của package, không bọc envelope API của core:
 
-Kế thừa `BaseWebController` với các methods CRUD sẵn:
-
-```php
-use App\Http\Controllers\AdminController;
-
-class UserController extends AdminController
-{
-    public function index() { /* List page */ }
-    public function list()  { /* Data listing (AJAX) */ }
-    public function detail($id) { /* Detail page */ }
-    public function create() { /* Create form */ }
-    public function edit($id) { /* Edit form */ }
-    public function trash()  { /* Trash page */ }
-}
-```
-
-### ApiController
-
-Kế thừa `Saola\Core\Http\Controllers\BaseApiController`.
-
-```php
-use App\Http\Controllers\ApiController;
-
-class UserApiController extends ApiController
-{
-    public function index()
-    {
-        return $this->success([
-            'users' => User::all(),
-        ]);
-    }
-
-    public function store(Request $request)
-    {
-        // validate & create
-        return $this->success($user, 'Created', 201);
-    }
-
-    public function destroy($id)
-    {
-        return $this->error('Not found', 404);
-    }
-}
-```
-
-## API Response Format
-
-### Success Response
 ```json
-{
-    "success": true,
-    "statusCode": 200,
-    "statusText": "ok",
-    "message": "Success",
-    "errors": [],
-    "data": { ... }
-}
+{"requestId":"UUID","values":{"name":"Example","email":"example@example.com","password":"example-password","password_confirmation":"example-password"}}
 ```
 
-### Error Response
+Tạo thành công trả `201` với `schema/id/redirect/replayed`. PUT gửi `revision` và `values`; revision lấy từ editor, cũ trả `409`. Không thêm `schema` vào request body. Request ID hỗ trợ retry tạo mới. Chi tiết URL và quyền trong [User](USER_MODULE.md).
+
+## User API
+
+User API gọi service sau authorization và FormRequest, rồi dùng `jsonSuccess($data, $message, $status)` hoặc `jsonError(...)` của core; không dùng helper `success()`/`error()` cũ. Response thành công có dạng:
+
 ```json
-{
-    "success": false,
-    "statusCode": 404,
-    "statusText": "not_found",
-    "message": "Not found",
-    "errors": ["Resource not found"],
-    "data": null
-}
+{"success":true,"statusCode":200,"statusText":"ok","message":"Success","errors":[],"data":{}}
 ```
 
-## Middleware
-
-### WebViewManager
-Middleware core cho web context. Xử lý view resolution, context binding, state injection.
-
-### Middleware Stack
-
-```
-Web:   ValidatePathEncoding → TrustProxies → HandleCors → PreventRequests
-       → TrimStrings → ConvertEmptyStrings → EncryptCookies → AddCookies
-       → StartSession → ShareErrors → CSRF → SubstituteBindings → WebViewManager
-
-API:   ValidatePathEncoding → TrustProxies → HandleCors → PreventRequests
-       → TrimStrings → ConvertEmptyStrings → Sanctum::statefulApi
-```
+`GET /api/users` whitelist `id/name/email` và trả thêm pagination. Các request lỗi validation/authorization dùng HTTP status thực tế. Session auth/CSRF chỉ gắn vào module User; không suy rằng mọi API demo đều dùng session. Xem `bootstrap/app.php`, provider context và provider module để xác định middleware thực tế.

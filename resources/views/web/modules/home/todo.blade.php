@@ -1,3 +1,5 @@
+<?php $__helper->addStyle('.todo-row.completed strong.s65ba99a8 { text-decoration: line-through; color: #79808b; }
+    .todo-row.completed .todo-check.s65ba99a8 { background: var(--river); border-color: var(--river); color: white; }'); ?>
 @exec($__ONE_COMPONENT_REGISTRY__ = ['code-block' => 'web.components.code-block']) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
 
 @vars($initialTodos =  [], $initialActiveCount = 0, $initialCompletedCount = 0)

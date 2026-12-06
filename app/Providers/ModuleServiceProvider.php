@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\ApiMiddleware;
+use App\Http\Middleware\WebMiddleware;
 use Illuminate\Support\ServiceProvider;
+use Saola\Core\Routing\Permission;
 use Saola\Core\System;
 
 class ModuleServiceProvider extends ServiceProvider
@@ -18,15 +22,14 @@ class ModuleServiceProvider extends ServiceProvider
             'display_name' => 'Admin',
             'slug' => 'admin',
             'prefix' => 'admin',
-            'middleware' => ['web', 'auth', 'permission:admin'],
-            'permission' => ['admin'],
+            'middleware' => ['web', 'session.auth', 'can:access-admin', \App\Http\Middleware\EnsureAdminEnabled::class],
+            'permission' => Permission::ACCESS,
         ]);
         System::context('api', [
             'prefix' => 'api',
             'middleware' => ['api'],
             'as' => 'api',
         ]);
-
 
         System::context('web', [
             'as' => 'web',
@@ -44,9 +47,9 @@ class ModuleServiceProvider extends ServiceProvider
     {
         // Register middleware aliases
         $router = $this->app['router'];
-        $router->aliasMiddleware('admin.context', \App\Http\Middleware\AdminMiddleware::class);
-        $router->aliasMiddleware('web.context', \App\Http\Middleware\WebMiddleware::class);
-        $router->aliasMiddleware('api.context', \App\Http\Middleware\ApiMiddleware::class);
+        $router->aliasMiddleware('admin.context', AdminMiddleware::class);
+        $router->aliasMiddleware('web.context', WebMiddleware::class);
+        $router->aliasMiddleware('api.context', ApiMiddleware::class);
         // Routes are registered by each module's ModuleServiceProvider::routes()
         // via Saola\Core\Providers\ModuleServiceProvider::boot().
     }
@@ -69,7 +72,7 @@ class ModuleServiceProvider extends ServiceProvider
     {
         $modulesPath = app_path('Modules');
 
-        if (!is_dir($modulesPath)) {
+        if (! is_dir($modulesPath)) {
             return;
         }
 
@@ -79,12 +82,12 @@ class ModuleServiceProvider extends ServiceProvider
     /**
      * Recursively register module providers within a given path.
      *
-     * @param string $path      Filesystem path to scan
-     * @param string $namespace PHP namespace prefix for this level
+     * @param  string  $path  Filesystem path to scan
+     * @param  string  $namespace  PHP namespace prefix for this level
      */
     protected function registerModuleProvidersInPath(string $path, string $namespace): void
     {
-        foreach (glob($path . '/*', GLOB_ONLYDIR) as $moduleDir) {
+        foreach (glob($path.'/*', GLOB_ONLYDIR) as $moduleDir) {
             $moduleName = basename($moduleDir);
 
             // Skip known internal directories
@@ -92,10 +95,10 @@ class ModuleServiceProvider extends ServiceProvider
                 continue;
             }
 
-            $moduleNamespace = $namespace . '\\' . $moduleName;
+            $moduleNamespace = $namespace.'\\'.$moduleName;
 
             // Register the module entry provider if present.
-            $providerClass = $moduleNamespace . '\\ModuleServiceProvider';
+            $providerClass = $moduleNamespace.'\\ModuleServiceProvider';
             if (class_exists($providerClass)) {
                 $this->app->register($providerClass);
             }

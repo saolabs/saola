@@ -1,0 +1,104 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.helpers.meta.title'))
+    @section('meta:description', trans('docs.helpers.meta.description'))
+    @section('meta:keywords', trans('docs.helpers.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>14</span> {{ trans('docs.helpers.hero.kicker') }}</p>
+                <h1>{!! trans('docs.helpers.hero.title') !!}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.helpers.hero.desc') }}</p>
+                <dl><div><dt>{{ trans('docs.helpers.stats.both') }}</dt><dd>52</dd></div><div><dt>{{ trans('docs.helpers.stats.disparity') }}</dt><dd>41</dd></div></dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>{{ trans('docs.helpers.kicker1') }}</span> {{ trans('docs.helpers.kicker1_sub') }}</p>
+            <h2>{{ trans('docs.helpers.title1') }}</h2>
+            <p>{{ trans('docs.helpers.desc1') }}</p>
+            <div class="code-window code-window-dark">
+                <div class="window-bar"><span>{{ trans('docs.helpers.box_tag') }}</span><b>{{ trans('docs.helpers.box_title') }}</b></div>
+                <pre><code><span class="code-line">&lt;p&gt;&#123;&#123; number_format(total) &#125;&#125;&lt;/p&gt;</span><span class="code-line code-gap"></span><span class="code-line code-indent-1">├─ blade  →  &#123;&#123; number_format($total) &#125;&#125;        (hàm builtin của PHP)</span><span class="code-line code-indent-1">└─ js     →  App.Helper.number_format(total)   (method của HelperService)</span></code></pre>
+            </div>
+            <div class="ov-note ov-note--warn">
+                {!! trans('docs.helpers.consequence') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.helpers.kicker2') }}</span> {{ trans('docs.helpers.kicker2_sub') }}</p>
+            <h2>{{ trans('docs.helpers.title2') }}</h2>
+            <p>{!! trans('docs.helpers.desc2') !!}</p>
+            <div class="ov-tags">
+                <span class="ov-tag">count</span><span class="ov-tag">strlen</span><span class="ov-tag">substr</span><span class="ov-tag">trim</span><span class="ov-tag">ltrim</span><span class="ov-tag">rtrim</span><span class="ov-tag">strtolower</span><span class="ov-tag">strtoupper</span><span class="ov-tag">ucfirst</span><span class="ov-tag">lcfirst</span><span class="ov-tag">str_replace</span><span class="ov-tag">explode</span><span class="ov-tag">implode</span><span class="ov-tag">number_format</span>
+                <span class="ov-tag">abs</span><span class="ov-tag">min</span><span class="ov-tag">max</span><span class="ov-tag">ceil</span><span class="ov-tag">floor</span><span class="ov-tag">round</span><span class="ov-tag">sqrt</span>
+                <span class="ov-tag">is_array</span><span class="ov-tag">is_null</span><span class="ov-tag">is_numeric</span><span class="ov-tag">is_string</span><span class="ov-tag">isset</span><span class="ov-tag">empty</span>
+                <span class="ov-tag">in_array</span><span class="ov-tag">array_key_exists</span><span class="ov-tag">array_merge</span><span class="ov-tag">array_push</span><span class="ov-tag">array_pop</span><span class="ov-tag">array_unique</span>
+                <span class="ov-tag">json_encode</span><span class="ov-tag">json_decode</span><span class="ov-tag">md5</span><span class="ov-tag">sha1</span><span class="ov-tag">base64_encode</span><span class="ov-tag">base64_decode</span>
+                <span class="ov-tag">date</span><span class="ov-tag">time</span><span class="ov-tag">mktime</span><span class="ov-tag">strtotime</span><span class="ov-tag">now</span><span class="ov-tag">today</span>
+                <span class="ov-tag">collect</span><span class="ov-tag">href</span><span class="ov-tag">asset</span><span class="ov-tag">url</span><span class="ov-tag">old</span><span class="ov-tag">dd</span><span class="ov-tag">dump</span>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.helpers.href_note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.helpers.kicker3') }}</span> {{ trans('docs.helpers.kicker3_sub') }}</p>
+            <h2>{{ trans('docs.helpers.title3') }}</h2>
+
+            <p class="ov-sub">{{ trans('docs.helpers.g1_title') }}</p>
+            <p>{!! trans('docs.helpers.g1_desc') !!}</p>
+            <div class="ov-tags ov-tags--warn">
+                <span class="ov-tag">config</span><span class="ov-tag">env</span><span class="ov-tag">auth</span><span class="ov-tag">request</span><span class="ov-tag">response</span><span class="ov-tag">session</span><span class="ov-tag">cache</span><span class="ov-tag">logger</span><span class="ov-tag">abort</span><span class="ov-tag">redirect</span><span class="ov-tag">mix</span>
+            </div>
+            <div class="ov-note">
+                {{ trans('docs.helpers.g1_workaround') }}
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.helpers.g2_title') }}</p>
+            <p>{!! trans('docs.helpers.g2_desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>addDays</code> <code>addHours</code> <code>addMinutes</code><br><code>subDays</code> <code>subHours</code> <code>subMinutes</code></div><span>{{ trans('docs.helpers.g2_carbon_1') }}</span><b>{{ trans('docs.helpers.tag_datetime') }}</b></div>
+                <div><div class="dt-key"><code>diffInDays</code> <code>diffInHours</code><br><code>diffInMinutes</code> <code>diffInSeconds</code></div><span>{{ trans('docs.helpers.g2_carbon_2') }}</span><b>{{ trans('docs.helpers.tag_datetime') }}</b></div>
+                <div><div class="dt-key"><code>formatDate</code> <code>formatNumber</code> <code>formatCurrency</code></div><span>{!! trans('docs.helpers.g2_format_snake') !!}</span><b>{{ trans('docs.helpers.tag_format') }}</b></div>
+                <div><div class="dt-key"><code>slug</code></div><span>{!! trans('docs.helpers.g2_slug') !!}</span><b>{{ trans('docs.helpers.tag_string') }}</b></div>
+                <div><div class="dt-key"><code>truncate</code></div><span>{!! trans('docs.helpers.g2_truncate') !!}</span><b>{{ trans('docs.helpers.tag_string') }}</b></div>
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.helpers.g3_title') }}</p>
+            <p>{!! trans('docs.helpers.g3_desc') !!}</p>
+            <div class="ov-tags ov-tags--warn">
+                <span class="ov-tag">isMobile</span><span class="ov-tag">isTablet</span><span class="ov-tag">isDesktop</span><span class="ov-tag">getDeviceType</span><span class="ov-tag">scrollTo</span><span class="ov-tag">copyToClipboard</span><span class="ov-tag">isInViewport</span><span class="ov-tag">getUrlParams</span><span class="ov-tag">buildUrl</span><span class="ov-tag">updateTitle</span><span class="ov-tag">updateDescription</span><span class="ov-tag">updateKeywords</span><span class="ov-tag">format</span><span class="ov-tag">parse</span><span class="ov-tag">createFromFormat</span>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.helpers.g3_workaround') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.helpers.kicker4') }}</span> {{ trans('docs.helpers.kicker4_sub') }}</p>
+            <h2>{!! trans('docs.helpers.title4') !!}</h2>
+            <p>{!! trans('docs.helpers.desc4') !!}</p>
+            <code-window label="SAO" title="modules/report/index.sao" lang="html">
+@verbatim
+<p>{{ collect(orders).where('status', 'paid').sum('total') }}</p>
+@endverbatim
+            </code-window>
+            <div class="ov-tags">
+                <span class="ov-tag">map</span><span class="ov-tag">filter</span><span class="ov-tag">reject</span><span class="ov-tag">reduce</span><span class="ov-tag">each</span><span class="ov-tag">pluck</span><span class="ov-tag">where</span><span class="ov-tag">whereIn</span><span class="ov-tag">whereNotIn</span><span class="ov-tag">first</span><span class="ov-tag">last</span><span class="ov-tag">sum</span><span class="ov-tag">avg</span><span class="ov-tag">min</span><span class="ov-tag">max</span><span class="ov-tag">count</span><span class="ov-tag">sortBy</span><span class="ov-tag">sortByDesc</span><span class="ov-tag">groupBy</span><span class="ov-tag">keyBy</span><span class="ov-tag">unique</span><span class="ov-tag">flatten</span><span class="ov-tag">chunk</span><span class="ov-tag">take</span><span class="ov-tag">skip</span><span class="ov-tag">merge</span><span class="ov-tag">reverse</span><span class="ov-tag">values</span><span class="ov-tag">keys</span><span class="ov-tag">contains</span><span class="ov-tag">isEmpty</span><span class="ov-tag">isNotEmpty</span><span class="ov-tag">toArray</span><span class="ov-tag">join</span><span class="ov-tag">tap</span><span class="ov-tag">pipe</span>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.helpers.kicker5') }}</span> {{ trans('docs.helpers.kicker5_sub') }}</p>
+            <h2>{{ trans('docs.helpers.title5') }}</h2>
+            <ul class="check-list">
+                <li>{!! trans('docs.helpers.rule1') !!}</li>
+                <li>{!! trans('docs.helpers.rule2') !!}</li>
+                <li>{{ trans('docs.helpers.rule3') }}</li>
+            </ul>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/runtime') }}">
+            <div><span>{{ trans('docs.helpers.next.label') }}</span><strong>{{ trans('docs.helpers.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.helpers.next.button') }}</span>
+        </a>
+    @endblock
+</template>

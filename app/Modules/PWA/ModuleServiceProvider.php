@@ -38,7 +38,7 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
             });
 
         System::context('admin')
-            ->module(['slug' => 'pwa', 'priority' => 1])
+            ->module(['slug' => 'pwa', 'prefix' => 'pwa', 'priority' => 1])
             ->controller(AdminPWAController::class)
             ->as('pwa')
             ->title('PWA Management')

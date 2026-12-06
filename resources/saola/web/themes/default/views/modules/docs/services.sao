@@ -1,0 +1,78 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.services.meta.title'))
+    @section('meta:description', trans('docs.services.meta.description'))
+    @section('meta:keywords', trans('docs.services.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>06</span> {{ trans('docs.services.hero.kicker') }}</p>
+                <h1>{{ trans('docs.services.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.services.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>LAYERS</span> {{ trans('docs.services.section1.kicker') }}</p>
+            <h2>{{ trans('docs.services.section1.title') }}</h2>
+            <p>{{ trans('docs.services.section1.desc') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>Controller</code></div><span>{{ trans('docs.services.section1.controller') }}</span><b>HTTP</b></div>
+                <div><div class="dt-key"><code>Service</code></div><span>{{ trans('docs.services.section1.service') }}</span><b>service</b></div>
+                <div><div class="dt-key"><code>Repository</code></div><span>{{ trans('docs.services.section1.repository') }}</span><b>data</b></div>
+                <div><div class="dt-key"><code>Model</code></div><span>{{ trans('docs.services.section1.model') }}</span><b>ORM</b></div>
+            </div>
+
+            <p class="kicker"><span>BINDING</span> {{ trans('docs.services.section2.kicker') }}</p>
+            <h2>{{ trans('docs.services.section2.title') }}</h2>
+            <p>{!! trans('docs.services.section2.desc') !!}</p>
+            <code-window label="PHP" title="app/Modules/User/ModuleServiceProvider.php" lang="php">
+@verbatim
+public function register(): void
+{
+    $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
+    $this->app->bind(UserServiceInterface::class, UserService::class);
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>SERVICE</span> {{ trans('docs.services.section3.kicker') }}</p>
+            <h2>{{ trans('docs.services.section3.title') }}</h2>
+            <code-window label="PHP" title="app/Modules/User/Services/UserService.php" lang="php">
+@verbatim
+class UserService extends Service implements UserServiceInterface
+{
+    public function __construct(private UserRepositoryInterface $repo) {}
+
+    public function create(array $data)
+    {
+        static::on('user.creating', function ($data) { return $data; });
+        $user = $this->repo->create($data);
+        static::trigger('user.created', $user);
+        return $user;
+    }
+}
+@endverbatim
+            </code-window>
+            <p>{!! trans('docs.services.section3.desc') !!}</p>
+            <div class="ov-note">
+                {!! trans('docs.services.section3.note') !!}
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.services.section3.built_in_title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>BaseService</code></div><span>{!! trans('docs.services.section3.base_service') !!}</span><b>core</b></div>
+                <div><div class="dt-key"><code>ModuleService</code></div><span>{{ trans('docs.services.section3.module_service') }}</span><b>core</b></div>
+                <div><div class="dt-key"><code>ViewService</code></div><span>{{ trans('docs.services.section3.view_service') }}</span><b>core</b></div>
+                <div><div class="dt-key"><code>ThemeService</code></div><span>{{ trans('docs.services.section3.theme_service') }}</span><b>core</b></div>
+            </div>
+
+            <p class="ov-note">
+                {!! trans('docs.services.section3.note_return') !!}
+            </p>
+        </div>
+    @endblock
+</template>

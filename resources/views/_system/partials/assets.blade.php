@@ -35,7 +35,10 @@
 @endif
 @if($__bundles->isDev())
     <script type="module" src="{{ $__viteClientUrl }}"></script>
-    <script type="module" src="{{ $__cssUrl }}"></script>
+    {{-- <link>, KHÔNG phải <script type=module>: module chạy sau khi parse xong
+         mới chèn <style>, nên trang vẽ trần trước (FOUC). Vite trả CSS thật cho
+         request Accept: text/css, HMR vẫn thay <link> tại chỗ. --}}
+    <link rel="stylesheet" href="{{ $__cssUrl }}">
     @if($__themeAssets['css'])
         <link rel="stylesheet" href="{{ $__themeAssets['css'] }}">
     @endif

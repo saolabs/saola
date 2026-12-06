@@ -1,0 +1,270 @@
+@import(__component__ + 'code-block')
+<script setup lang="ts">
+    import type { GridStatusFilter } from '@web/app/services/GridData';
+
+    @props({initial = 0, title = ''}: {initial: number; title: string})
+    @let(cardPath: string = __base__ + 'modules.components.statcard')
+    @importView(cardPath as StatCard)
+    @importView(__base__ + 'components.code-block' as CodeBlock)
+    @asset(logo = 'images/logo.svg')
+    @state(count: number = initial, status: GridStatusFilter = '')
+    @computed(doubled: number = count * 2)
+    const maxWin: number = window.innerWidth;
+    
+    function increment() { setCount(count + step); }
+    function reset() { setCount(initial); setStatus(''); }
+    function showStable() { setStatus('stable'); }
+</script>
+
+{{-- Khai báo bên ngoài vẫn dùng chung phạm vi với setup. --}}
+@const(step: number = 1)
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.setup_page.meta.title'))
+    @section('meta:description', trans('site.setup_page.meta.description'))
+    @section('meta:keywords', trans('site.setup_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.setup_page.kicker') }}</span></p>
+        <h1>{{ title ? title : trans('site.setup_page.title') }}</h1>
+        <p class="lab-lead">{{ trans('site.setup_page.lead') }}</p>
+
+        <div class="lab-toolbar">
+            <button id="setup-increment" class="button button-sm button-primary" @click(increment())>
+                <span>{{ trans('site.setup_page.btn_increment') }}</span>
+            </button>
+            <button id="setup-reset" class="button button-sm" @click(reset())>
+                <span>{{ trans('site.setup_page.btn_reset') }}</span>
+            </button>
+            <button id="setup-stable" class="button button-sm" @click(showStable())>
+                <span>{{ trans('site.setup_page.btn_stable') }}</span>
+            </button>
+        </div>
+
+        <div class="setup-grid">
+            <div class="setup-card">
+                <span class="setup-card__label">{{ trans('site.setup_page.card_counter_label') }}</span>
+                <div class="setup-card__value">
+                    <strong id="setup-count" class="setup-num">{{ count }}</strong>
+                </div>
+                <span class="setup-card__hint">{!! trans('site.setup_page.card_counter_hint') !!}</span>
+            </div>
+
+            <div class="setup-card">
+                <span class="setup-card__label">{{ trans('site.setup_page.card_computed_label') }}</span>
+                <div class="setup-card__value">
+                    <strong id="setup-doubled" class="setup-num setup-num--accent">{{ doubled }}</strong>
+                </div>
+                <span class="setup-card__hint">{!! trans('site.setup_page.card_computed_hint') !!}</span>
+            </div>
+
+            <div class="setup-card">
+                <span class="setup-card__label">{{ trans('site.setup_page.card_filter_label') }}</span>
+                <div class="setup-card__value">
+                    <span id="setup-status" @class({'setup-chip': true, 'setup-chip--active': status === 'stable'})>{{ status === '' ? trans('site.setup_page.card_filter_all') : status }}</span>
+                </div>
+                <span class="setup-card__hint">{!! trans('site.setup_page.card_filter_hint') !!}</span>
+            </div>
+
+            <div class="setup-card">
+                <span class="setup-card__label">{{ trans('site.setup_page.card_asset_label') }}</span>
+                <div class="setup-card__value">
+                    <code id="setup-asset" class="setup-asset-code">{{ logo }}</code>
+                </div>
+                <span class="setup-card__hint">{!! trans('site.setup_page.card_asset_hint') !!}</span>
+            </div>
+        </div>
+
+        <div class="setup-import-preview">
+            <StatCard :label="trans('site.setup_page.preview_label')" :value="trans('site.setup_page.preview_value')" />
+        </div>
+
+        <div class="setup-code-section">
+            <h2>{{ trans('site.setup_page.source_section_title') }}</h2>
+            <p class="lab-lead">{{ trans('site.setup_page.source_section_lead') }}</p>
+            <CodeBlock lang="sao">
+@verbatim
+&lt;script setup lang="ts"&gt;
+    import type { GridStatusFilter } from '@web/app/services/GridData';
+
+    &#64;props({initial = 0, title = 'Khai báo trong setup'}: {
+        initial: number;
+        title: string;
+    })
+    &#64;let(cardPath: string = __base__ + 'modules.components.statcard')
+    &#64;importView(cardPath as StatCard)
+    &#64;asset(logo = 'images/logo.svg')
+    &#64;state(count: number = initial, status: GridStatusFilter = '')
+    &#64;computed(doubled: number = count * 2)
+
+    function increment() { setCount(count + step); }
+    function reset() { setCount(initial); setStatus(''); }
+    function showStable() { setStatus('stable'); }
+&lt;/script&gt;
+
+{{-- Khai báo bên ngoài vẫn dùng chung phạm vi với setup. --}}
+&#64;const(step: number = 1)
+
+&lt;template&gt;
+    &#64;extends(__layout__ + 'lab')
+    &#64;block('main')
+        &lt;h1&gt;{{ title }}&lt;/h1&gt;
+        &lt;button &#64;click(increment())&gt;Tăng&lt;/button&gt;
+        &lt;button &#64;click(reset())&gt;Đặt lại&lt;/button&gt;
+        &lt;button &#64;click(showStable())&gt;Chọn stable&lt;/button&gt;
+
+        &lt;p&gt;Số lần bấm: {{ count }}&lt;/p&gt;
+        &lt;p&gt;Nhân đôi: {{ doubled }}&lt;/p&gt;
+        &lt;p&gt;Trạng thái: {{ status === '' ? 'Tất cả' : status }}&lt;/p&gt;
+        &lt;p&gt;Asset: {{ logo }}&lt;/p&gt;
+        &lt;StatCard label="View import qua biến" value="SSR + client" /&gt;
+    &#64;endblock
+&lt;/template&gt;
+@endverbatim
+            </CodeBlock>
+        </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.setup_page.aside_title') }}</h2>
+        <div class="directive-table">
+            <div><div class="dt-key"><code>&#64;props</code></div><span>{!! trans('site.setup_page.dt_props') !!}</span><b>props</b></div>
+            <div><div class="dt-key"><code>&#64;state</code></div><span>{!! trans('site.setup_page.dt_state') !!}</span><b>reactivity</b></div>
+            <div><div class="dt-key"><code>&#64;computed</code></div><span>{!! trans('site.setup_page.dt_computed') !!}</span><b>computed</b></div>
+            <div><div class="dt-key"><code>&#64;let · &#64;const</code></div><span>{!! trans('site.setup_page.dt_scope') !!}</span><b>scope</b></div>
+            <div><div class="dt-key"><code>&#64;importView</code></div><span>{!! trans('site.setup_page.dt_components') !!}</span><b>components</b></div>
+            <div><div class="dt-key"><code>&#64;asset</code></div><span>{!! trans('site.setup_page.dt_assets') !!}</span><b>assets</b></div>
+        </div>
+
+        <p class="lab-note">
+            {!! trans('site.setup_page.aside_note') !!}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.setup_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.setup_page.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&lt;script setup lang="ts"&gt;
+    &#64;props({initial = 0}: {initial: number})
+    &#64;state(count: number = initial)
+    &#64;computed(doubled: number = count * 2)
+    &#64;const(step: number = 1)
+
+    function increment() { setCount(count + step); }
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;button &#64;click(increment())&gt;+{{ step }}&lt;/button&gt;
+    &lt;p&gt;{{ count }} × 2 = {{ doubled }}&lt;/p&gt;
+&lt;/template&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<style scoped>
+    .setup-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 20px 0 28px;
+    }
+
+    .setup-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 20px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--r-card);
+        box-shadow: var(--shadow-card);
+        transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .setup-card:hover {
+        border-color: var(--river);
+        transform: translateY(-1px);
+    }
+
+    .setup-card__label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+    }
+
+    .setup-card__value {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+    }
+
+    .setup-num {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -.03em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+    }
+
+    .setup-num--accent {
+        color: var(--river);
+    }
+
+    .setup-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--mist);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+
+    .setup-chip--active {
+        background: rgba(14, 124, 134, .12);
+        color: #0e7c86;
+        border: 1px solid rgba(14, 124, 134, .3);
+    }
+
+    .setup-asset-code {
+        font-size: 12.5px;
+        padding: 4px 8px;
+        background: var(--mist);
+        border-radius: 6px;
+        color: var(--river);
+        word-break: break-all;
+    }
+
+    .setup-card__hint {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+
+    .setup-card__hint code {
+        font-size: 11px;
+    }
+
+    .setup-import-preview {
+        margin: 24px 0 36px;
+    }
+
+    .setup-code-section {
+        margin-top: 36px;
+    }
+
+    .setup-code-section h2 {
+        margin-bottom: 6px;
+    }
+</style>

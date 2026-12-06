@@ -12,6 +12,7 @@ test('the getting started guide initializes props state and computed through Lar
     $code = Blade::compileString($prefix.'{{ $count }}:{{ $doubled }}');
     $__helper = new class {
         public function setState(...$args): void {}
+        public function addStyle(...$args): void {}
     };
     $__VIEW_PATH__ = 'test.guide';
     $__VIEW_ID__ = 'guide';

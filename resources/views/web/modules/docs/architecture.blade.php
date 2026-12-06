@@ -89,7 +89,7 @@ saola-project/
 │   │   │   ├── app/
 │   │   │   │   ├── bootstrap.ts   # export default defineBundle({...}) riêng cho web
 │   │   │   │   └── services/
-│   │   │   ├── views/             # Views .sao: layouts/, modules/, components/, partials/
+│   │   │   ├── themes/default/views/ # Views .sao: layouts/, modules/, components/, partials/
 │   │   │   └── assets/            # CSS, images riêng cho web
 │   │   ├── admin/                 # CONTEXT 'admin' (Trang quản trị)
 │   │   │   ├── app/bootstrap.ts   # Bundle riêng cho admin
@@ -280,7 +280,7 @@ resources/saola/
 │   ├── app/
 │   │   ├── bootstrap.ts           # Khai báo bundle riêng cho context web
 │   │   └── services/              # HighlightService, NavigationService...
-│   ├── views/
+│   ├── themes/default/views/
 │   │   ├── layouts/               # base.sao, docs.sao, public.sao, workspace.sao
 │   │   ├── modules/               # Page views: home/, docs/, roster/, user/...
 │   │   ├── components/            # UI components tái sử dụng: code-window.sao, statcard.sao
@@ -486,7 +486,7 @@ public function configureViews(): void
 @endverbatim
 @exec($__env->stopSection())
 @exec($__code_window__6_content = $__env->yieldContent($__ONE_COMPONENT_REGISTRY__['code-window'].'_6'))
-@include('web.components.code-window', ['label' => "SAOLA", 'title' => "resources/saola/web/views/modules/posts/list.sao", 'lang' => "html", '__ONE_CHILDREN_CONTENT__' => $__code_window__6_content])
+@include('web.components.code-window', ['label' => "SAOLA", 'title' => "resources/saola/web/themes/default/views/modules/posts/list.sao", 'lang' => "html", '__ONE_CHILDREN_CONTENT__' => $__code_window__6_content])
 @endMarker('component', 'Bdoc2c7')
 
             <p @class([$__VIEW_ID__ . '-Bdoc2e39_', 'kicker'])><span @class([$__VIEW_ID__ . '-Bdoc2e39_1'])>05. PIPELINE &amp; HYDRATION</span> Chu trình biên dịch &amp; Thực thi</p>

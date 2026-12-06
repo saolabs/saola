@@ -8,7 +8,7 @@ export default defineConfig({
     setupFiles: ['./tests/setup.js'],
     // E2E cần server chạy + Chromium thật → tách khỏi `npm test` (đang là watch
     // mode: mỗi lần lưu file sẽ spawn lại browser). Chạy bằng `npm run test:e2e`.
-    exclude: ['**/node_modules/**', '**/dist/**', 'tests/e2e/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/vendor/**', 'tests/e2e/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

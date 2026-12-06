@@ -1,0 +1,12 @@
+<template>
+    @extends(__layout__ + "public")
+    @section('meta:title', trans('site.abc_page.sub_meta_title'))
+    @section('meta:description', trans('site.abc_page.sub_meta_description'))
+    @section('meta:keywords', trans('site.abc_page.sub_meta_keywords'))
+    @block('content')
+        <section class="ping">
+            <h1>{!! trans('site.abc_page.sub_heading') !!}</h1>
+            <p>{!! trans('site.abc_page.sub_desc') !!}</p>
+        </section>
+    @endblock
+</template>

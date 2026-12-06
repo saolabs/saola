@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        require_once app_path('Support/site-helpers.php');
     }
 
     /**
@@ -49,12 +49,10 @@ class AppServiceProvider extends ServiceProvider
     public function configureViews(): void
     {
         app(ViewContextManager::class)->registerContext('web', [
-            'base' => 'web',
+            'base' => 'web.themes.default.views',
         ]);
 
-        app(ViewContextManager::class)->registerContext('admin', [
-            'base' => 'admin',
-        ]);
+        // The admin package selects its theme base and projects it for each request.
     }
 
     protected function configureDefaults(): void

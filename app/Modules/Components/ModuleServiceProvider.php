@@ -10,15 +10,20 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 {
     public function register(): void
     {
-        // Trang ví dụ — không có service.
     }
 
     public function routes(): void
     {
-        System::context('web')->module('components', ['prefix' => '/components', 'priority' => 2])
-            ->controller(ComponentsController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
-            });
+        foreach (config('site.locales', ['en' => ['prefix' => '']]) as $locale => $settings) {
+            $prefix = trim($settings['prefix'] . '/components', '/');
+
+            System::context('web')->module('components', ['prefix' => '/' . $prefix, 'priority' => 2])
+                ->controller(ComponentsController::class)
+                ->group(function ($module) use ($locale) {
+                    $suffix = $locale === 'en' ? '' : '.' . $locale;
+                    $module->get('/', 'index')->name('index' . $suffix)->viewModule('index');
+                    $module->get('.html', 'index')->name('index.html' . $suffix)->viewModule('index');
+                });
+        }
     }
 }

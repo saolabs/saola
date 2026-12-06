@@ -1,0 +1,66 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.core_kit.meta.title'))
+    @section('meta:description', trans('docs.core_kit.meta.description'))
+    @section('meta:keywords', trans('docs.core_kit.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>13</span> {{ trans('docs.core_kit.hero.kicker') }}</p>
+                <h1>{{ trans('docs.core_kit.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.core_kit.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>ENGINES</span> {{ trans('docs.core_kit.engines.kicker') }}</p>
+            <h2>{{ trans('docs.core_kit.engines.title') }}</h2>
+            <p>{!! trans('docs.core_kit.engines.desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>ViewContextManager</code></div><span>{{ trans('docs.core_kit.engines.vc_manager') }}</span><b>view</b></div>
+                <div><div class="dt-key"><code>ViewContextRegistry</code></div><span>{{ trans('docs.core_kit.engines.vc_registry') }}</span><b>view</b></div>
+                <div><div class="dt-key"><code>ViewPathResolver</code></div><span>{{ trans('docs.core_kit.engines.vp_resolver') }}</span><b>view</b></div>
+                <div><div class="dt-key"><code>ViewEngine</code> · <code>ViewManager</code></div><span>{{ trans('docs.core_kit.engines.view_engine') }}</span><b>view</b></div>
+                <div><div class="dt-key"><code>ViewDataEngine</code></div><span>{{ trans('docs.core_kit.engines.view_data') }}</span><b>view</b></div>
+                <div><div class="dt-key"><code>CacheEngine</code></div><span>{!! trans('docs.core_kit.engines.cache_engine') !!}</span><b>cache</b></div>
+                <div><div class="dt-key"><code>ShortCode</code></div><span>{!! trans('docs.core_kit.engines.shortcode') !!}</span><b>content</b></div>
+                <div><div class="dt-key"><code>DCryptEngine</code></div><span>{{ trans('docs.core_kit.engines.dcrypt') }}</span><b>security</b></div>
+                <div><div class="dt-key"><code>JsonData</code></div><span>{{ trans('docs.core_kit.engines.jsondata') }}</span><b>data</b></div>
+            </div>
+
+            <p class="kicker"><span>FOUNDATION</span> {{ trans('docs.core_kit.async.kicker') }}</p>
+            <h2>{{ trans('docs.core_kit.async.title') }}</h2>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>Queue</code></div><span>{!! trans('docs.core_kit.async.queue') !!}</span><b>queue</b></div>
+                <div><div class="dt-key"><code>QueueWork</code></div><span>{{ trans('docs.core_kit.async.queue_work') }}</span><b>queue</b></div>
+                <div><div class="dt-key"><code>Email</code></div><span>{!! trans('docs.core_kit.async.email') !!}</span><b>mail</b></div>
+                <div><div class="dt-key"><code>Mailer\Job</code></div><span>{{ trans('docs.core_kit.async.mailer_job') }}</span><b>mail</b></div>
+                <div><div class="dt-key"><code>Await</code></div><span>{{ trans('docs.core_kit.async.await') }}</span><b>async</b></div>
+                <div><div class="dt-key"><code>Promise</code></div><span>{{ trans('docs.core_kit.async.promise') }}</span><b>async</b></div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.core_kit.async.note') !!}
+            </div>
+
+            <p class="kicker"><span>OUTBOUND</span> {{ trans('docs.core_kit.outbound.kicker') }}</p>
+            <h2>{{ trans('docs.core_kit.outbound.title') }}</h2>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>Http\Client</code> · <code>Curl</code></div><span>{!! trans('docs.core_kit.outbound.http_client') !!}</span><b>network</b></div>
+                <div><div class="dt-key"><code>Http\BaseApi</code></div><span>{{ trans('docs.core_kit.outbound.base_api') }}</span><b>network</b></div>
+                <div><div class="dt-key"><code>Crawler</code> · <code>Crawl</code></div><span>{{ trans('docs.core_kit.outbound.crawler') }}</span><b>network</b></div>
+                <div><div class="dt-key"><code>Files\File</code></div><span>{!! trans('docs.core_kit.outbound.file') !!}</span><b>file</b></div>
+                <div><div class="dt-key"><code>FileConverter</code> · <code>FileType</code></div><span>{{ trans('docs.core_kit.outbound.converter') }}</span><b>file</b></div>
+                <div><div class="dt-key"><code>FileUploaded</code></div><span>{!! trans('docs.core_kit.outbound.uploaded') !!}</span><b>file</b></div>
+                <div><div class="dt-key"><code>Locale</code></div><span>{!! trans('docs.core_kit.outbound.locale') !!}</span><b>locale</b></div>
+            </div>
+            <p>{!! trans('docs.core_kit.outbound.locale_desc') !!}</p>
+
+            <p class="ov-note">
+                {!! trans('docs.core_kit.outbound.note') !!}
+            </p>
+        </div>
+    @endblock
+</template>

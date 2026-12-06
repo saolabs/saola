@@ -15,10 +15,15 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('ping', ['prefix' => '/ping', 'priority' => 5])
-            ->controller(PingController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
-            });
+        foreach (config('site.locales', ['en' => ['prefix' => '']]) as $locale => $settings) {
+            $prefix = trim($settings['prefix'] . '/ping', '/');
+            $suffix = $locale === 'en' ? '' : '.' . $locale;
+
+            System::context('web')->module('ping', ['prefix' => '/' . $prefix, 'priority' => 5])
+                ->controller(PingController::class)
+                ->group(function ($module) use ($suffix) {
+                    $module->get('/', 'index')->name('index' . $suffix)->viewModule('index');
+                });
+        }
     }
 }

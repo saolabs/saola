@@ -1,0 +1,301 @@
+@import(__component__ + 'code-block')
+
+<script setup lang="ts">
+    interface Row {
+        id: string;
+        name: string;
+        on: boolean;
+    }
+
+    @states({
+        mode = 'a',
+        n = 0,
+        rows = [
+            { id: 'r1', name: 'Hàng một', on: true },
+            { id: 'r2', name: 'Hàng hai', on: false },
+            { id: 'r3', name: 'Hàng ba', on: true }
+        ]
+    }: {
+        mode: string;
+        n: number;
+        rows: Row[];
+    })
+
+    function pickA() { setMode('a'); }
+    function pickB() { setMode('b'); }
+    function pickX() { setMode('x'); }
+    function bump()  { setN(n + 1); }
+    function toggleFirst() {
+        setRows(rows.map((r, i) => i === 0 ? { ...r, on: !r['on'] } : r));
+    }
+</script>
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.tagdirectives_page.meta.title'))
+    @section('meta:description', trans('site.tagdirectives_page.meta.description'))
+    @section('meta:keywords', trans('site.tagdirectives_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.tagdirectives_page.kicker') }}</span></p>
+        <h1>{{ trans('site.tagdirectives_page.heading') }}</h1>
+        <p class="kb-lead">
+            {!! trans('site.tagdirectives_page.lead') !!}
+        </p>
+
+        <div class="td-toolbar">
+            <div class="td-control-group">
+                <span class="td-group-label">{{ trans('site.tagdirectives_page.select_mode') }}</span>
+                <div class="td-segmented">
+                    <button id="btn-a" type="button" @class({'td-seg-btn': true, 'is-active': mode === 'a'}) @click(pickA)>
+                        <span>mode = a</span>
+                    </button>
+                    <button id="btn-b" type="button" @class({'td-seg-btn': true, 'is-active': mode === 'b'}) @click(pickB)>
+                        <span>mode = b</span>
+                    </button>
+                    <button id="btn-x" type="button" @class({'td-seg-btn': true, 'is-active': mode === 'x'}) @click(pickX)>
+                        <span>mode = x</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="td-control-group">
+                <span class="td-group-label">{{ trans('site.tagdirectives_page.actions') }}</span>
+                <div class="td-actions">
+                    <button id="btn-bump" type="button" class="td-btn" @click(bump)>
+                        <span>{{ trans('site.tagdirectives_page.btn_bump') }}</span>
+                    </button>
+                    <button id="btn-toggle" type="button" class="td-btn" @click(toggleFirst)>
+                        <span>{{ trans('site.tagdirectives_page.btn_toggle') }}</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="td-status-pill">
+                <span>mode = <b id="out-mode">{{ mode }}</b></span>
+                <span class="td-status-sep">·</span>
+                <span>n = <b id="out-n">{{ n }}</b></span>
+            </div>
+        </div>
+
+        <div class="td-grid">
+            <div class="td-col-wrap">
+                <header class="td-col-header">
+                    <span class="badge-alt">{{ trans('site.tagdirectives_page.badge_block') }}</span>
+                </header>
+
+                <section id="viaBlock" class="td-col">
+                    <h2>&#64;if / &#64;switch / &#64;foreach</h2>
+
+                    @if(mode === 'a')
+                    <p class="td-branch">{{ trans('site.tagdirectives_page.branch_a') }}</p>
+                    @elseif(mode === 'b')
+                    <p class="td-branch">{{ trans('site.tagdirectives_page.branch_b') }}</p>
+                    @else
+                    <p class="td-branch">{{ trans('site.tagdirectives_page.branch_other') }}</p>
+                    @endif
+
+                    <div class="td-tabs">
+                        @switch(mode)
+                        @case('a')
+                        <span class="td-tab">{{ trans('site.tagdirectives_page.tab_a') }}</span>
+                        @break
+                        @case('b')
+                        <span class="td-tab">{{ trans('site.tagdirectives_page.tab_b') }}</span>
+                        @break
+                        @default
+                        <span class="td-tab">{{ trans('site.tagdirectives_page.tab_default') }}</span>
+                        @endswitch
+                    </div>
+
+                    <ul class="td-list">
+                        @foreach(rows as row)
+                        @key(row['id'])
+                        <li class="td-row">
+                            <span>{{ row['name'] }}</span>
+                            @if(row['on'])
+                            <b class="td-flag">{{ trans('site.tagdirectives_page.flag_on') }}</b>
+                            @endif
+                        </li>
+                        @endforeach
+                    </ul>
+
+                    <p class="td-count">
+                        @for(i = 0; i < n; i++)
+                        <i class="td-dot">•</i>
+                        @endfor
+                    </p>
+                </section>
+
+                <div class="td-demo-code">
+                    <span class="dc-code-label">{{ trans('site.tagdirectives_page.source_block_label') }}</span>
+                    <code-block lang="sao">
+@verbatim
+&lt;template&gt;
+    {{-- 1. Rẽ nhánh @if --}}
+    &#64;if(mode === 'a')
+        &lt;p class="td-branch"&gt;nhánh A&lt;/p&gt;
+    &#64;elseif(mode === 'b')
+        &lt;p class="td-branch"&gt;nhánh B&lt;/p&gt;
+    &#64;else
+        &lt;p class="td-branch"&gt;nhánh khác&lt;/p&gt;
+    &#64;endif
+
+    {{-- 2. Chọn nhánh @switch --}}
+    &lt;div class="td-tabs"&gt;
+        &#64;switch(mode)
+            &#64;case('a')
+                &lt;span class="td-tab"&gt;tab A&lt;/span&gt;
+                &#64;break
+            &#64;case('b')
+                &lt;span class="td-tab"&gt;tab B&lt;/span&gt;
+                &#64;break
+            &#64;default
+                &lt;span class="td-tab"&gt;tab mặc định&lt;/span&gt;
+        &#64;endswitch
+    &lt;/div&gt;
+
+    {{-- 3. Vòng lặp @foreach có @key --}}
+    &lt;ul class="td-list"&gt;
+        &#64;foreach(rows as row)
+            &#64;key(row['id'])
+            &lt;li class="td-row"&gt;
+                &lt;span&gt;{{ row['name'] }}&lt;/span&gt;
+                &#64;if(row['on'])
+                    &lt;b class="td-flag"&gt;bật&lt;/b&gt;
+                &#64;endif
+            &lt;/li&gt;
+        &#64;endforeach
+    &lt;/ul&gt;
+
+    {{-- 4. Vòng lặp @for --}}
+    &lt;p class="td-count"&gt;
+        &#64;for(i = 0; i &lt; n; i++)
+            &lt;i class="td-dot"&gt;•&lt;/i&gt;
+        &#64;endfor
+    &lt;/p&gt;
+&lt;/template&gt;
+@endverbatim
+                    </code-block>
+                </div>
+            </div>
+
+            <div class="td-col-wrap">
+                <header class="td-col-header">
+                    <span class="badge-recommended">{{ trans('site.tagdirectives_page.badge_tag') }}</span>
+                </header>
+
+                <section id="viaTag" class="td-col td-col--highlight">
+                    <h2>#if / #switch / #foreach</h2>
+
+                    <p class="td-branch" #if="mode === 'a'">{{ trans('site.tagdirectives_page.branch_a') }}</p>
+                    <p class="td-branch" #elseif="mode === 'b'">{{ trans('site.tagdirectives_page.branch_b') }}</p>
+                    <p class="td-branch" #else>{{ trans('site.tagdirectives_page.branch_other') }}</p>
+
+                    <div class="td-tabs" #switch="mode">
+                        <span class="td-tab" #case="'a'">{{ trans('site.tagdirectives_page.tab_a') }}</span>
+                        <span class="td-tab" #case="'b'">{{ trans('site.tagdirectives_page.tab_b') }}</span>
+                        <span class="td-tab" #default>{{ trans('site.tagdirectives_page.tab_default') }}</span>
+                    </div>
+
+                    <ul class="td-list">
+                        <li class="td-row" #foreach="rows as row" #key="row['id']">
+                            <span>{{ row['name'] }}</span>
+                            <b class="td-flag" #if="row['on']">{{ trans('site.tagdirectives_page.flag_on') }}</b>
+                        </li>
+                    </ul>
+
+                    <p class="td-count">
+                        <i class="td-dot" #for="i = 0; i < n; i++">•</i>
+                    </p>
+                </section>
+
+                <div class="td-demo-code">
+                    <span class="dc-code-label">{{ trans('site.tagdirectives_page.source_tag_label') }}</span>
+                    <code-block lang="sao">
+@verbatim
+&lt;template&gt;
+    {{-- 1. Rẽ nhánh #if trên thẻ --}}
+    &lt;p class="td-branch" #if="mode === 'a'"&gt;nhánh A&lt;/p&gt;
+    &lt;p class="td-branch" #elseif="mode === 'b'"&gt;nhánh B&lt;/p&gt;
+    &lt;p class="td-branch" #else&gt;nhánh khác&lt;/p&gt;
+
+    {{-- 2. Chọn nhánh #switch trên thẻ cha --}}
+    &lt;div class="td-tabs" #switch="mode"&gt;
+        &lt;span class="td-tab" #case="'a'"&gt;tab A&lt;/span&gt;
+        &lt;span class="td-tab" #case="'b'"&gt;tab B&lt;/span&gt;
+        &lt;span class="td-tab" #default&gt;tab mặc định&lt;/span&gt;
+    &lt;/div&gt;
+
+    {{-- 3. Vòng lặp #foreach và #key trên thẻ con --}}
+    &lt;ul class="td-list"&gt;
+        &lt;li class="td-row" #foreach="rows as row" #key="row['id']"&gt;
+            &lt;span&gt;{{ row['name'] }}&lt;/span&gt;
+            &lt;b class="td-flag" #if="row['on']"&gt;bật&lt;/b&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+
+    {{-- 4. Vòng lặp #for trên thẻ --}}
+    &lt;p class="td-count"&gt;
+        &lt;i class="td-dot" #for="i = 0; i &lt; n; i++"&gt;•&lt;/i&gt;
+    &lt;/p&gt;
+&lt;/template&gt;
+@endverbatim
+                    </code-block>
+                </div>
+            </div>
+        </div>
+
+        <div class="td-shared-script">
+            <span class="dc-code-label">{!! trans('site.tagdirectives_page.source_shared_label') !!}</span>
+            <code-block lang="sao">
+@verbatim
+&lt;script setup lang="ts"&gt;
+    interface Row {
+        id: string;
+        name: string;
+        on: boolean;
+    }
+
+    &#64;states({
+        mode = 'a',
+        n = 0,
+        rows = [
+            { id: 'r1', name: 'Hàng một', on: true },
+            { id: 'r2', name: 'Hàng hai', on: false },
+            { id: 'r3', name: 'Hàng ba', on: true }
+        ]
+    }: {
+        mode: string;
+        n: number;
+        rows: Row[];
+    })
+
+    function pickA() { setMode('a'); }
+    function pickB() { setMode('b'); }
+    function pickX() { setMode('x'); }
+    function bump()  { setN(n + 1); }
+    function toggleFirst() {
+        setRows(rows.map((r, i) => i === 0 ? { ...r, on: !r['on'] } : r));
+    }
+&lt;/script&gt;
+@endverbatim
+            </code-block>
+        </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.tagdirectives_page.aside_title') }}</h2>
+        <div class="directive-table">
+            <div><div class="dt-key"><code>#if #elseif #else</code></div><span>{!! trans('site.tagdirectives_page.dt_if') !!}</span><b>{{ trans('site.tagdirectives_page.dt_if_badge') }}</b></div>
+            <div><div class="dt-key"><code>#switch #case #default</code></div><span>{!! trans('site.tagdirectives_page.dt_switch') !!}</span><b>{{ trans('site.tagdirectives_page.dt_switch_badge') }}</b></div>
+            <div><div class="dt-key"><code>#foreach #for #while</code></div><span>{!! trans('site.tagdirectives_page.dt_loop') !!}</span><b>{{ trans('site.tagdirectives_page.dt_loop_badge') }}</b></div>
+            <div><div class="dt-key"><code>#key</code></div><span>{!! trans('site.tagdirectives_page.dt_key') !!}</span><b>{{ trans('site.tagdirectives_page.dt_key_badge') }}</b></div>
+        </div>
+        <p class="lab-note">
+            {!! trans('site.tagdirectives_page.aside_note') !!}
+        </p>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/tag-directives.css">

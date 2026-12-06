@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from 'vitest';
-import { BASE, launchBrowser, openHydrated, probeServer, waitHydrated } from './support';
+import { BASE, appPath, launchBrowser, openHydrated, probeServer, waitHydrated } from './support';
 
 const serverUp = await probeServer('/examples/board');
 
@@ -10,8 +10,8 @@ it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', 
     const title = `Board delete regression ${Date.now()}`;
     let id: number | undefined;
     try {
-        const created = page.waitForResponse(r => r.url().endsWith('/examples/board/card') && r.request().method() === 'POST');
-        await page.getByLabel('Tiêu đề thẻ mới').fill(title);
+        const created = page.waitForResponse(r => r.url().endsWith('/examples/board/cards') && r.request().method() === 'POST');
+        await page.locator('.kb-new input').fill(title);   // nhãn aria đổi theo bản dịch
         await page.locator('.kb-new button').click();
         const response = await created;
         expect(response.ok()).toBe(true);
@@ -19,7 +19,7 @@ it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', 
         id = columns.flatMap((col: any) => col.cards).find((card: any) => card.title === title).id;
         const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
         expect(token).toBeTruthy();
-        const deleted = page.waitForResponse(r => r.url().endsWith(`/examples/board/card/${id}`) && r.request().method() === 'DELETE');
+        const deleted = page.waitForResponse(r => r.url().endsWith(`/examples/board/cards/${id}`) && r.request().method() === 'DELETE');
         await page.locator('.kb-card').filter({ hasText: title }).getByRole('button', { name: 'Xoá', exact: true }).click();
         const removed = await deleted;
         expect(removed.request().headers()['x-sao-response']).toBe('json');
@@ -32,7 +32,7 @@ it.skipIf(!serverUp)('deletes a board card with JSON and CSRF request options', 
     } finally {
         if (id !== undefined) {
             const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
-            await page.request.delete(`${BASE}/examples/board/card/${id}`, { headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token || '' } });
+            await page.request.delete(`${BASE}/examples/board/cards/${id}`, { headers: { Accept: 'application/json', 'X-CSRF-TOKEN': token || '' } });
         }
         await browser.close();
     }
@@ -67,8 +67,8 @@ it.skipIf(!serverUp)('cleans up slideshow timers and hover listeners across SPA 
         await page.evaluate(() => {
             (window as any).__oldUsecase = document.querySelector('.usecase-tab-container');
         });
-        await page.locator('a[href="/about"]:visible').first().click();
-        await page.waitForURL(`${BASE}/about`);
+        await page.locator(`a[href="${appPath('/about.html')}"]:visible`).first().click();
+        await page.waitForURL(`${BASE}/about.html`);
         await page.waitForFunction(() => (window as any).__slideshowTimers.size === 0);
         // A detached/cached element must no longer start a timer through its old listener.
         expect(await page.evaluate(() => {
@@ -77,8 +77,8 @@ it.skipIf(!serverUp)('cleans up slideshow timers and hover listeners across SPA 
             previous.dispatchEvent(new MouseEvent('mouseleave'));
             return (window as any).__slideshowTimers.size;
         })).toBe(0);
-        await page.locator('a[href="/"]:visible').first().click();
-        await page.waitForURL(`${BASE}/`);
+        await page.locator(`a[href="${appPath('/')}"]:visible`).first().click();
+        await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === appPath('/').replace(/\/$/, ''));
         await page.waitForFunction(() => (window as any).__slideshowTimers.size === 1);
     } finally {
         await browser.close();

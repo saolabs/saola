@@ -13,7 +13,7 @@ use Tests\TestCase;
  */
 class RosterApiTest extends TestCase
 {
-    private const URL = '/api/api/roster';
+    private const URL = '/api/roster';
 
     private string $path;
     private ?string $backup = null;

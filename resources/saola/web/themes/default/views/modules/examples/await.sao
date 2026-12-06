@@ -1,0 +1,62 @@
+@import(__component__ + 'code-block')
+@vars(generatedAt = '', renderedBy = '', stats = [])
+@await
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.await_page.meta.title'))
+    @section('meta:description', trans('site.await_page.meta.description'))
+    @section('meta:keywords', trans('site.await_page.meta.keywords'))
+
+    {{-- PHỤ THUỘC dữ liệu await → nằm trong render().
+         SSR: Blade điền sẵn. CSR: chờ App.Http.get() xong mới có. --}}
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.await_page.kicker') }}</span></p>
+        <h1>{!! trans('site.await_page.heading') !!}</h1>
+        <p class="await-demo-meta">
+            {{ trans('site.await_page.data_generated') }} <strong>{{ generatedAt }}</strong> · {{ trans('site.await_page.pipeline') }}
+            <strong>{{ renderedBy }}</strong>
+        </p>
+        <ul class="await-demo-stats">
+            <li #foreach="stats as row"><span>{{ row.label }}</span><b>{{ row.value }}</b></li>
+        </ul>
+    @endblock
+
+    {{-- TĨNH, không đụng biến await → compiler dồn cả hai vào prerender():
+         một @block (outlet thứ hai của layout) và một @section ngắn.
+         Chính chỗ này từng bị đánh rơi khỏi đầu ra JS: SSR hiện, CSR mất. --}}
+    @block('aside')
+        <h2>{{ trans('site.await_page.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.await_page.check_url') !!}</li>
+            <li>{!! trans('site.await_page.check_spa') !!}</li>
+            <li>{!! trans('site.await_page.check_outlet') !!}</li>
+        </ul>
+        <p class="await-demo-note">
+            {!! trans('site.await_page.aside_note') !!}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.await_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.await_page.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;vars(generatedAt = '', renderedBy = '', stats = [])
+
+{{-- Thiếu &#64;await thì điều hướng SPA dựng view KHI CHƯA có dữ liệu:
+     mọi &#64;foreach ra rỗng, chỉ tải thẳng URL mới đúng. --}}
+&#64;await
+
+&lt;template&gt;
+    &lt;p&gt;Dữ liệu sinh lúc &lt;strong&gt;{{ generatedAt }}&lt;/strong&gt;&lt;/p&gt;
+    &lt;ul&gt;
+        &#64;foreach(stats as row)
+            &lt;li&gt;&lt;span&gt;{{ row.label }}&lt;/span&gt;&lt;b&gt;{{ row.value }}&lt;/b&gt;&lt;/li&gt;
+        &#64;endforeach
+    &lt;/ul&gt;
+&lt;/template&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>

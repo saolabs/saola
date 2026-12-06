@@ -1,0 +1,139 @@
+@import(__component__ + 'code-block')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.getting_started.meta.title'))
+    @section('meta:description', trans('docs.getting_started.meta.description'))
+    @section('meta:keywords', trans('docs.getting_started.meta.keywords'))
+    @block('doc')
+        <section class="page-hero page-hero-start">
+            <div><p class="kicker"><span>04 / GETTING STARTED</span> {{ trans('docs.getting_started.hero.kicker') }}</p><h1>{!! trans('docs.getting_started.hero.title') !!}</h1></div>
+            <div class="page-hero-aside"><p>{{ trans('docs.getting_started.hero.desc') }}</p><dl><div><dt>TIME TO MODEL</dt><dd>{{ trans('docs.getting_started.hero.time') }}</dd></div><div><dt>REQUIRES</dt><dd>{{ trans('docs.getting_started.hero.requires') }}</dd></div></dl></div>
+        </section>
+
+        <section class="start-layout">
+            <aside><span>{{ trans('docs.getting_started.aside_title') }}</span><a href="#install">{{ trans('docs.getting_started.nav.install') }}</a><a href="#editor">{{ trans('docs.getting_started.nav.editor') }}</a><a href="#module">{{ trans('docs.getting_started.nav.module') }}</a><a href="#view">{{ trans('docs.getting_started.nav.view') }}</a><a href="#compile">{{ trans('docs.getting_started.nav.compile') }}</a><a href="#verify">{{ trans('docs.getting_started.nav.verify') }}</a></aside>
+            <div class="start-steps">
+                <article id="install"><span>00</span><div><p class="kicker"><span>INSTALL</span> {{ trans('docs.getting_started.steps.s0_kicker') }}</p><h2>{{ trans('docs.getting_started.steps.s0_title') }}</h2><p>{!! trans('docs.getting_started.steps.s0_desc') !!}</p>
+                    <code-block lang="bash">
+@verbatim
+composer require saola/core saola/compiler
+npm install --save-dev @saolabs/builder
+npm install @saolabs/client
+@endverbatim
+                    </code-block>
+                    <p>{!! trans('docs.getting_started.steps.s0_tip') !!}</p>
+                </div></article>
+                <article id="editor"><span>IDE</span><div><p class="kicker"><span>EXTENSION</span> {{ trans('docs.getting_started.steps.editor_kicker') }}</p><h2>{{ trans('docs.getting_started.steps.editor_title') }}</h2><p>{!! trans('docs.getting_started.steps.editor_desc') !!}</p>
+                    <p style="margin: 12px 0 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+                        <a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support" target="_blank" rel="noopener noreferrer">{{ trans('docs.getting_started.steps.editor_marketplace_btn') }}</a>
+                        <a class="button button-light" href="/downloads/saola-language-support-1.2.2.vsix" download="saola-language-support-1.2.2.vsix">{{ trans('docs.getting_started.steps.editor_download_btn') }}</a>
+                    </p>
+                    <code-block lang="bash">
+@verbatim
+# VS Code Marketplace (ID: saolabs.saola-language-support)
+code --install-extension saolabs.saola-language-support
+
+# Or install from downloaded .vsix
+code --install-extension saola-language-support-1.2.2.vsix
+@endverbatim
+                    </code-block>
+                    <code-block lang="json">
+@verbatim
+"[saola]": {
+    "editor.defaultFormatter": "saolabs.saola-language-support",
+    "editor.formatOnSave": true
+}
+@endverbatim
+                    </code-block>
+                    <p>{!! trans('docs.getting_started.steps.editor_tip') !!}</p>
+                </div></article>
+                <article id="module"><span>01</span><div><p class="kicker"><span>ROUTE</span> {{ trans('docs.getting_started.steps.s1_kicker') }}</p><h2>{{ trans('docs.getting_started.steps.s1_title') }}</h2><p>{{ trans('docs.getting_started.steps.s1_desc') }}</p>
+                    <code-block lang="php">
+@verbatim
+System::context('web')
+    -&gt;module('home', ['prefix' =&gt; '/'])
+    -&gt;controller(HomeController::class)
+    -&gt;group(function ($module) {
+        $module-&gt;get('/', 'index')-&gt;name('index');
+    });
+@endverbatim
+                    </code-block>
+                </div></article>
+                <article id="view"><span>02</span><div><p class="kicker"><span>VIEW</span> {{ trans('docs.getting_started.steps.s2_kicker') }}</p><h2>{!! trans('docs.getting_started.steps.s2_title') !!}</h2><p>{{ trans('docs.getting_started.steps.s2_desc') }}</p>
+                    <code-block lang="sao">
+@verbatim
+&#64;states({ count: 0 })
+
+&lt;template&gt;
+    &#64;extends(__layout__ + "public")
+    &#64;block('content')
+        &lt;button &#64;click(setCount(count + 1))&gt;
+            Count: {{ count }}
+        &lt;/button&gt;
+    &#64;endblock
+&lt;/template&gt;
+@endverbatim
+                    </code-block>
+                </div></article>
+                <article id="compile"><span>03</span><div><p class="kicker"><span>BUILD</span> {{ trans('docs.getting_started.steps.s3_kicker') }}</p><h2>{{ trans('docs.getting_started.steps.s3_title') }}</h2><p>{{ trans('docs.getting_started.steps.s3_desc') }}</p>
+                    <code-block lang="bash">
+@verbatim
+npm run build:views:web
+npm run build:web
+
+# development
+npm run dev:web
+@endverbatim
+                    </code-block>
+                </div></article>
+                <article id="verify"><span>04</span><div><p class="kicker"><span>VERIFY</span> {{ trans('docs.getting_started.steps.s4_kicker') }}</p><h2>{{ trans('docs.getting_started.steps.s4_title') }}</h2><p>{{ trans('docs.getting_started.steps.s4_desc') }}</p><ul class="check-list"><li>{{ trans('docs.getting_started.steps.check1') }}</li><li>{{ trans('docs.getting_started.steps.check2') }}</li><li>{{ trans('docs.getting_started.steps.check3') }}</li><li>{{ trans('docs.getting_started.steps.check4') }}</li></ul></div></article>
+            </div>
+        </section>
+
+        <section class="start-cta"><div><p class="kicker"><span>WORKING FIXTURE</span> {{ trans('docs.getting_started.cta.kicker') }}</p><h2>{!! trans('docs.getting_started.cta.title') !!}</h2></div><a class="button button-light" href="{{ site_url('todo-list') }}">{{ trans('docs.getting_started.cta.button') }}</a></section>
+        <a class="doc-next" href="{{ site_url('docs/architecture') }}">
+            <div><span>{{ trans('docs.getting_started.next.label') }}</span><strong>{{ trans('docs.getting_started.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.getting_started.next.button') }}</span>
+        </a>
+    @endblock
+</template>
+
+<script setup>
+    let observer = null;
+
+    function started() {
+        setupScrollObserver();
+    }
+
+    function setupScrollObserver() {
+        const nextObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.start-layout aside a').forEach(a => {
+                        if (a.getAttribute('href') === '#' + id) {
+                            a.classList.add('is-current');
+                        } else {
+                            a.classList.remove('is-current');
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-10% 0px -70% 0px',
+            threshold: 0
+        });
+
+        document.querySelectorAll('.start-steps > article').forEach(article => {
+            nextObserver.observe(article);
+        });
+
+        observer = nextObserver;
+    }
+
+    function destroyed() {
+        if (observer) {
+            observer.disconnect();
+        }
+    }
+</script>

@@ -1,0 +1,191 @@
+@states({ clientMode: 'browser' }: { clientMode: string })
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.response.meta.title'))
+    @section('meta:description', trans('docs.response.meta.description'))
+    @section('meta:keywords', trans('docs.response.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>11</span> {{ trans('docs.response.hero.kicker') }}</p>
+                <h1>{{ trans('docs.response.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.response.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>OUTPUTS</span> {{ trans('docs.response.s1.kicker') }}</p>
+            <h2>{{ trans('docs.response.s1.title') }}</h2>
+            <p>{!! trans('docs.response.s1.desc') !!}</p>
+            <code-window label="PHP" title="app/Modules/Roster/Http/Controllers/Web/RosterController.php" lang="php">
+@verbatim
+class RosterController extends WebController
+{
+    protected $module = 'roster';
+
+    public function index()
+    {
+        return $this->response([]);
+    }
+}
+@endverbatim
+            </code-window>
+            <div class="directive-table">
+                <div><div class="dt-key">Browser</div><span>{!! trans('docs.response.s1.browser') !!}</span><b>view</b></div>
+                <div><div class="dt-key">Fetch / API</div><span>{!! trans('docs.response.s1.api') !!}</span><b>json</b></div>
+            </div>
+
+            <p class="kicker"><span>SIMULATOR</span> {{ trans('docs.response.demo.kicker') }}</p>
+            <h2>{{ trans('docs.response.demo.title') }}</h2>
+            <p>{!! trans('docs.response.demo.desc') !!}</p>
+
+            <div class="ov-card" style="margin-bottom: 2.5rem; border-color: var(--primary, #0284c7); padding: 1.5rem;">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+                    <button type="button" class="button button-sm" @class({'button-primary': clientMode === 'browser'}) @click(setClientMode('browser'))>
+                        {{ trans('docs.response.demo.btn_browser') }}
+                    </button>
+                    <button type="button" class="button button-sm" @class({'button-primary': clientMode === 'spa'}) @click(setClientMode('spa'))>
+                        {{ trans('docs.response.demo.btn_spa') }}
+                    </button>
+                    <button type="button" class="button button-sm" @class({'button-primary': clientMode === 'api'}) @click(setClientMode('api'))>
+                        {{ trans('docs.response.demo.btn_api') }}
+                    </button>
+                </div>
+
+                <div #if="clientMode === 'browser'">
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <div style="color: #38bdf8; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.headers_browser') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #94a3b8; font-family: monospace; white-space: pre-wrap;">GET /products/42 HTTP/1.1
+Host: saola.test
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+User-Agent: Mozilla/5.0 ... Chrome/128.0</pre>
+                    </div>
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 1rem;">
+                        <div style="color: #34d399; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.res_browser') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #cbd5e1; font-family: monospace; white-space: pre-wrap;">HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+  &lt;head&gt;&lt;title&gt;{{ trans('docs.response.demo.sample_product_title') }}&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="app"&gt;
+      &lt;!--s:v:web.products.show-s--&gt;
+      &lt;div class="product-detail"&gt;
+        &lt;h1&gt;{{ trans('docs.response.demo.sample_product') }}&lt;/h1&gt;
+        &lt;span class="badge"&gt;120.00 USD&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;!--s:v:web.products.show-e--&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+                    </div>
+                </div>
+                <div #elseif="clientMode === 'spa'">
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <div style="color: #38bdf8; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.headers_spa') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #94a3b8; font-family: monospace; white-space: pre-wrap;">GET /products/42 HTTP/1.1
+Host: saola.test
+Accept: application/json
+X-Requested-With: XMLHttpRequest
+X-Saola-Navigation: true</pre>
+                    </div>
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 1rem;">
+                        <div style="color: #34d399; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.res_spa') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #cbd5e1; font-family: monospace; white-space: pre-wrap;">HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+
+{
+  "code": 200,
+  "view": "web.products.show",
+  "data": {
+    "item": {
+      "id": 42,
+      "title": "{{ trans('docs.response.demo.sample_product') }}",
+      "price": 120.00
+    }
+  },
+  "meta": {
+    "title": "{{ trans('docs.response.demo.sample_product_title') }}"
+  }
+}</pre>
+                    </div>
+                </div>
+                <div #else>
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <div style="color: #38bdf8; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.headers_api') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #94a3b8; font-family: monospace; white-space: pre-wrap;">GET /api/v1/products/42 HTTP/1.1
+Host: saola.test
+Accept: application/json
+Authorization: Bearer saola_token_xyz</pre>
+                    </div>
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 1rem;">
+                        <div style="color: #34d399; font-family: monospace; font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">{{ trans('docs.response.demo.res_api') }}</div>
+                        <pre style="margin: 0; font-size: 0.82rem; color: #cbd5e1; font-family: monospace; white-space: pre-wrap;">HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "item": {
+      "id": 42,
+      "title": "{{ trans('docs.response.demo.sample_product') }}",
+      "price": 120.00
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <p class="kicker"><span>RESOLUTION</span> {{ trans('docs.response.s2.kicker') }}</p>
+            <h2>{{ trans('docs.response.s2.title') }}</h2>
+            <p>{!! trans('docs.response.s2.desc') !!}</p>
+            <code-window label="PHP" title="app/Modules/Docs/.../DocsController.php" lang="php">
+@verbatim
+// 16 route /docs/* share this single method;
+// view resolves by route name web.docs.{slug}
+public function page()
+{
+    return $this->response([]);
+}
+@endverbatim
+            </code-window>
+            <div class="ov-note">
+                {!! trans('docs.response.s2.note') !!}
+            </div>
+
+            <p class="kicker"><span>PARAMETERS</span> {{ trans('docs.response.s3.kicker') }}</p>
+            <h2>{{ trans('docs.response.s3.title') }}</h2>
+            <code-window label="PHP" title="Signature" lang="php">
+@verbatim
+$this->response(array $data = [], ?string $bladePath = null, array $options = [])
+@endverbatim
+            </code-window>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>$data</code></div><span>{{ trans('docs.response.s3.p_data') }}</span><b>array</b></div>
+                <div><div class="dt-key"><code>$bladePath</code></div><span>{{ trans('docs.response.s3.p_blade') }}</span><b>string</b></div>
+                <div><div class="dt-key"><code>status</code></div><span>{{ trans('docs.response.s3.p_status') }}</span><b>option</b></div>
+                <div><div class="dt-key"><code>headers</code></div><span>{{ trans('docs.response.s3.p_headers') }}</span><b>option</b></div>
+                <div><div class="dt-key"><code>forceJson</code></div><span>{{ trans('docs.response.s3.p_force_json') }}</span><b>option</b></div>
+                <div><div class="dt-key"><code>forceView</code></div><span>{{ trans('docs.response.s3.p_force_view') }}</span><b>option</b></div>
+                <div><div class="dt-key"><code>includeView</code></div><span>{{ trans('docs.response.s3.p_include_view') }}</span><b>option</b></div>
+                <div><div class="dt-key"><code>jsonOptions</code></div><span>{!! trans('docs.response.s3.p_json_opt') !!}</span><b>option</b></div>
+            </div>
+            <p>{!! trans('docs.response.s3.note_wants') !!}</p>
+
+            <p class="ov-note">
+                {!! trans('docs.response.s3.note_model') !!}
+            </p>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/core-kit') }}">
+            <div><span>{{ trans('docs.response.next.label') }}</span><strong>{{ trans('docs.response.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.response.next.button') }}</span>
+        </a>
+    @endblock
+</template>

@@ -22,14 +22,35 @@
     "contexts": {
         "web": {
             "name": "Web",
+            "dist": {
+                "static": {
+                    "origin": "https://saola.saolabs.org",
+                    "exclude": [
+                        "/users/profile",
+                        "/examples/stream",
+                        "/examples/stream/.html",
+                        "/vn/examples/stream",
+                        "/vn/examples/stream/.html",
+                        "/examples/roster",
+                        "/examples/todo",
+                        "/examples/todo-list",
+                        "/vn/examples/roster",
+                        "/vn/examples/todo",
+                        "/vn/examples/todo-list",
+                        "/tests",
+                        "/demo",
+                        "/manifest.webmanifest"
+                    ]
+                }
+            },
             "app": [
                 "web/app"
             ],
             "views": {
-                "web": "web/views"
+                "web.themes.default.views": "web/themes/default/views"
             },
             "blade": {
-                "web": "web"
+                "web.themes.default.views": "web/themes/default/views"
             },
             "compiled": {
                 "views": "web/views",
@@ -38,18 +59,23 @@
             },
             "registry": {
                 "lazy": false
-            }
+            },
+            "mode": "published",
+            "theme": "default"
         },
         "admin": {
-            "name": "Admin Panel",
+            "name": "Admin",
+            "mode": "published",
             "app": [
                 "admin/app"
             ],
             "views": {
-                "admin": "admin/views"
+                "admin.themes.classic": "admin/themes/classic/views",
+                "admin.themes.material": "admin/themes/material/views"
             },
             "blade": {
-                "admin": "admin"
+                "admin.themes.classic": "admin/themes/classic",
+                "admin.themes.material": "admin/themes/material"
             },
             "compiled": {
                 "views": "admin/views",
@@ -72,29 +98,6 @@
                 "views": "mobile/views",
                 "app": "mobile/app",
                 "registry": "mobile/registry.js"
-            }
-        },
-        "default": {
-            "name": "All Contexts",
-            "app": [
-                "admin/app",
-                "web/app",
-                "mobile/app"
-            ],
-            "views": {
-                "web": "web/views",
-                "admin": "admin/views",
-                "mobile": "mobile/views"
-            },
-            "blade": {
-                "web": "web",
-                "admin": "admin",
-                "mobile": "mobile"
-            },
-            "compiled": {
-                "views": "app/views",
-                "app": "app/app",
-                "registry": "app/registry.js"
             }
         }
     },

@@ -21,6 +21,14 @@
         $__bundleUrls = array_values(array_filter([
             $__activeTheme ? $__themeService->assets($__activeTheme, $__context__)['js'] : null,
         ]));
+        $__i18n = request()->attributes->get('saola.i18n') ?? \App\Support\Site::translations();
+        $__baseSystemData = viewContextManager()->exportContextState($__context__)['systemData'];
+        $__systemData = array_merge($__baseSystemData, [
+            '__site__' => [
+                'locales' => config('site.locales', []),
+                'pages' => array_keys(config('site.pages', [])),
+            ],
+        ]);
     @endphp
     {!! '<script>window.APP_CONFIGS=' 
     .json_encode([
@@ -31,10 +39,11 @@
             'routes' => $__helper->exportSpaRoutes($__context__),
         ],
         'bundles' => $__bundleUrls,
+        'i18n' => $__i18n,
         'view' => [
             'contextViews' => viewContextManager()->getContextViews($__context__),
             'revision' => viewContextManager()->getContextViewRevision($__context__),
-            'systemData' => viewContextManager()->exportContextState($__context__)['systemData'],
+            'systemData' => $__systemData,
             'ssrData' => $__helper->exportApplicationViewData(),
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)

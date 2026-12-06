@@ -4,7 +4,18 @@
  */
 import { chromium, type Browser, type ConsoleMessage, type Page } from 'playwright';
 
-export const BASE = (process.env.E2E_BASE_URL || 'http://localhost:8686').replace(/\/$/, '');
+/**
+ * Gốc của bộ E2E, KÈM tiền tố ngôn ngữ. App phục vụ tiếng Anh ở gốc và tiếng
+ * Việt dưới `/vn` (config/site.php); các test khẳng định chữ tiếng Việt nên mặc
+ * định chạy dưới `/vn`.
+ */
+export const BASE = (process.env.E2E_BASE_URL || 'http://localhost:8686/vn').replace(/\/$/, '');
+
+/** Tiền tố ngôn ngữ trong BASE: `/vn`, hoặc rỗng khi chạy ở gốc. */
+export const PREFIX = new URL(BASE).pathname.replace(/\/$/, '');
+
+/** Đường dẫn như app tự viết trong `href` và nhận ở `App.Router.push` (có tiền tố ngôn ngữ). */
+export const appPath = (path: string): string => (path === '/' ? PREFIX || '/' : PREFIX + path);
 
 /** Có server không — quyết định skip cả suite (thấy rõ, không im lặng pass). */
 export async function probeServer(path = '/'): Promise<boolean> {
@@ -17,7 +28,9 @@ export async function probeServer(path = '/'): Promise<boolean> {
     return ready;
 }
 
-export const launchBrowser = (): Promise<Browser> => chromium.launch();
+export const launchBrowser = (): Promise<Browser> => chromium.launch({
+    executablePath: process.env.E2E_BROWSER_EXECUTABLE || undefined,
+});
 
 export const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 

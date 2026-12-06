@@ -1,0 +1,56 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.auth_admin.meta.title'))
+    @section('meta:description', trans('docs.rust.auth_admin.meta.description'))
+    @section('meta:keywords', trans('docs.rust.auth_admin.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>05</span> {{ trans('docs.rust.auth_admin.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.auth_admin.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.auth_admin.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>SANCTUM</span> {{ trans('docs.rust.auth_admin.s1.kicker') }}</p>
+            <h2>{{ trans('docs.rust.auth_admin.s1.title') }}</h2>
+            <p>{!! trans('docs.rust.auth_admin.s1.desc') !!}</p>
+
+            <code-window label="RUST" title="SanctumGuard & Route Permissions" lang="rust">
+@verbatim
+// Đăng ký SanctumGuard đọc bảng personal_access_tokens (tương thích PHP)
+let guard = SanctumGuard::<User>::new(|id| async move { User::find(id).await })
+    .with_tokenable_type("App\\Modules\\User\\Models\\User")
+    .with_tokenable_type("User");
+app.instance(guard);
+
+// Khai báo quyền trực tiếp trên route của context
+ctx.enforce_with::<User>();
+ctx.module_with("posts", "posts", &[Operation::Access], |m| {
+    m.get("/", index).permission(&[Operation::Read]).name("index");
+    m.delete("/{id}", destroy).permission(&[Operation::Delete]).name("destroy");
+});
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>RBAC &amp; SETTINGS</span> {{ trans('docs.rust.auth_admin.s2.kicker') }}</p>
+            <h2>{{ trans('docs.rust.auth_admin.s2.title') }}</h2>
+            <p>{!! trans('docs.rust.auth_admin.s2.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>saola-permission</code></div><span>{!! trans('docs.rust.auth_admin.s2.items.permission') !!}</span><b>SHA-256</b></div>
+                <div><div class="dt-key"><code>saola-admin</code></div><span>{!! trans('docs.rust.auth_admin.s2.items.admin') !!}</span><b>__site</b></div>
+                <div><div class="dt-key"><code>ClientCatalogs</code></div><span>{!! trans('docs.rust.auth_admin.s2.items.i18n') !!}</span><b>vi / en</b></div>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/rust/migration') }}">
+            <div><span>{{ trans('docs.rust.auth_admin.next.label') }}</span><strong>{{ trans('docs.rust.auth_admin.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.auth_admin.next.button') }}</span>
+        </a>
+    @endblock
+</template>

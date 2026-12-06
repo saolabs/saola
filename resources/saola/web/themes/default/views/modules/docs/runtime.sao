@@ -1,0 +1,46 @@
+@states({ activePhase: 'hydrate' })
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.runtime.meta.title'))
+    @section('meta:description', trans('docs.runtime.meta.description'))
+    @section('meta:keywords', trans('docs.runtime.meta.keywords'))
+    @block('doc')
+        <section class="page-hero page-hero-runtime">
+            <div><p class="kicker"><span>03 / RUNTIME</span> {{ trans('docs.runtime.hero.kicker') }}</p><h1>{!! trans('docs.runtime.hero.title') !!}</h1></div>
+            <div class="page-hero-aside"><p>{{ trans('docs.runtime.hero.desc') }}</p><dl><div><dt>FIRST MODE</dt><dd>hydrate</dd></div><div><dt>NEXT MODE</dt><dd>client mount</dd></div></dl></div>
+        </section>
+
+        <section class="phase-lab">
+            <div class="phase-tabs" role="group" aria-label="Runtime Phases">
+                <button @class({'active': activePhase === 'ssr'}) @click(setActivePhase('ssr'))><span>01</span> SSR</button>
+                <button @class({'active': activePhase === 'hydrate'}) @click(setActivePhase('hydrate'))><span>02</span> Hydrate</button>
+                <button @class({'active': activePhase === 'reactive'}) @click(setActivePhase('reactive'))><span>03</span> Rerender</button>
+                <button @class({'active': activePhase === 'cache'}) @click(setActivePhase('cache'))><span>04</span> Cache</button>
+            </div>
+            <div class="phase-display">
+                <div #if="activePhase === 'ssr'"><span>SERVER / COMPLETE</span><h2>{{ trans('docs.runtime.phases.ssr_title') }}</h2><p>{{ trans('docs.runtime.phases.ssr_desc') }}</p><code>created → DOM ready</code></div>
+                <div #elseif="activePhase === 'reactive'"><span>CLIENT / UPDATE</span><h2>{{ trans('docs.runtime.phases.reactive_title') }}</h2><p>{{ trans('docs.runtime.phases.reactive_desc') }}</p><code>state change → schedule → patch</code></div>
+                <div #elseif="activePhase === 'cache'"><span>NAVIGATION / RESTORE</span><h2>{{ trans('docs.runtime.phases.cache_title') }}</h2><p>{{ trans('docs.runtime.phases.cache_desc') }}</p><code>active ⇄ paused → destroyed</code></div>
+                <div #else><span>CLIENT / CLAIM</span><h2>{{ trans('docs.runtime.phases.claim_title') }}</h2><p>{{ trans('docs.runtime.phases.claim_desc') }}</p><code>claim → reconcile → start</code></div>
+                <div class="marker-visual"><span>&lt;!-- view:start --&gt;</span><div><i></i><i></i><i></i><strong>EXISTING DOM</strong></div><span>&lt;!-- view:end --&gt;</span></div>
+            </div>
+        </section>
+
+        <section class="lifecycle-section">
+            <div class="section-head compact"><p class="kicker"><span>LIFECYCLE</span> {{ trans('docs.runtime.lifecycle.kicker') }}</p><h2>{!! trans('docs.runtime.lifecycle.title') !!}</h2></div>
+            <div class="lifecycle-rail"><article><span>01</span><strong>created</strong><p>{{ trans('docs.runtime.lifecycle.created') }}</p></article><i>→</i><article class="active"><span>02</span><strong>active</strong><p>{{ trans('docs.runtime.lifecycle.active') }}</p></article><i>⇄</i><article><span>03</span><strong>paused</strong><p>{{ trans('docs.runtime.lifecycle.paused') }}</p></article><i>→</i><article><span>04</span><strong>destroyed</strong><p>{{ trans('docs.runtime.lifecycle.destroyed') }}</p></article></div>
+        </section>
+
+        <section class="runtime-contracts">
+            <div><span>01 / INSERTION</span><h3>{{ trans('docs.runtime.contracts.c1_title') }}</h3><p>{{ trans('docs.runtime.contracts.c1_desc') }}</p></div>
+            <div><span>02 / OWNERSHIP</span><h3>{{ trans('docs.runtime.contracts.c2_title') }}</h3><p>{{ trans('docs.runtime.contracts.c2_desc') }}</p></div>
+            <div><span>03 / RECONCILIATION</span><h3>{{ trans('docs.runtime.contracts.c3_title') }}</h3><p>{{ trans('docs.runtime.contracts.c3_desc') }}</p></div>
+            <div><span>04 / CONTEXT</span><h3>{{ trans('docs.runtime.contracts.c4_title') }}</h3><p>{{ trans('docs.runtime.contracts.c4_desc') }}</p></div>
+        </section>
+        <a class="doc-next" href="{{ site_url('docs/lifecycle') }}">
+            <div><span>{{ trans('docs.runtime.next.label') }}</span><strong>{{ trans('docs.runtime.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.runtime.next.button') }}</span>
+        </a>
+    @endblock
+</template>

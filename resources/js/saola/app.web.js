@@ -1,6 +1,6 @@
 /**
  * ĐƯỢC SINH TỰ ĐỘNG bởi @saolabs/builder — đừng sửa file này.
- * Sinh lúc: 2026-09-13T03:23:33.131Z
+ * Sinh lúc: 2026-12-06T10:05:40.466Z
  *
  * Muốn thêm provider / service / helper thì sửa:
  *   resources/saola/_app/bootstrap.ts     (mọi context)
@@ -25,9 +25,11 @@ const own = mergeBundles([sharedBundle, contextBundle]);
 // Top-level await sẽ đẩy build.target lên cao và làm hỏng vài đường phân tích
 // tĩnh của rollup — dùng async IIFE.
 (async () => {
+    
     await App.start({
+        
         view: {
-            container: '#app-root',
+            container: (typeof window !== 'undefined' && window.APP_CONFIGS?.container) || '#app-root',
             // Bundle nạp rời (theme) đè lên registry này, xử lý trong App.start.
             registry: { ...registry, ...own.views },
         },

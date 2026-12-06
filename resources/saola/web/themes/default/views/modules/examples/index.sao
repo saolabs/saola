@@ -1,0 +1,468 @@
+@import(__component__ + 'code-block')
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.examples_page.meta.title'))
+    @section('meta:description', trans('site.examples_page.meta.description'))
+    @section('meta:keywords', trans('site.examples_page.meta.keywords'))
+
+    @block('main')
+        <div class="ex-hero">
+            <p class="kicker"><span>{{ trans('site.examples_page.hero.kicker') }}</span></p>
+            <h1>{{ trans('site.examples_page.hero.title') }}</h1>
+            <p class="lab-lead">
+                {!! trans('site.examples_page.hero.lead') !!}
+            </p>
+        </div>
+
+        <div class="ex-sections">
+            {{-- Nhóm 1: Quản trị Dữ liệu & Bảng biểu --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g1.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g1.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g1.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c1.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c1.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c1.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c1.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c1.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/grid') }}">{{ trans('site.examples_page.items.c1.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c2.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c2.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c2.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c2.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c2.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/item-editor') }}">{{ trans('site.examples_page.items.c2.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 2: Tương tác & Quy trình --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g2.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g2.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g2.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c3.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c3.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c3.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c3.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c3.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/board') }}">{{ trans('site.examples_page.items.c3.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c4.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c4.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c4.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c4.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c4.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('todo-list') }}">{{ trans('site.examples_page.items.c4.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 3: Thời gian thực & Luồng --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g3.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g3.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g3.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c5.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c5.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c5.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c5.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c5.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/market') }}">{{ trans('site.examples_page.items.c5.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c6.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c6.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c6.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c6.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c6.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/stream') }}">{{ trans('site.examples_page.items.c6.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 4: Đồng bộ Đa người dùng & Sự kiện --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g4.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g4.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g4.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c7.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c7.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c7.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c7.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c7.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('roster') }}">{{ trans('site.examples_page.items.c7.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c8.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c8.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c8.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c8.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c8.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/emit') }}">{{ trans('site.examples_page.items.c8.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 5: Cú pháp View & Runtime --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g5.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g5.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g5.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c9.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c9.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c9.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c9.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c9.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/setup') }}">{{ trans('site.examples_page.items.c9.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c10.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c10.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c10.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c10.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c10.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/declarations') }}">{{ trans('site.examples_page.items.c10.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c11.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c11.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c11.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c11.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c11.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/tag-directives') }}">{{ trans('site.examples_page.items.c11.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c12.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c12.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c12.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c12.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c12.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/foreach') }}">{{ trans('site.examples_page.items.c12.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c13.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c13.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c13.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c13.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c13.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/lifecycle') }}">{{ trans('site.examples_page.items.c13.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c14.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c14.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c14.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c14.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c14.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('examples/await') }}">{{ trans('site.examples_page.items.c14.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 6: Quản trị & Mô đun Thực tế --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g6.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g6.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g6.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c15.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c15.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c15.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c15.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c15.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('admin/users') }}">{{ trans('site.examples_page.items.c15.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c16.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c16.title') }}</h3>
+                            <p>{{ trans('site.examples_page.items.c16.desc') }}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c16.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c16.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('users/profile') }}">{{ trans('site.examples_page.items.c16.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            {{-- Nhóm 7: Đa ngôn ngữ & Thành phần UI --}}
+            <section class="ex-group">
+                <div class="ex-group-header">
+                    <span class="ex-badge">{{ trans('site.examples_page.items.g7.badge') }}</span>
+                    <h2>{{ trans('site.examples_page.items.g7.title') }}</h2>
+                    <p>{{ trans('site.examples_page.items.g7.desc') }}</p>
+                </div>
+
+                <div class="ex-cards-grid">
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c17.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c17.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c17.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c17.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c17.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('language-demo') }}">{{ trans('site.examples_page.items.c17.btn') }}</a>
+                        </div>
+                    </article>
+
+                    <article class="ex-card">
+                        <div class="ex-card-body">
+                            <span class="ex-tag">{{ trans('site.examples_page.items.c18.tag') }}</span>
+                            <h3>{{ trans('site.examples_page.items.c18.title') }}</h3>
+                            <p>{!! trans('site.examples_page.items.c18.desc') !!}</p>
+                            <div class="ex-card-specs">
+                                <span>{!! trans('site.examples_page.items.c18.spec1') !!}</span>
+                                <span>{!! trans('site.examples_page.items.c18.spec2') !!}</span>
+                            </div>
+                        </div>
+                        <div class="ex-card-footer">
+                            <a class="button button-primary" href="{{ site_url('components') }}">{{ trans('site.examples_page.items.c18.btn') }}</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    @endblock
+</template>
+
+<style>
+.ex-hero {
+    margin-bottom: 2.5rem;
+}
+.ex-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+.ex-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.ex-group-header {
+    border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+    padding-bottom: 0.75rem;
+}
+.ex-group-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0.25rem 0;
+}
+.ex-group-header p {
+    color: var(--text-muted, #666);
+    font-size: 0.95rem;
+    margin: 0;
+}
+.ex-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--primary, #0284c7);
+    text-transform: uppercase;
+}
+.ex-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+.ex-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border, rgba(0,0,0,0.08));
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ex-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    border-color: var(--primary, #0284c7);
+}
+.ex-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(2, 132, 199, 0.08);
+    color: var(--primary, #0284c7);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+}
+.ex-card-body h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+.ex-card-body p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary, #4b5563);
+    margin-bottom: 1rem;
+}
+.ex-card-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--text-muted, #6b7280);
+    padding: 0.75rem;
+    background: rgba(0,0,0,0.02);
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+.ex-card-specs b {
+    color: var(--text, #111827);
+}
+.ex-card-footer {
+    padding-top: 0.5rem;
+}
+.ex-card-footer .button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+}
+</style>

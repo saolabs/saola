@@ -10,6 +10,6 @@ class RosterController extends WebController
 
     public function index()
     {
-        return $this->response([]);
+        return $this->responseModule([], 'index');
     }
 }

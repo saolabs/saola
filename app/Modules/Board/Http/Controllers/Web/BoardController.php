@@ -14,7 +14,7 @@ class BoardController extends WebController
 
     public function index()
     {
-        return $this->response(['columns' => $this->store->board()]);
+        return $this->responseModule(['columns' => $this->store->board()], 'index');
     }
 
     /**

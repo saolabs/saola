@@ -1,13 +1,2 @@
-/**
- * Bundle riêng của context `admin`.
- *
- * Gộp vào `app.admin.js` cùng với `resources/saola/app/` (phần dùng chung).
- */
-import { defineBundle } from '@saolabs/client';
-
-export default defineBundle({
-    name: 'admin',
-    providers: [],
-    services: {},
-    helpers: {},
-});
+/** Host bootstrap imports the publisher-owned bundle once; local services can be merged here. */
+export { default } from './bundle';

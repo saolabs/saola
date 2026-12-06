@@ -1,0 +1,243 @@
+@import(__component__ + 'code-block')
+@vars(
+    rows: GridRow[] = [], total: number = 0, totalText: string = '0',
+    page: number = 1, pages: number = 1, from: number = 0, to: number = 0,
+    search: string = '', status: GridStatusFilter = '', sort: GridSort = 'downloads',
+    dir: GridDirection = 'desc', statuses: GridStatusOption[] = []
+)
+
+{{-- Dữ liệu tới từ controller. Không có @await thì điều hướng SPA dựng view
+     KHI CHƯA có dữ liệu: mọi @foreach ra rỗng, chỉ tải thẳng URL mới đúng.
+     Cổng parity SSR↔CSR bắt được đúng lỗi này. --}}
+@await
+
+@states({
+    items: rows,
+    query: search,
+    activeStatus: status,
+    sortKey: sort,
+    sortDir: dir,
+    pageNo: page,
+    pageCount: pages,
+    rangeFrom: from,
+    rangeTo: to,
+    countText: totalText,
+    busy: false,
+    failed: ''
+}: {
+    items: GridRow[]; query: string; activeStatus: GridStatusFilter;
+    sortKey: GridSort; sortDir: GridDirection; pageNo: number; pageCount: number;
+    rangeFrom: number; rangeTo: number; countText: string; busy: boolean; failed: string
+})
+
+@computed(canPrevious: boolean = !busy && pageNo > 1)
+@computed(canNext: boolean = !busy && pageNo < pageCount)
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.grid_page.meta.title'))
+    @section('meta:description', trans('site.grid_page.meta.description'))
+    @section('meta:keywords', trans('site.grid_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.grid_page.hero.kicker') }}</span></p>
+        <h1>{{ trans('site.grid_page.hero.title') }}</h1>
+        <p class="gr-lead">
+            {!! trans('site.grid_page.hero.lead') !!}
+        </p>
+
+        <div class="gr-controls">
+            <input type="search" class="gr-search" placeholder="{{ trans('site.grid_page.search_ph') }}"
+                aria-label="{{ trans('site.grid_page.search_aria') }}" @bind(query) @input(onSearch(@event))>
+
+            <div class="gr-filters" role="group" aria-label="{{ trans('site.grid_page.filter_status_aria') }}">
+                <button type="button" @class({'gr-chip', 'is-on': activeStatus === ''})
+                    @click(applyStatus(''))>{{ trans('site.grid_page.filter_all') }}</button>
+                <button #foreach="statuses as item" #key="item['key']"
+                    type="button" @class({'gr-chip', 'is-on': activeStatus === item['key']})
+                    @click(applyStatus(item['key']))>{{ item['label'] }}</button>
+            </div>
+        </div>
+
+        <p #if="failed !== ''" class="gr-error" role="alert">{{ failed }}</p>
+
+        <div @class({'gr-wrap', 'is-busy': busy})>
+            <table class="gr-table">
+                <thead>
+                    <tr>
+                        <th><button type="button" class="gr-sort" @click(applySort('name'))>{{ trans('site.grid_page.col_name') }} {{ sortKey === 'name' ? (sortDir === 'asc' ? '▲' : '▼') : '' }}</button></th>
+                        <th><button type="button" class="gr-sort" @click(applySort('downloads'))>{{ trans('site.grid_page.col_downloads') }} {{ sortKey === 'downloads' ? (sortDir === 'asc' ? '▲' : '▼') : '' }}</button></th>
+                        <th><button type="button" class="gr-sort" @click(applySort('updated'))>{{ trans('site.grid_page.col_updated') }} {{ sortKey === 'updated' ? (sortDir === 'asc' ? '▲' : '▼') : '' }}</button></th>
+                        <th><button type="button" class="gr-sort" @click(applySort('status'))>{{ trans('site.grid_page.col_status') }} {{ sortKey === 'status' ? (sortDir === 'asc' ? '▲' : '▼') : '' }}</button></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr #foreach="items as row" #key="row['id']">
+                        <td class="gr-name">{{ row['name'] }}</td>
+                        <td class="gr-num">{{ row['downloadsText'] }}</td>
+                        <td class="gr-num">{{ row['updated'] }}</td>
+                        <td><span @class({'gr-tag', 'is-stable': row['status'] === 'stable', 'is-beta': row['status'] === 'beta', 'is-old': row['status'] === 'deprecated'})>{{ row['statusText'] }}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p #if="items.length === 0" class="gr-empty">{{ trans('site.grid_page.empty') }}</p>
+        </div>
+
+        <div class="gr-foot">
+            <p class="gr-range">{{ rangeFrom }}–{{ rangeTo }} {{ trans('site.common.of') }} {{ countText }} {{ trans('site.grid_page.col_name') }}</p>
+            <div class="gr-pager">
+                <button type="button" class="gr-chip" @disabled(!canPrevious) @click(previousPage())>{{ trans('site.grid_page.prev') }}</button>
+                <span class="gr-page">{{ trans('site.grid_page.page_label') }} {{ pageNo }} / {{ pageCount }}</span>
+                <button type="button" class="gr-chip" @disabled(!canNext) @click(nextPage())>{{ trans('site.grid_page.next') }}</button>
+            </div>
+        </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.grid_page.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.grid_page.aside_item1') !!}</li>
+            <li>{!! trans('site.grid_page.aside_item2') !!}</li>
+            <li>{!! trans('site.grid_page.aside_item3') !!}</li>
+            <li>{!! trans('site.grid_page.aside_item4') !!}</li>
+        </ul>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.grid_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.grid_page.source_note') }}</p>
+        <code-block lang="sao">
+            @verbatim
+&#64;vars(rows: GridRow[] = [], total: number = 0, page: number = 1)
+&#64;await
+
+&#64;states({ items: rows, query: search, activeStatus: status })
+
+&lt;template&gt;
+    &lt;input type="search" &#64;bind(query) &#64;input(reload())&gt;
+
+    &#64;foreach(items as row)
+        &#64;key(row['id'])
+        &lt;tr&gt;&lt;td&gt;{{ row['name'] }}&lt;/td&gt;&lt;td&gt;{{ row['downloads'] }}&lt;/td&gt;&lt;/tr&gt;
+    &#64;endforeach
+&lt;/template&gt;
+            @endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/grid.css">
+
+<script setup lang="ts">
+    import { parseGridPageData } from "@web/app/services/GridData";
+    import type { GridRow, GridStatusOption, GridStatusFilter, GridSort, GridDirection, GridQuery } from "@web/app/services/GridData";
+
+    let _timer = undefined as ReturnType<typeof setTimeout> | undefined;
+    let _ticket = 0;
+    let _disposed = false;
+
+    function destroyed() {
+        _disposed = true;
+        _ticket = _ticket + 1;
+        if (_timer !== undefined) clearTimeout(_timer);
+    }
+
+    // Mũi tên sắp xếp viết THẲNG trong template bằng biểu thức ba ngôi, không
+    // gọi method. `{{ arrow('name') }}` chạy phía JS (method nằm trong scope)
+    // nhưng Blade không có hàm đó → "Call to undefined function arrow()".
+    // Đúng lớp lệch SSR/CSR: CSR xanh, SSR nổ.
+
+    /** Hoãn rồi mới gọi: mỗi phím một request là tự tạo ra tranh chấp phản hồi. */
+    function onSearch(event: Event) {
+        if (!(event.target instanceof HTMLInputElement) || _disposed) return;
+        const value = event.target.value;
+        if (_timer !== undefined) clearTimeout(_timer);
+        // A response for the previous query must not win during the debounce window.
+        _ticket = _ticket + 1;
+        _timer = setTimeout(() => fetch({ q: value, page: 1 }), 250);
+    }
+
+    function applyStatus(key: GridStatusFilter) {
+        fetch({ status: key, page: 1 });
+    }
+
+    function applySort(key: GridSort) {
+        const dir = sortKey === key && sortDir === "desc" ? "asc" : "desc";
+        fetch({ sort: key, dir, page: 1 });
+    }
+
+    function previousPage() {
+        goTo(pageNo - 1);
+    }
+    function nextPage() {
+        goTo(pageNo + 1);
+    }
+
+    function goTo(target: number) {
+        if (target < 1 || target > pageCount || _disposed) return;
+        if (target < pageNo && !get$canPrevious()) return;
+        if (target > pageNo && !get$canNext()) return;
+        fetch({ page: target });
+    }
+
+    async function fetch(changes: Partial<GridQuery>) {
+        if (_disposed) return;
+        if (_timer !== undefined) {
+            clearTimeout(_timer);
+            _timer = undefined;
+        }
+        const params: GridQuery = {
+            q: changes.q !== undefined ? changes.q : query,
+            status: changes.status !== undefined ? changes.status : activeStatus,
+            sort: changes.sort !== undefined ? changes.sort : sortKey,
+            dir: changes.dir !== undefined ? changes.dir : sortDir,
+            page: changes.page !== undefined ? changes.page : pageNo,
+        };
+
+        // Đánh số từng lượt gọi và chỉ nhận lượt MỚI NHẤT. Thiếu chốt này thì
+        // một phản hồi về trễ sẽ ghi đè lên phản hồi của thao tác sau nó.
+        const ticket = (_ticket = _ticket + 1);
+        setBusy(true);
+        setFailed("");
+
+        try {
+            const url =
+                "/examples/grid?q=" +
+                encodeURIComponent(params.q) +
+                "&status=" +
+                encodeURIComponent(params.status) +
+                "&sort=" +
+                params.sort +
+                "&dir=" +
+                params.dir +
+                "&page=" +
+                params.page;
+
+            const response = await App.Http.get(url, null, {
+                headers: { Accept: "application/json", "X-Sao-Response": "json" },
+            });
+            if (ticket !== _ticket || _disposed) return;
+
+            const data = parseGridPageData(response.data.data);
+            setItems(data.rows);
+            setActiveStatus(params.status);
+            setSortKey(data.sort);
+            setSortDir(data.dir);
+            setPageNo(data.page);
+            setPageCount(data.pages);
+            setRangeFrom(data.from);
+            setRangeTo(data.to);
+            setCountText(data.totalText);
+        } catch (error) {
+            if (ticket === _ticket && !_disposed)
+                setFailed(
+                    App.Helper.trans("site.grid_page.fetch_failed") +
+                        ": " +
+                        (error instanceof Error ? error.message : String(error)),
+                );
+        } finally {
+            if (ticket === _ticket && !_disposed) setBusy(false);
+        }
+    }
+</script>

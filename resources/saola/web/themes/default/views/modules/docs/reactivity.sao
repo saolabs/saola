@@ -1,0 +1,130 @@
+@import(__component__ + 'code-block')
+@states({ demoCount: 5, demoName: 'Saola' }: { demoCount: number; demoName: string })
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.reactivity.meta.title'))
+    @section('meta:description', trans('docs.reactivity.meta.description'))
+    @section('meta:keywords', trans('docs.reactivity.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>05</span> {{ trans('docs.reactivity.hero.kicker') }}</p>
+                <h1>{{ trans('docs.reactivity.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.reactivity.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>REACTIVITY</span> {{ trans('docs.reactivity.hero.kicker') }}</p>
+            <h2>{{ trans('docs.reactivity.s1_title') }}</h2>
+            <p>{!! trans('docs.reactivity.s1_desc') !!}</p>
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Setter</span>
+                    <h3>{{ trans('docs.reactivity.c1_title') }}</h3>
+                    <p>{!! trans('docs.reactivity.c1_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Batching</span>
+                    <h3>{{ trans('docs.reactivity.c2_title') }}</h3>
+                    <p>{!! trans('docs.reactivity.c2_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Same-ref</span>
+                    <h3>{{ trans('docs.reactivity.c3_title') }}</h3>
+                    <p>{!! trans('docs.reactivity.c3_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Computed</span>
+                    <h3>{{ trans('docs.reactivity.c4_title') }}</h3>
+                    <p>{!! trans('docs.reactivity.c4_desc') !!}</p>
+                </div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.reactivity.note_deep') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.reactivity.demo_kicker') }}</span> {{ trans('docs.reactivity.demo_sub') }}</p>
+            <h2>{{ trans('docs.reactivity.demo_title') }}</h2>
+            <p>{{ trans('docs.reactivity.demo_desc') }}</p>
+
+            <div class="ov-card" style="margin-bottom: 2rem; border-color: var(--primary, #0284c7); padding: 1.5rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+                    <div style="flex: 1; min-width: 260px;">
+                        <span style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--primary, #0284c7); margin-bottom: 0.5rem; text-transform: uppercase;">Live Component Sandbox</span>
+                        <div style="margin-bottom: 1.25rem;">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">{{ trans('docs.reactivity.demo_counter_label') }}:</label>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div class="sao-stepper">
+                                    <button type="button" class="sao-stepper-btn" @click(setDemoCount(demoCount - 1)) aria-label="{{ trans('docs.reactivity.demo_counter_dec') }}">−</button>
+                                    <span class="sao-stepper-val">{{ demoCount }}</span>
+                                    <button type="button" class="sao-stepper-btn" @click(setDemoCount(demoCount + 1)) aria-label="{{ trans('docs.reactivity.demo_counter_inc') }}">+</button>
+                                </div>
+                                <button type="button" class="button button-sm button-light" @click(setDemoCount(0))>{{ trans('docs.reactivity.demo_counter_reset') }}</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">{{ trans('docs.reactivity.demo_bind_label') }}:</label>
+                            <input type="text" @bind(demoName) placeholder="{{ trans('docs.reactivity.demo_bind_ph') }}" style="width: 100%; max-width: 320px; padding: 0.5rem 0.75rem; border: 1px solid var(--border, #ccc); border-radius: 6px; margin-bottom: 0.5rem; font-size: 0.9rem;" />
+                            <p style="margin: 0; font-size: 0.95rem;">{{ trans('docs.reactivity.demo_greet', ['name' => demoName]) }}</p>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1; min-width: 280px;">
+                        <span style="display: block; font-size: 0.75rem; font-weight: 700; color: #6b7280; margin-bottom: 0.5rem; text-transform: uppercase;">{{ trans('docs.reactivity.demo.source_label') }}</span>
+                        <code-block lang="sao">
+@verbatim
+&#64;states({ demoCount: 5, demoName: 'Saola' })
+
+&lt;template&gt;
+    &lt;!-- 1. Cập nhật state --&gt;
+    &lt;button &#64;click(setDemoCount(demoCount - 1))&gt;−&lt;/button&gt;
+    &lt;span&gt;{{ demoCount }}&lt;/span&gt;
+    &lt;button &#64;click(setDemoCount(demoCount + 1))&gt;+&lt;/button&gt;
+
+    &lt;!-- 2. Two-way binding --&gt;
+    &lt;input type="text" &#64;bind(demoName) /&gt;
+    &lt;p&gt;Xin chào, {{ demoName }}! 👋&lt;/p&gt;
+&lt;/template&gt;
+@endverbatim
+                        </code-block>
+                    </div>
+                </div>
+            </div>
+
+            <p class="kicker"><span>RUNTIME</span> Element API</p>
+            <h2>{{ trans('docs.reactivity.runtime_title') }}</h2>
+            <p>{{ trans('docs.reactivity.runtime_desc') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>this.wrapper()</code></div><span>{{ trans('docs.reactivity.methods.wrapper') }}</span><b>container</b></div>
+                <div><div class="dt-key"><code>this.html()</code></div><span>{{ trans('docs.reactivity.methods.html') }}</span><b>dom</b></div>
+                <div><div class="dt-key"><code>this.text()</code></div><span>{{ trans('docs.reactivity.methods.text') }}</span><b>dom</b></div>
+                <div><div class="dt-key"><code>this.output()</code></div><span>{{ trans('docs.reactivity.methods.output') }}</span><b>reactive</b></div>
+                <div><div class="dt-key"><code>this.reactive()</code></div><span>{!! trans('docs.reactivity.methods.reactive') !!}</span><b>reactive</b></div>
+                <div><div class="dt-key"><code>this.__foreach()</code></div><span>{!! trans('docs.reactivity.methods.foreach') !!}</span><b>loop</b></div>
+                <div><div class="dt-key"><code>this.include()</code></div><span>{!! trans('docs.reactivity.methods.include') !!}</span><b>component</b></div>
+                <div><div class="dt-key"><code>this.extendView()</code></div><span>{{ trans('docs.reactivity.methods.extend_view') }}</span><b>layout</b></div>
+                <div><div class="dt-key"><code>this.block()</code> / <code>this.blockOutlet()</code></div><span>{{ trans('docs.reactivity.methods.block') }}</span><b>layout</b></div>
+                <div><div class="dt-key"><code>this.section()</code> / <code>this.yield()</code></div><span>{{ trans('docs.reactivity.methods.section') }}</span><b>layout</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.reactivity.rules_title') }}</p>
+            <ul class="check-list">
+                <li>{!! trans('docs.reactivity.rule1') !!}</li>
+                <li>{!! trans('docs.reactivity.rule2') !!}</li>
+                <li>{!! trans('docs.reactivity.rule3') !!}</li>
+            </ul>
+            <div class="ov-note ov-note--warn">
+                {!! trans('docs.reactivity.foreach_constraint') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/lifecycle') }}">
+            <div><span>{{ trans('docs.reactivity.next.label') }}</span><strong>{{ trans('docs.reactivity.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.reactivity.next.button') }}</span>
+        </a>
+    @endblock
+</template>

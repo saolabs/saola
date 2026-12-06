@@ -1,0 +1,165 @@
+@import(__component__ + 'code-block')
+@vars(backlog: StreamEvent[] = [], perConnection = 30)
+
+{{-- Dữ liệu tới từ controller. Không có @await thì điều hướng SPA dựng view
+     KHI CHƯA có dữ liệu: mọi @foreach ra rỗng, chỉ tải thẳng URL mới đúng.
+     Cổng parity SSR↔CSR bắt được đúng lỗi này. --}}
+@await
+
+@states({
+    events: backlog,
+    connection: 'not_connected',
+    live: true,
+    received: 0,
+    pending: 0
+}: {events: StreamEvent[]; connection: string; live: boolean; received: number; pending: number})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', 'Feed Realtime qua Server-Sent Events (SSE) - Saola Lab')
+    @section('meta:description', trans('site.stream_page.meta.description'))
+    @section('meta:keywords', 'server-sent events saola, sse feed, realtime stream, event stream laravel, saola stream lab')
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.stream_page.hero.kicker') }}</span></p>
+        <h1>{{ trans('site.stream_page.hero.title') }}</h1>
+        <p class="sv-lead">
+            {!! trans('site.stream_page.lead') !!}
+        </p>
+
+        <div class="sv-bar">
+            <span @class({'sv-dot', 'is-live': connection === 'receiving'})></span>
+            <span class="sv-state">{{ trans('site.stream_page.status.' + connection) }}</span>
+            <span class="sv-count">{{ received }} {{ trans('site.stream_page.events_received') }}</span>
+            <button type="button" class="sv-btn" @click(toggle())>
+                {{ live ? trans('site.stream_page.pause') : trans('site.stream_page.resume') }}
+            </button>
+        </div>
+
+        <button #if="pending > 0" type="button" class="sv-new" @click(scrollTop())>
+            {{ pending }} {{ trans('site.stream_page.new_events_up') }}
+        </button>
+
+        <ul class="sv-feed" data-feed>
+            <li #foreach="events as row" #key="row['id']"
+                @class({'sv-item', 'k-deploy': row['kind'] === 'deploy', 'k-commit': row['kind'] === 'commit', 'k-test': row['kind'] === 'test', 'k-alert': row['kind'] === 'alert', 'k-build': row['kind'] === 'build'})>
+                <span class="sv-tag">{{ row['label'] }}</span>
+                <span class="sv-text"><strong>{{ row['actor'] }}</strong> {{ row['text'] }}</span>
+                <span class="sv-time">{{ row['at'] }}</span>
+            </li>
+        </ul>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.stream_page.hero.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.stream_page.aside_item1') !!}</li>
+            <li>{!! trans('site.stream_page.aside_item2') !!}</li>
+            <li>{!! trans('site.stream_page.aside_item3', ['count' => perConnection]) !!}</li>
+            <li>{!! trans('site.stream_page.aside_item4') !!}</li>
+            <li>{!! trans('site.stream_page.aside_item5') !!}</li>
+        </ul>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.stream_page.hero.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.stream_page.hero.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;vars(backlog: StreamEvent[] = [])
+&#64;await
+
+&#64;states({ events: backlog, connection: 'chưa nối', live: true })
+
+&lt;script setup lang="ts"&gt;
+    let source: EventSource | null = null;
+
+    function started() {
+        source = new EventSource('/examples/stream/events');
+        source.onmessage = (e) =&gt; setEvents([JSON.parse(e.data), ...events]);
+    }
+
+    /** Không gỡ ở đây thì mỗi lượt vào lại chồng thêm một kết nối. */
+    function destroyed() {
+        source?.close();
+        source = null;
+    }
+&lt;/script&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/stream.css">
+
+<script setup lang="ts">
+    import type { StreamEvent } from '@web/app/services/DemoTypes';
+    const MAX_ITEMS = 60;
+
+    let _source = null as EventSource | null;
+
+    function started() { connect(); }
+    function resumed() { if (!_source && live) connect(); }
+    function stopped() { disconnect(); }
+    function destroyed() { disconnect(); }
+
+    function connect() {
+        if (_source) return;
+
+        // Nối tiếp từ id lớn nhất đang có: backlog do server render cũng là
+        // sự kiện thật, không phải dữ liệu giả tách rời.
+        const last = events.length > 0 ? events[0]['id'] : 1000;
+        setConnection('connecting');
+
+        const source = new EventSource('/examples/stream/events?from=' + last);
+        _source = source;
+
+        source.addEventListener('open', () => setConnection('receiving'));
+
+        source.addEventListener('message', (event) => {
+            try {
+                push(JSON.parse(event.data));
+            } catch {
+                // Gói hỏng thì bỏ gói đó, không hạ cả kết nối.
+            }
+        });
+
+        // Stream đóng theo thiết kế sau N sự kiện; EventSource tự nối lại.
+        // Chỉ báo trạng thái, KHÔNG tự gọi connect() ở đây — làm vậy là có
+        // hai kết nối cùng chạy.
+        source.addEventListener('error', () => {
+            setConnection(live ? 'reconnecting' : 'stopped');
+        });
+    }
+
+    function disconnect() {
+        if (_source) { _source.close(); _source = null; }
+        setConnection('stopped');
+    }
+
+    function push(event: StreamEvent) {
+        // Khử trùng lặp: EventSource nối lại có thể phát lại sự kiện cuối.
+        if (events.some((row) => row['id'] === event.id)) return;
+
+        setEvents([event, ...events].slice(0, MAX_ITEMS));
+        setReceived(received + 1);
+
+        // Đang đọc ở dưới thì không kéo trang; đếm vào nút "N sự kiện mới".
+        if (window.scrollY > 220) setPending(pending + 1);
+    }
+
+    function scrollTop() {
+        setPending(0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggle() {
+        if (live) {
+            setLive(false);
+            disconnect();
+        } else {
+            setLive(true);
+            connect();
+        }
+    }
+</script>

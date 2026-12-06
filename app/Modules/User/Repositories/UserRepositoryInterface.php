@@ -3,19 +3,31 @@
 namespace App\Modules\User\Repositories;
 
 use App\Modules\User\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 interface UserRepositoryInterface
 {
-    public function all(array $filters = [], array $relations = []);
-    public function find($id, array $relations = []);
-    public function findByEmail(string $email, array $relations = []);
+    public function all(array $filters = [], array $relations = []): Collection;
+
+    public function paginateUsers(array $filters = []): LengthAwarePaginator;
+
+    public function directoryQuery(): Builder;
+
+    public function updateAccount(User $user, array $data, bool $resetVerification = false): User;
+
+    /** @return User|null */
+    public function find($id);
+
+    public function findByEmail(string $email, array $relations = []): ?User;
+
+    /** @return User|false */
     public function create(array $data);
+
+    /** @return User|false */
     public function update($id, array $data);
+
+    /** @return bool|null */
     public function delete($id);
-    public function findByRole(string $role, array $relations = []);
-    public function findByStatus(string $status, array $relations = []);
-    public function search(string $query, array $relations = []);
-    public function getWithSearch(string $search = '', array $filters = [], array $relations = [], int $perPage = 15);
 }

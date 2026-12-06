@@ -1,0 +1,282 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.mask.meta.title'))
+    @section('meta:description', trans('docs.mask.meta.description'))
+    @section('meta:keywords', trans('docs.mask.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>08</span> {{ trans('docs.mask.hero.kicker') }}</p>
+                <h1>{{ trans('docs.mask.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.mask.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>01. ARCHITECTURE</span> {{ trans('docs.mask.s1.kicker') }}</p>
+            <h2>{{ trans('docs.mask.s1.title') }}</h2>
+            <p>{!! trans('docs.mask.s1.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>Model (Eloquent)</code></div><span>{{ trans('docs.mask.table.model') }}</span><b>Internal Data</b></div>
+                <div><div class="dt-key"><code>Mask (Proxy/Decorator)</code></div><span>{!! trans('docs.mask.table.mask') !!}</span><b>Safe View Model</b></div>
+                <div><div class="dt-key"><code>MaskCollection</code></div><span>{{ trans('docs.mask.table.collection') }}</span><b>List Wrapper</b></div>
+            </div>
+
+            <p class="kicker"><span>02. LIFECYCLE</span> {{ trans('docs.mask.s2.kicker') }}</p>
+            <h2>{{ trans('docs.mask.s2.title') }}</h2>
+            <p>{{ trans('docs.mask.s2.desc') }}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>init()</code></div><span>{!! trans('docs.mask.steps.init') !!}</span><b>{{ trans('docs.mask.steps.step1') }}</b></div>
+                <div><div class="dt-key"><code>onBeforeLoadRelations()</code></div><span>{{ trans('docs.mask.steps.before_load') }}</span><b>{{ trans('docs.mask.steps.step2') }}</b></div>
+                <div><div class="dt-key"><code>onLoaded()</code></div><span>{{ trans('docs.mask.steps.on_loaded') }}</span><b>{{ trans('docs.mask.steps.step3') }}</b></div>
+                <div><div class="dt-key"><code>onCompleted() / __lock()</code></div><span>{{ trans('docs.mask.steps.on_completed') }}</span><b>{{ trans('docs.mask.steps.step4') }}</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.mask.s3.kicker') }}</span> {{ trans('docs.mask.s3.sub') }}</p>
+            <h2>{{ trans('docs.mask.s3.title') }}</h2>
+            <p>{!! trans('docs.mask.s3.desc') !!}</p>
+
+            <code-window label="PHP" title="app/Modules/Posts/Masks/PostMask.php" lang="php">
+@verbatim
+namespace App\Modules\Posts\Masks;
+
+use Saola\Core\Masks\Mask;
+use App\Modules\Categories\Masks\CategoryMask;
+use App\Modules\Users\Masks\AuthorMask;
+use App\Modules\Tags\Masks\TagCollection;
+use App\Modules\Comments\Masks\CommentCollection;
+use App\Modules\Posts\Repositories\PostRepository;
+
+class PostMask extends Mask
+{
+    public $meta = [];
+
+    /**
+     * 1. init(): Khai báo quyền truy cập và map quan hệ
+     */
+    protected function init()
+    {
+        // Cho phép View gọi trực tiếp các method an toàn từ Model
+        $this->allow([
+            'getViewUrl', 'getFullTitle', 'getSeoKeywords', 
+            'getFeaturedImage', 'getThumbnail', 'timeAgo', 'dateFormat'
+        ]);
+
+        // Map các quan hệ (Eloquent Relations) sang Mask / Collection tương ứng
+        $this->map([
+            'category'        => CategoryMask::class,
+            'author'          => AuthorMask::class,
+            'tags'            => TagCollection::class,
+            'comments'        => CommentCollection::class,
+            'publishComments' => CommentCollection::class,
+        ]);
+    }
+
+    /**
+     * 2. onLoaded(): Xử lý sau khi dữ liệu & quan hệ đã nạp
+     */
+    protected function onLoaded()
+    {
+        $this->name = $this->title;
+
+        // Xử lý metadata JSON nếu có
+        if ($metadatas = $this->relation('metadatas')) {
+            $jsf = $this->model->getJsonFields();
+            foreach ($metadatas as $m) {
+                $value = in_array($m->name, $jsf) ? json_decode($m->value, true) : $m->value;
+                $this->meta[$m->name] = $value;
+            }
+        }
+
+        // Tính toán các trường dẫn xuất
+        $this->image_url = $this->getFeaturedImage();
+        $this->reading_time = max(1, ceil(str_word_count(strip_tags($this->content ?? '')) / 200)) . ' phút đọc';
+    }
+
+    /**
+     * 3. Các method nghiệp vụ tiện ích trực tiếp trên Mask
+     */
+    public function getRelated(int $limit = 6)
+    {
+        return app(PostRepository::class)
+            ->mode('mask')
+            ->where('id', '!=', $this->id)
+            ->where('category_id', $this->category_id)
+            ->limit($limit)
+            ->get();
+    }
+
+    public function next()
+    {
+        return app(PostRepository::class)
+            ->mode('mask')
+            ->where('id', '>', $this->id)
+            ->where('category_id', $this->category_id)
+            ->orderBy('id', 'ASC')
+            ->first();
+    }
+}
+@endverbatim
+            </code-window>
+
+            <p class="ov-sub">{{ trans('docs.mask.s3.collection_title') }}</p>
+            <p>{!! trans('docs.mask.s3.collection_desc') !!}</p>
+
+            <code-window label="PHP" title="app/Modules/Posts/Masks/PostCollection.php" lang="php">
+@verbatim
+namespace App\Modules\Posts\Masks;
+
+use Saola\Core\Masks\MaskCollection;
+
+class PostCollection extends MaskCollection
+{
+    // Chỉ định Mask đại diện cho mỗi phần tử
+    protected $mask = PostMask::class;
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.mask.s4.kicker') }}</span> {{ trans('docs.mask.s4.sub') }}</p>
+            <h2>{{ trans('docs.mask.s4.title') }}</h2>
+            <p>{!! trans('docs.mask.s4.desc') !!}</p>
+
+            <code-window label="PHP" title="app/Modules/Posts/Repositories/PostRepository.php" lang="php">
+@verbatim
+namespace App\Modules\Posts\Repositories;
+
+use Saola\Core\Repositories\BaseRepository;
+use App\Modules\Posts\Models\Post;
+use App\Modules\Posts\Masks\PostMask;
+use App\Modules\Posts\Masks\PostCollection;
+
+class PostRepository extends BaseRepository
+{
+    /**
+     * Khai báo Mask và Collection tương ứng cho Repository
+     */
+    protected $maskClass = PostMask::class;
+    protected $maskCollectionClass = PostCollection::class;
+
+    public function getModel(): string
+    {
+        return Post::class;
+    }
+}
+@endverbatim
+            </code-window>
+
+            <p class="ov-sub">{{ trans('docs.mask.s4.controller_title') }}</p>
+            <p>{!! trans('docs.mask.s4.controller_desc') !!}</p>
+
+            <code-window label="PHP" title="app/Modules/Posts/Http/Controllers/Web/PostController.php" lang="php">
+@verbatim
+namespace App\Modules\Posts\Http\Controllers\Web;
+
+use App\Http\Controllers\WebController;
+use App\Modules\Posts\Repositories\PostRepository;
+use Illuminate\Http\Request;
+
+class PostController extends WebController
+{
+    public function __construct(
+        protected PostRepository $postRepository
+    ) {
+        // Kích hoạt mode mask cho toàn bộ repository trong controller
+        $this->postRepository->mode('mask');
+    }
+
+    public function index()
+    {
+        // Trả về PostCollection chứa danh sách các PostMask
+        $posts = $this->postRepository->paginate(12);
+
+        return $this->response([
+            'title' => 'Tin tức mới nhất',
+            'posts' => $posts,
+        ]);
+    }
+
+    public function detail(string $slug)
+    {
+        // Trả về một instance PostMask
+        $post = $this->postRepository->detail(['slug' => $slug]);
+
+        if (!$post) {
+            return $this->view('errors.404');
+        }
+
+        return $this->response([
+            'title' => $post->title,
+            'post'  => $post,
+        ]);
+    }
+}
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>{{ trans('docs.mask.s5.kicker') }}</span> {{ trans('docs.mask.s5.sub') }}</p>
+            <h2>{{ trans('docs.mask.s5.title') }}</h2>
+            <p>{!! trans('docs.mask.s5.desc') !!}</p>
+
+            <code-window label="SAOLA" title="resources/saola/web/themes/default/views/modules/posts/detail.sao" lang="html">
+@verbatim
+&#64;props({
+    title: '',
+    post: {}
+})
+
+&lt;template&gt;
+    &#64;extends(__layout__ + "public")
+
+    &#64;block('content')
+        &lt;article class="post-detail"&gt;
+            &lt;header&gt;
+                &lt;h1&gt;&#123;&#123; post.title &#125;&#125;&lt;/h1&gt;
+                
+                &lt;div class="meta"&gt;
+                    &lt;span&gt;Tác giả: &#123;&#123; post.author.name &#125;&#125;&lt;/span&gt;
+                    &lt;span&gt;Chuyên mục: &#123;&#123; post.category.name &#125;&#125;&lt;/span&gt;
+                    &lt;span&gt;&#123;&#123; post.reading_time &#125;&#125;&lt;/span&gt;
+                    &lt;span&gt;Đăng &#123;&#123; post.timeAgo() &#125;&#125;&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+
+            &lt;div class="content"&gt;
+                &#123;!! post.content !!&#125;
+            &lt;/div&gt;
+
+            &lt;!-- Lấy danh sách bài viết liên quan trực tiếp từ helper của Mask --&gt;
+            &lt;section class="related"&gt;
+                &lt;h3&gt;Bài viết cùng chuyên mục&lt;/h3&gt;
+                &lt;div class="grid"&gt;
+                    &#64;foreach(post.getRelated(4) as item)
+                        &#64;key(item.id)
+                        &lt;a href="&#123;&#123; item.getViewUrl() &#125;&#125;" class="card"&gt;
+                            &lt;img src="&#123;&#123; item.image_url &#125;&#125;" alt="&#123;&#123; item.title &#125;&#125;" /&gt;
+                            &lt;h4&gt;&#123;&#123; item.title &#125;&#125;&lt;/h4&gt;
+                        &lt;/a&gt;
+                    &#64;endforeach
+                &lt;/div&gt;
+            &lt;/section&gt;
+        &lt;/article&gt;
+    &#64;endblock
+&lt;/template&gt;
+@endverbatim
+            </code-window>
+
+            <div class="ov-note">
+                {!! trans('docs.mask.s5.null_safety') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/validator') }}">
+            <div><span>{{ trans('docs.mask.next.label') }}</span><strong>{{ trans('docs.mask.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.mask.next.button') }}</span>
+        </a>
+    @endblock
+</template>

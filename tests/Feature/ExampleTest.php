@@ -10,7 +10,7 @@ test('the application returns a successful response', function () {
     $response->assertSee('"revision":', false);
 
     // component phải là khoá registry ĐÃ materialize cho request này…
-    $response->assertSee('"component":"web.modules.home.index"', false);
+    $response->assertSee('"component":"web.themes.default.views.modules.home.index"', false);
     // …chứ không phải descriptor logic thô còn nguyên dạng object.
     $response->assertDontSee('"component":{', false);
 });

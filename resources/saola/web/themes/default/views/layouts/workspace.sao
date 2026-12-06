@@ -1,0 +1,29 @@
+<template>
+    @extends(__layout__ + "base")
+    @block('shell')
+        <div class="workspace-frame">
+            <aside class="workspace-sidebar">
+                <a class="brand brand-inverse" href="{{ site_url('') }}">
+                    <span class="brand-mark">S</span>
+                    <span><strong>SAOLA</strong><small>WORKSPACE</small></span>
+                </a>
+                <div class="workspace-date">
+                    <span>{{ trans('site.workspace.today') }}</span>
+                    <strong>{!! trans('site.workspace.quote') !!}</strong>
+                </div>
+                <nav class="workspace-nav">
+                    <a href="{{ site_url('todo-list') }}"><span>01</span> {{ trans('site.workspace.tasks') }}</a>
+                    <a href="{{ site_url('roster') }}"><span>02</span> {{ trans('site.workspace.roster') }}</a>
+                    <a href="{{ site_url('') }}"><span>03</span> {{ trans('site.workspace.back_to_site') }}</a>
+                    <a href="{{ site_url('about') }}"><span>04</span> {{ trans('site.workspace.philosophy') }}</a>
+                </nav>
+                <p class="workspace-note">{{ trans('site.workspace.note') }}</p>
+            </aside>
+            <main class="workspace-main">
+                @useBlock('workspace')
+            </main>
+        </div>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/demo-site.css">

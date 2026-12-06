@@ -1,0 +1,222 @@
+@props({ docsTrack: 'php' })
+<template>
+    @extends(__layout__ + "public")
+    @block('content')
+        <div class="docs-shell">
+            <aside class="docs-nav" aria-label="{{ trans('site.docs.aria.navigation') }}">
+                <div class="docs-nav-inner">
+                    <div class="docs-track-switcher" role="navigation" aria-label="{{ trans('site.docs.aria.runtime_switcher') }}">
+                        <a href="{{ site_url('docs') }}" data-track-link="php" @class({'is-active': docsTrack !== 'rust'})>Laravel PHP</a>
+                        <a href="{{ site_url('docs/rust') }}" data-track-link="rust" @class({'is-active': docsTrack === 'rust'})>Laravel Rust</a>
+                    </div>
+
+                    <div @class({'docs-nav-track', 'is-hidden': docsTrack === 'rust'}) data-docs-track="php">
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.getting_started') }}</p>
+                        <a href="{{ site_url('docs') }}">{{ trans('site.docs.links.overview') }}</a>
+                        <a href="{{ site_url('docs/getting-started') }}">{{ trans('site.docs.links.getting_started') }}</a>
+                        <a href="{{ site_url('docs/architecture') }}">{{ trans('site.docs.links.architecture') }}</a>
+                        <a href="{{ site_url('docs/sao-file') }}">{{ trans('site.docs.links.sao_file') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.syntax') }}</p>
+                        <a href="{{ site_url('docs/directives') }}">{{ trans('site.docs.links.directives') }}</a>
+                        <a href="{{ site_url('docs/tag-directives') }}">{{ trans('site.docs.links.tag_directives') }}</a>
+                        <a href="{{ site_url('docs/system-vars') }}">{{ trans('site.docs.links.system_vars') }}</a>
+                        <a href="{{ site_url('docs/helpers') }}">{{ trans('site.docs.links.helpers') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.reactivity') }}</p>
+                        <a href="{{ site_url('docs/reactivity') }}">{{ trans('site.docs.links.reactivity') }}</a>
+                        <a href="{{ site_url('docs/lifecycle') }}">{{ trans('site.docs.links.lifecycle') }}</a>
+                        <a href="{{ site_url('docs/runtime') }}">{{ trans('site.docs.links.runtime') }}</a>
+                        <a href="{{ site_url('docs/router') }}">{{ trans('site.docs.links.router') }}</a>
+                        <a href="{{ site_url('docs/client-services') }}">{{ trans('site.docs.links.client_services') }}</a>
+                        <a href="{{ site_url('docs/context-packages') }}">{{ trans('site.docs.links.context_packages') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.backend') }}</p>
+                        <a href="{{ site_url('docs/contexts') }}">{{ trans('site.docs.links.contexts') }}</a>
+                        <a href="{{ site_url('docs/services') }}">{{ trans('site.docs.links.services') }}</a>
+                        <a href="{{ site_url('docs/repository') }}">{{ trans('site.docs.links.repository') }}</a>
+                        <a href="{{ site_url('docs/mask') }}">{{ trans('site.docs.links.mask') }}</a>
+                        <a href="{{ site_url('docs/validator') }}">{{ trans('site.docs.links.validator') }}</a>
+                        <a href="{{ site_url('docs/response') }}">{{ trans('site.docs.links.response') }}</a>
+                        <a href="{{ site_url('docs/core-kit') }}">{{ trans('site.docs.links.core_kit') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.extend_admin') }}</p>
+                        <a href="{{ site_url('docs/admin') }}">{{ trans('site.docs.links.admin') }}</a>
+                        <a href="{{ site_url('docs/permission') }}">{{ trans('site.docs.links.permission') }}</a>
+                        <a href="{{ site_url('docs/user-module') }}">{{ trans('site.docs.links.user_module') }}</a>
+                        <a href="{{ site_url('docs/language') }}">{{ trans('site.docs.links.language') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.practice') }}</p>
+                        <a href="{{ site_url('examples') }}">{{ trans('site.docs.links.examples') }}</a>
+                        <a href="{{ site_url('language-demo') }}">{{ trans('site.docs.links.language_demo') }}</a>
+                        <a href="{{ site_url('users/profile') }}">{{ trans('site.docs.links.profile') }}</a>
+                        <a href="{{ site_url('components') }}">{{ trans('site.docs.links.components') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.groups.tooling') }}</p>
+                        <a href="{{ site_url('docs/compiler') }}">{{ trans('site.docs.links.compiler') }}</a>
+                        <a href="{{ site_url('docs/build') }}">{{ trans('site.docs.links.build') }}</a>
+                        <a href="{{ site_url('docs/status') }}">{{ trans('site.docs.links.status') }}</a>
+                    </div>
+
+                    <div @class({'docs-nav-track', 'is-hidden': docsTrack !== 'rust'}) data-docs-track="rust">
+                        <p class="docs-nav-group">{{ trans('site.docs.rust_groups.getting_started') }}</p>
+                        <a href="{{ site_url('docs/rust') }}">{{ trans('site.docs.rust_links.overview') }}</a>
+                        <a href="{{ site_url('docs/rust/getting-started') }}">{{ trans('site.docs.rust_links.getting_started') }}</a>
+                        <a href="{{ site_url('docs/rust/architecture') }}">{{ trans('site.docs.rust_links.architecture') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.rust_groups.backend') }}</p>
+                        <a href="{{ site_url('docs/rust/saola-kit') }}">{{ trans('site.docs.rust_links.saola_kit') }}</a>
+                        <a href="{{ site_url('docs/rust/auth-admin') }}">{{ trans('site.docs.rust_links.auth_admin') }}</a>
+                        <a href="{{ site_url('docs/rust/migration') }}">{{ trans('site.docs.rust_links.migration') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.rust_groups.shared_sao') }}</p>
+                        <a href="{{ site_url('docs/sao-file') }}">{{ trans('site.docs.links.sao_file') }}</a>
+                        <a href="{{ site_url('docs/directives') }}">{{ trans('site.docs.links.directives') }}</a>
+                        <a href="{{ site_url('docs/tag-directives') }}">{{ trans('site.docs.links.tag_directives') }}</a>
+                        <a href="{{ site_url('docs/system-vars') }}">{{ trans('site.docs.links.system_vars') }}</a>
+                        <a href="{{ site_url('docs/helpers') }}">{{ trans('site.docs.links.helpers') }}</a>
+
+                        <p class="docs-nav-group">{{ trans('site.docs.rust_groups.shared_client') }}</p>
+                        <a href="{{ site_url('docs/reactivity') }}">{{ trans('site.docs.links.reactivity') }}</a>
+                        <a href="{{ site_url('docs/lifecycle') }}">{{ trans('site.docs.links.lifecycle') }}</a>
+                        <a href="{{ site_url('docs/runtime') }}">{{ trans('site.docs.links.runtime') }}</a>
+                        <a href="{{ site_url('docs/router') }}">{{ trans('site.docs.links.router') }}</a>
+                        <a href="{{ site_url('docs/client-services') }}">{{ trans('site.docs.links.client_services') }}</a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="docs-main">
+                @useBlock('doc')
+            </main>
+
+            <aside class="docs-toc" aria-label="{{ trans('site.docs.aria.toc') }}">
+                <div class="docs-toc-inner">
+                    <p class="docs-toc-title">{{ trans('site.docs.toc.title') }}</p>
+                    <ul class="docs-toc-list" id="docs-toc-list">
+                        <!-- Sẽ được populate tự động bằng script hoặc khai báo trong trang -->
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    @endblock
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-toml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+
+<script setup lang="ts">
+    import HighlightService from '@web/app/services/HighlightService';
+
+    let _offNav = null as (() => void) | null;
+    let _offSettled = null as (() => void) | null;
+
+    // Layout được TÁI DÙNG khi điều hướng giữa các trang docs (layout diff),
+    // nên started() chỉ chạy một lần — phải nghe router để đồng bộ lại.
+    //
+    // Trước đây chỗ này dùng MutationObserver + requestAnimationFrame và sai
+    // hai đường: rAF bị treo khi tab/pane ẩn (nav kẹt ở trang cũ), và khi vào
+    // docs từ layout KHÁC thì sync() chạy lúc `location.pathname` VẪN LÀ TRANG
+    // CŨ — router mount DOM trước, pushState sau — nên markCurrent() không
+    // khớp link nào và thanh nav mất highlight. afterEach chạy sau khi URL đã
+    // cập nhật, là tín hiệu tất định. Giống layouts/lab.sao.
+    function started() {
+        // `view:settled` bắn khi render `@await` thay skeleton bằng nội dung
+        // thật: node cũ (đã tô màu) bị thay, phải trang trí lại lượt nữa.
+        _offNav = App.Router.afterEach(() => sync());
+        _offSettled = App.Event.on('view:settled', () => sync());
+        sync();
+    }
+
+    function resumed() { sync(); }
+
+    function stopped() { teardown(); }
+    function destroyed() { teardown(); }
+
+    function teardown() {
+        if (_offNav) { _offNav(); _offNav = null; }
+        if (_offSettled) { _offSettled(); _offSettled = null; }
+    }
+
+    const SHARED_DOCS_SLUGS = new Set([
+        'sao-file', 'directives', 'tag-directives', 'system-vars', 'helpers',
+        'reactivity', 'lifecycle', 'runtime', 'router', 'client-services',
+    ]);
+
+    function resolveTrack(pathname: string): 'php' | 'rust' {
+        const clean = pathname.replace(/^\/vn(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+        if (clean === '/docs/rust' || clean.startsWith('/docs/rust/')) {
+            try { sessionStorage.setItem('saola.docs.track', 'rust'); } catch {}
+            return 'rust';
+        }
+        const slug = clean.startsWith('/docs/') ? clean.slice('/docs/'.length) : '';
+        if (SHARED_DOCS_SLUGS.has(slug)) {
+            try {
+                if (sessionStorage.getItem('saola.docs.track') === 'rust') return 'rust';
+            } catch {}
+        }
+        try { sessionStorage.setItem('saola.docs.track', 'php'); } catch {}
+        return 'php';
+    }
+
+    function syncTrack(pathname: string) {
+        const track = resolveTrack(pathname);
+        document.querySelectorAll<HTMLElement>('.docs-track-switcher [data-track-link]').forEach(el => {
+            el.classList.toggle('is-active', el.getAttribute('data-track-link') === track);
+        });
+        document.querySelectorAll<HTMLElement>('.docs-nav-track[data-docs-track]').forEach(el => {
+            const active = el.getAttribute('data-docs-track') === track;
+            el.classList.toggle('is-hidden', !active);
+        });
+    }
+
+    function sync() {
+        syncTrack(window.location.pathname);
+        markCurrent();
+        generateTOC();
+
+        const main = document.querySelector('.docs-main');
+        if (main) {
+            HighlightService.highlight(main);
+        }
+    }
+
+    function markCurrent() {
+        const here = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+        document.querySelectorAll('.docs-nav-track a').forEach(a => {
+            const target = (a.getAttribute('href') || '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+            a.classList.toggle('is-current', target === here);
+        });
+    }
+
+    function generateTOC() {
+        const list = document.getElementById('docs-toc-list');
+        if (!list) return;
+        list.innerHTML = '';
+
+        const headings = document.querySelectorAll<HTMLElement>('.docs-main h2, .docs-main h3');
+        if (headings.length === 0) {
+            list.innerHTML = '<li><span class="toc-empty">' + App.Helper.trans('docs.common.empty_toc') + '</span></li>';
+            return;
+        }
+
+        headings.forEach(heading => {
+            if (!heading.id) {
+                heading.id = heading.innerText.toLowerCase().replace(/[\s\W-]+/g, '-');
+            }
+            const li = document.createElement('li');
+            li.className = 'toc-item ' + (heading.tagName.toLowerCase() === 'h3' ? 'toc-h3' : 'toc-h2');
+            const a = document.createElement('a');
+            a.href = '#' + heading.id;
+            a.innerText = heading.innerText;
+            li.appendChild(a);
+            list.appendChild(li);
+        });
+    }
+</script>

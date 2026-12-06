@@ -10,10 +10,10 @@ class EmitController extends WebController
 
     public function index()
     {
-        return $this->response(['rows' => [
+        return $this->responseModule(['rows' => [
             ['id' => 1, 'title' => 'Hàng một'],
             ['id' => 2, 'title' => 'Hàng hai'],
             ['id' => 3, 'title' => 'Hàng ba (cha từ chối đóng)'],
-        ]]);
+        ]], 'index');
     }
 }

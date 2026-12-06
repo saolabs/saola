@@ -1,3 +1,29 @@
+<?php $__helper->addStyle('.stress.se4890c80 { display: grid; gap: 16px; }
+    .stress__bar.se4890c80 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stress__bar input.se4890c80 { flex: 1 1 220px; }
+    .stress__banner.se4890c80 { padding: 8px 12px; background: rgba(43, 80, 255, .08); }
+    .stress__list.se4890c80 { display: grid; gap: 8px; }
+    .stress__row.se4890c80 { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+        border: 1px solid rgba(0, 0, 0, .12); padding: 6px; cursor: pointer; }
+    .stress__roles.se4890c80 { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stress__roles--empty.se4890c80 { opacity: .45; font-size: 13px; }
+    .chip.se4890c80 { padding: 2px 8px; border: 1px solid currentColor; font-size: 12px; }
+    .chip--tag.se4890c80 { opacity: .7; }
+    .stress__del.se4890c80 { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+    .stress__tags.se4890c80 { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stress__foot.se4890c80 { display: flex; justify-content: space-between; align-items: center; }
+
+    .stress__backdrop.se4890c80 { position: fixed; inset: 0; display: grid; place-items: center;
+        background: rgba(0, 0, 0, .45); }
+    .stress__modal.se4890c80 { background: #fff; padding: 24px; min-width: 280px; }
+
+    /* @transition(\'row\') — enter/leave cho hàng danh sách */
+    .row-enter-active.se4890c80, .row-leave-active.se4890c80 { transition: opacity .18s ease, transform .18s ease; }
+    .row-enter-from.se4890c80, .row-leave-to.se4890c80 { opacity: 0; transform: translateY(-6px); }
+
+    /* @transition(\'fade\') — modal */
+    .fade-enter-active.se4890c80, .fade-leave-active.se4890c80 { transition: opacity .15s ease; }
+    .fade-enter-from.se4890c80, .fade-leave-to.se4890c80 { opacity: 0; }'); ?>
 @exec($__ONE_COMPONENT_REGISTRY__ = ['usercard' => 'web.modules.stress.usercard']) {{-- Khai báo để sử dụng các component đã đăng ký trong $__ONE_COMPONENT_REGISTRY__ --}}
 
 @useState($users, [

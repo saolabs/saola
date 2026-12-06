@@ -1,0 +1,153 @@
+@import(__module__ + 'stress.usercard')
+@states({
+    users: [
+        { id: 1, name: 'Mai Lan',  email: 'lan@saola.dev',  rev: 1, active: true,  roles: [{ name: 'admin' }, { name: 'dev' }] },
+        { id: 2, name: 'Trần Bảo', email: 'bao@saola.dev',  rev: 1, active: false, roles: [{ name: 'viewer' }] },
+        { id: 3, name: 'Hồ Vy',    email: 'vy@saola.dev',   rev: 1, active: true,  roles: [] }
+    ],
+    tags: ['hydration', 'reactive', 'loop', 'cleanup'],
+    query: '',
+    selectedId: 0,
+    refreshCount: 0,
+    modalOpen: false,
+    banner: ''
+}: {users: StressUser[]; tags: string[]; query: string; selectedId: number; refreshCount: number; modalOpen: boolean; banner: string})
+
+@computed(activeCount = users.filter(u => u.active).length)
+@computed(totalRoles = users.reduce((n, u) => n + u.roles.length, 0))
+
+<template>
+    @extends(__layout__ + "workspace")
+    @section('meta:title', trans('site.stress_page.meta.title'))
+    @section('meta:description', trans('site.stress_page.meta.description'))
+    @section('meta:keywords', trans('site.stress_page.meta.keywords'))
+    @block('workspace')
+        <header class="workspace-topbar">
+            <div>
+                <p class="eyebrow"><span>04</span> {{ trans('site.stress_page.eyebrow') }}</p>
+                <h1>Reactive · Hydration · Loop · Cleanup</h1>
+            </div>
+            <div class="completion-ring">
+                <strong>{{ activeCount }}/{{ users.length }}</strong><span>active</span>
+            </div>
+        </header>
+
+        <section class="stress">
+            {{-- Event modifiers: .prevent thay cho event.preventDefault() thủ công --}}
+            <form class="stress__bar" @submit.prevent(applyQuery())>
+                <input type="text" placeholder="{{ trans('site.stress_page.placeholder_filter') }}" @bind(query)>
+                <button type="submit">{{ trans('site.stress_page.btn_filter') }}</button>
+                <button type="button" @click(refreshFromServer())>
+                    {{ trans('site.stress_page.btn_refresh') }} <span>({{ refreshCount }})</span>
+                </button>
+                <button type="button" @click.once(showBannerOnce())>{{ trans('site.stress_page.btn_once') }}</button>
+            </form>
+
+            <p #if="banner !== ''" class="stress__banner">{{ banner }}</p>
+
+            {{-- GAP-10: mỗi item include một view con; refresh sinh ref MỚI nhưng
+                 @key giữ nguyên → đường bị lỗi trước đây là view con biến mất --}}
+            <div class="stress__list">
+                <article #foreach="users as user" #key="user['id']"
+                         class="stress__row" @transition('row') @click(selectUser(user['id']))>
+                    {{-- Thẻ tuỳ chỉnh nhận biểu thức qua tiền tố ':' — compiler suy stateKeys y như @include --}}
+                    <usercard :user="user" :highlight="selectedId === user['id']" />
+
+                    {{-- @if trong loop → Reactive theo từng item (record marker riêng) --}}
+                    <div #if="user['roles'].length > 0" class="stress__roles">
+                        {{-- @foreach lồng, bọc trong thẻ → chạy ngoài cửa sổ cache loop ngoài --}}
+                        <span #foreach="user['roles'] as role" class="chip">{{ role['name'] }}</span>
+                    </div>
+                    <div #else class="stress__roles stress__roles--empty">{{ trans('site.stress_page.no_roles') }}</div>
+
+                    {{-- .stop: bấm xoá không được kích hoạt selectUser của hàng --}}
+                    <button class="stress__del" @click.stop(removeUser(user['id']))>×</button>
+                </article>
+            </div>
+
+            {{-- GAP-18: loop KHÔNG có @key — hậu tố id marker là chỉ số vòng lặp,
+                 phải khớp $loop->index phía SSR thì hydrate mới không lệch --}}
+            <div class="stress__tags">
+                <span #foreach="tags as tag" class="chip chip--tag">{{ tag }}</span>
+            </div>
+
+            <footer class="stress__foot">
+                <span>{{ totalRoles }} {{ trans('site.stress_page.roles') }}</span>
+                <button type="button" @click(openModal())>{{ trans('site.stress_page.btn_open_modal') }}</button>
+            </footer>
+        </section>
+
+        {{-- .self: chỉ đóng khi bấm ĐÚNG nền, không đóng khi bấm vào hộp bên trong --}}
+        <div #if="modalOpen" class="stress__backdrop" @click.self(closeModal()) @transition('fade')>
+            <div class="stress__modal">
+                <h2>{{ trans('site.stress_page.modal_title') }}</h2>
+                <p>{{ trans('site.stress_page.modal_desc') }}</p>
+                <button type="button" @click(closeModal())>{{ trans('site.stress_page.btn_close') }}</button>
+            </div>
+        </div>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    import type { StressUser } from '@web/app/services/DemoTypes';
+    /**
+     * Mô phỏng ĐÚNG một lần refetch: dữ liệu giống hệt về cấu trúc nhưng
+     * MỌI object là reference mới (như JSON.parse của response thật).
+     * Đây là đường từng làm view con của @include biến mất khỏi DOM.
+     */
+    function refreshFromServer() {
+        const next = (JSON.parse(JSON.stringify(users)) as StressUser[]).map(u => ({ ...u, rev: u.rev + 1 }));
+        setUsers(next);
+        setRefreshCount(refreshCount + 1);
+    }
+
+    function applyQuery() {
+        const q = query.trim().toLowerCase();
+        if (!q) return;
+        setUsers(users.filter(u => u.name.toLowerCase().includes(q)));
+    }
+
+    function selectUser(id: number) {
+        setSelectedId(selectedId === id ? 0 : id);
+    }
+
+    function removeUser(id: number) {
+        setUsers(users.filter(u => u.id !== id));
+    }
+
+    function showBannerOnce() {
+        setBanner(App.i18n.t('site.stress_page.banner_once'));
+    }
+
+    function openModal() { setModalOpen(true); }
+    function closeModal() { setModalOpen(false); }
+</script>
+
+<style scoped>
+    .stress { display: grid; gap: 16px; }
+    .stress__bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stress__bar input { flex: 1 1 220px; }
+    .stress__banner { padding: 8px 12px; background: rgba(43, 80, 255, .08); }
+    .stress__list { display: grid; gap: 8px; }
+    .stress__row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+        border: 1px solid rgba(0, 0, 0, .12); padding: 6px; cursor: pointer; }
+    .stress__roles { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stress__roles--empty { opacity: .45; font-size: 13px; }
+    .chip { padding: 2px 8px; border: 1px solid currentColor; font-size: 12px; }
+    .chip--tag { opacity: .7; }
+    .stress__del { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+    .stress__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stress__foot { display: flex; justify-content: space-between; align-items: center; }
+
+    .stress__backdrop { position: fixed; inset: 0; display: grid; place-items: center;
+        background: rgba(0, 0, 0, .45); }
+    .stress__modal { background: #fff; padding: 24px; min-width: 280px; }
+
+    /* @transition('row') — enter/leave cho hàng danh sách */
+    .row-enter-active, .row-leave-active { transition: opacity .18s ease, transform .18s ease; }
+    .row-enter-from, .row-leave-to { opacity: 0; transform: translateY(-6px); }
+
+    /* @transition('fade') — modal */
+    .fade-enter-active, .fade-leave-active { transition: opacity .15s ease; }
+    .fade-enter-from, .fade-leave-to { opacity: 0; }
+</style>

@@ -2,42 +2,66 @@
 
 namespace App\Modules\User\Http\Controllers\Web;
 
-use App\Modules\User\Services\UserServiceInterface;
 use App\Http\Controllers\WebController;
+use App\Modules\User\Http\Requests\UpdatePasswordRequest;
+use App\Modules\User\Http\Requests\UpdateProfileRequest;
+use App\Modules\User\Http\Resources\UserResource;
+use App\Modules\User\Services\UserServiceInterface;
 use Illuminate\Http\Request;
 
 class UserController extends WebController
 {
-    public function __construct(private UserServiceInterface $userService) {}
+    protected $module = 'users';
 
-    public function profile()
+    public function __construct(private UserServiceInterface $userService)
     {
-        $user = $this->getCurrentUser();
-        $this->setPageTitle('User Profile');
-        $this->setBreadcrumbs([
-            ['name' => 'Home', 'url' => route('web.home')],
-            ['name' => 'Profile', 'url' => '#']
-        ]);
-
-        return $this->renderView('web.user.profile', compact('user'));
+        parent::__construct();
     }
 
-    public function updateProfile(Request $request)
+    public function profile(Request $request)
     {
-        $user = $this->getCurrentUser();
+        return $this->response($this->profileData($request), '@module.profile');
+    }
 
-        $validation = $this->validateAndRedirect($request->all(), [
-            'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:users,email,' . $user->id,
-            'password' => 'sometimes|string|min:8|confirmed',
-        ]);
+    public function updateProfile(UpdateProfileRequest $request)
+    {
+        $this->userService->updateProfile($request->user(), $request->validated());
 
-        if ($validation !== true) {
-            return $validation;
+        return $this->saved($request, 'Profile updated successfully');
+    }
+
+    public function updatePassword(UpdatePasswordRequest $request)
+    {
+        $this->userService->update($request->user()->getKey(), ['password' => $request->validated('password')]);
+        $request->session()->regenerate();
+        $request->session()->regenerateToken();
+
+        return $this->saved($request, 'Password updated successfully');
+    }
+
+    private function saved(Request $request, string $message)
+    {
+        $request->session()->flash('status', $message);
+        if ($this->wantsJsonResponse($request)) {
+            return $this->response([...$this->profileData($request), 'message' => $message], null, ['forceJson' => true]);
         }
 
-        $this->userService->update($user->id, $request->only(['name', 'email', 'password']));
+        return redirect()->route('web.users.profile')->with('status', $message);
+    }
 
-        return $this->backWithMessage('Profile updated successfully');
+    private function profileData(Request $request): array
+    {
+        $user = UserResource::make($request->user()->fresh())->resolve($request);
+        $user['name'] = old('name', $user['name']);
+        $user['email'] = old('email', $user['email']);
+
+        return [
+            'user' => $user,
+            'profileUrl' => route('web.users.update-profile', [], false),
+            'passwordUrl' => route('web.users.update-password', [], false),
+            'csrf' => csrf_token(),
+            'notice' => session('status', ''),
+            'formErrors' => session('errors')?->getBag('default')->all() ?? [],
+        ];
     }
 }

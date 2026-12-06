@@ -1,0 +1,237 @@
+@import(__component__ + 'code-block')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.tag_directives.meta.title'))
+    @section('meta:description', trans('docs.tag_directives.meta.description'))
+    @section('meta:keywords', trans('docs.tag_directives.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>05</span> {{ trans('docs.tag_directives.hero.kicker') }}</p>
+                <h1>{{ trans('docs.tag_directives.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.tag_directives.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s1.kicker') }}</span> {{ trans('docs.tag_directives.s1.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s1.title') }}</h2>
+            <p>{!! trans('docs.tag_directives.s1.desc') !!}</p>
+            
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s1.cards.no_runtime.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s1.cards.no_runtime.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s1.cards.no_runtime.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s1.cards.sync.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s1.cards.sync.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s1.cards.sync.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s1.cards.safe_expr.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s1.cards.safe_expr.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s1.cards.safe_expr.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s1.cards.typo_safe.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s1.cards.typo_safe.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s1.cards.typo_safe.desc') !!}</p>
+                </div>
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.tag_directives.s1.compare_sub') }}</p>
+            <div class="directive-table">
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s1.compare.tag_syntax.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s1.compare.tag_syntax.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s1.compare.tag_syntax.badge') }}</b>
+                </div>
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s1.compare.block_syntax.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s1.compare.block_syntax.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s1.compare.block_syntax.badge') }}</b>
+                </div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s2.kicker') }}</span> {{ trans('docs.tag_directives.s2.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s2.title') }}</h2>
+            <p>{!! trans('docs.tag_directives.s2.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>#if="expr"</code></div><span>{!! trans('docs.tag_directives.s2.items.if.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.if.badge') }}</b></div>
+                <div><div class="dt-key"><code>#elseif="expr"</code></div><span>{!! trans('docs.tag_directives.s2.items.elseif.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.elseif.badge') }}</b></div>
+                <div><div class="dt-key"><code>#else</code></div><span>{!! trans('docs.tag_directives.s2.items.else.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.else.badge') }}</b></div>
+                <div><div class="dt-key"><code>#switch="expr"</code></div><span>{!! trans('docs.tag_directives.s2.items.switch.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.switch.badge') }}</b></div>
+                <div><div class="dt-key"><code>#case="val"</code></div><span>{!! trans('docs.tag_directives.s2.items.case.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.case.badge') }}</b></div>
+                <div><div class="dt-key"><code>#default</code></div><span>{!! trans('docs.tag_directives.s2.items.default.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.default.badge') }}</b></div>
+                <div><div class="dt-key"><code>#foreach="arr as item"</code></div><span>{!! trans('docs.tag_directives.s2.items.foreach.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.foreach.badge') }}</b></div>
+                <div><div class="dt-key"><code>#for="init; cond; step"</code></div><span>{!! trans('docs.tag_directives.s2.items.for.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.for.badge') }}</b></div>
+                <div><div class="dt-key"><code>#while="cond"</code></div><span>{!! trans('docs.tag_directives.s2.items.while.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.while.badge') }}</b></div>
+                <div><div class="dt-key"><code>#key="expr"</code></div><span>{!! trans('docs.tag_directives.s2.items.key.desc') !!}</span><b>{{ trans('docs.tag_directives.s2.items.key.badge') }}</b></div>
+            </div>
+
+            <div class="ov-note" style="margin-top: 24px;">
+                {!! trans('docs.tag_directives.s2.note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s3.kicker') }}</span> {{ trans('docs.tag_directives.s3.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s3.title') }}</h2>
+            
+            <p>{!! trans('docs.tag_directives.s3.p1') !!}</p>
+            <code-block lang="sao">
+@verbatim
+<!-- Viết trên thẻ -->
+&lt;p class="notice" #if="hasError"&gt;{{ errorMessage }}&lt;/p&gt;
+
+<!-- Compiler hạ thành -->
+&#64;if(hasError)
+&lt;p class="notice"&gt;{{ errorMessage }}&lt;/p&gt;
+&#64;endif
+@endverbatim
+            </code-block>
+
+            <p>{!! trans('docs.tag_directives.s3.p2') !!}</p>
+            <code-block lang="sao">
+@verbatim
+&lt;div class="status-wrap"&gt;
+    &lt;span class="badge success" #if="status === done"&gt;Hoàn tất&lt;/span&gt;
+    &lt;span class="badge warning" #elseif="status === pending"&gt;Đang chờ&lt;/span&gt;
+    &lt;span class="badge danger" #else&gt;Thất bại&lt;/span&gt;
+&lt;/div&gt;
+@endverbatim
+            </code-block>
+
+            <p>{!! trans('docs.tag_directives.s3.p3') !!}</p>
+            <code-block lang="sao">
+@verbatim
+&lt;div class="modal-backdrop" #if="isOpen"&gt;
+    &lt;div class="modal-dialog"&gt;
+        &lt;header class="modal-head"&gt;
+            &lt;h3&gt;{{ modalTitle }}&lt;/h3&gt;
+            &lt;button &#64;click(closeModal())&gt;✕&lt;/button&gt;
+        &lt;/header&gt;
+        &lt;div class="modal-body"&gt;
+            &lt;p&gt;Nội dung bên trong giữ nguyên tính năng reactivity độc lập.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endverbatim
+            </code-block>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s4.kicker') }}</span> {{ trans('docs.tag_directives.s4.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s4.title') }}</h2>
+            <p>{!! trans('docs.tag_directives.s4.desc') !!}</p>
+
+            <code-block lang="sao">
+@verbatim
+&lt;!-- Thẻ div.tab-content luôn hiện diện trong DOM --&gt;
+&lt;div class="tab-content" #switch="currentTab"&gt;
+    &lt;section class="pane" #case="overview"&gt;Tổng quan hệ thống&lt;/section&gt;
+    &lt;section class="pane" #case="analytics"&gt;Báo cáo số liệu&lt;/section&gt;
+    &lt;section class="pane" #case="settings"&gt;Cấu hình tài khoản&lt;/section&gt;
+    &lt;section class="pane" #default&gt;Vui lòng chọn tab hợp lệ&lt;/section&gt;
+&lt;/div&gt;
+@endverbatim
+            </code-block>
+
+            <p>{!! trans('docs.tag_directives.s4.after_lower') !!}</p>
+            <code-block lang="sao">
+@verbatim
+&lt;div class="tab-content"&gt;
+    &#64;switch(currentTab)
+    &#64;case(overview)
+    &lt;section class="pane"&gt;Tổng quan hệ thống&lt;/section&gt;
+    &#64;break
+    &#64;case(analytics)
+    &lt;section class="pane"&gt;Báo cáo số liệu&lt;/section&gt;
+    &#64;break
+    &#64;case(settings)
+    &lt;section class="pane"&gt;Cấu hình tài khoản&lt;/section&gt;
+    &#64;break
+    &#64;default
+    &lt;section class="pane"&gt;Vui lòng chọn tab hợp lệ&lt;/section&gt;
+    &#64;endswitch
+&lt;/div&gt;
+@endverbatim
+            </code-block>
+
+            <div class="ov-note">
+                {!! trans('docs.tag_directives.s4.note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s5.kicker') }}</span> {{ trans('docs.tag_directives.s5.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s5.title') }}</h2>
+            <p>{!! trans('docs.tag_directives.s5.desc') !!}</p>
+
+            <code-block lang="sao">
+@verbatim
+&lt;ul class="user-list"&gt;
+    &lt;li class="user-row" #foreach="users as user" #key="user[id]"&gt;
+        &lt;span class="name"&gt;{{ user[name] }}&lt;/span&gt;
+        &lt;span class="role"&gt;{{ user[role] }}&lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+@endverbatim
+            </code-block>
+
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s5.cards.order.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s5.cards.order.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s5.cards.order.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.tag_directives.s5.cards.perf.tag') }}</span>
+                    <h3>{{ trans('docs.tag_directives.s5.cards.perf.title') }}</h3>
+                    <p>{!! trans('docs.tag_directives.s5.cards.perf.desc') !!}</p>
+                </div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s6.kicker') }}</span> {{ trans('docs.tag_directives.s6.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s6.title') }}</h2>
+
+            <div class="directive-table">
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s6.rules.r1.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s6.rules.r1.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s6.rules.r1.badge') }}</b>
+                </div>
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s6.rules.r2.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s6.rules.r2.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s6.rules.r2.badge') }}</b>
+                </div>
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s6.rules.r3.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s6.rules.r3.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s6.rules.r3.badge') }}</b>
+                </div>
+                <div>
+                    <div class="dt-key">{!! trans('docs.tag_directives.s6.rules.r4.key') !!}</div>
+                    <span>{!! trans('docs.tag_directives.s6.rules.r4.desc') !!}</span>
+                    <b>{{ trans('docs.tag_directives.s6.rules.r4.badge') }}</b>
+                </div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.tag_directives.s7.kicker') }}</span> {{ trans('docs.tag_directives.s7.sub') }}</p>
+            <h2>{{ trans('docs.tag_directives.s7.title') }}</h2>
+            <p>{{ trans('docs.tag_directives.s7.desc') }}</p>
+
+            <div class="ov-note" style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                <div>
+                    {!! trans('docs.tag_directives.s7.demo_note') !!}
+                </div>
+                <a href="{{ site_url('examples/tag-directives') }}" class="button button-primary" style="white-space: nowrap;">{{ trans('docs.tag_directives.s7.demo_btn') }}</a>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/reactivity') }}">
+            <div><span>{{ trans('docs.tag_directives.next.label') }}</span><strong>{{ trans('docs.tag_directives.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.tag_directives.next.button') }}</span>
+        </a>
+    @endblock
+</template>

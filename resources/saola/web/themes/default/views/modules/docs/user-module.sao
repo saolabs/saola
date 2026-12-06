@@ -1,0 +1,122 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.user_module.meta.title'))
+    @section('meta:description', trans('docs.user_module.meta.description'))
+    @section('meta:keywords', trans('docs.user_module.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>06</span> {{ trans('docs.user_module.hero.kicker') }}</p>
+                <h1>{{ trans('docs.user_module.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.user_module.hero.desc') }}</p>
+                <dl>
+                    <div><dt>Model</dt><dd>{{ trans('docs.user_module.hero.model_val') }}</dd></div>
+                    <div><dt>Data Layer</dt><dd>{{ trans('docs.user_module.hero.data_val') }}</dd></div>
+                    <div><dt>Gatekeeper</dt><dd>{{ trans('docs.user_module.hero.ctrl_val') }}</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <div class="ov-note">
+                {!! trans('docs.user_module.demo_note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.user_module.s1_kicker') }}</span> {{ trans('docs.user_module.s1_sub') }}</p>
+            <h2>{{ trans('docs.user_module.s1_title') }}</h2>
+            <p>{!! trans('docs.user_module.s1_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>app/Modules/User/Models/User.php</b></div>
+                <pre><code class="language-php">namespace App\Modules\User\Models;
+
+use Saola\Core\Models\Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class User extends Authenticatable
+{
+    use HasFactory, Notifiable;
+
+    protected $fillable = ['name', 'email', 'password'];
+    protected $hidden = ['password', 'remember_token'];
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+}</code></pre>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.user_module.s2_kicker') }}</span> {{ trans('docs.user_module.s2_sub') }}</p>
+            <h2>{{ trans('docs.user_module.s2_title') }}</h2>
+            <p>{{ trans('docs.user_module.s2_desc') }}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>FLOW</span><b>Data Pipeline</b></div>
+                <pre><code>HTTP Request → FormRequest (Validate) → Controller
+             → UserServiceInterface (Business)
+             → UserRepositoryInterface (Database)
+             → User Model (Eloquent) → users table</code></pre>
+            </div>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>UserRepository</code></div><span>{!! trans('docs.user_module.repo_desc') !!}</span><b>persistence</b></div>
+                <div><div class="dt-key"><code>UserService</code></div><span>{!! trans('docs.user_module.service_desc') !!}</span><b>business logic</b></div>
+                <div><div class="dt-key"><code>FormRequests</code></div><span>{!! trans('docs.user_module.formreq_desc') !!}</span><b>validation</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.user_module.s3_kicker') }}</span> {{ trans('docs.user_module.s3_sub') }}</p>
+            <h2>{{ trans('docs.user_module.s3_title') }}</h2>
+
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Web Context</span>
+                    <h3>{{ trans('docs.user_module.web_title') }}</h3>
+                    <p>{!! trans('docs.user_module.web_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Admin Context</span>
+                    <h3>{{ trans('docs.user_module.admin_title') }}</h3>
+                    <p>{!! trans('docs.user_module.admin_desc') !!}</p>
+                </div>
+            </div>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>API Response Contract (/api/users)</b></div>
+                <pre><code class="language-json">{
+    "success": true,
+    "code": 200,
+    "message": "User list retrieved successfully",
+    "data": [
+        {
+            "id": 1,
+            "name": "Admin Example",
+            "email": "admin@example.com",
+            "created_at": "2026-11-01T00:00:00.000000Z"
+        }
+    ],
+    "meta": {
+        "page": 1,
+        "per_page": 15,
+        "total": 1
+    }
+}</code></pre>
+            </div>
+
+            <div class="doc-next-steps">
+                <h3>{{ trans('docs.user_module.next_title') }}</h3>
+                <div class="next-links">
+                    <a href="{{ site_url('users/profile') }}" class="button button-primary">{{ trans('docs.user_module.btn_profile') }}</a>
+                    <a href="{{ site_url('docs/admin') }}" class="button button-outline">{{ trans('docs.user_module.btn_admin') }}</a>
+                </div>
+            </div>
+        </div>
+    @endblock
+</template>

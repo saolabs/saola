@@ -1,0 +1,663 @@
+@import(__component__ + 'code-block')
+<script setup lang="ts">
+interface UserItem {
+    id: number;
+    name: string;
+    email: string;
+    status: string;
+}
+
+@props({
+    users = [
+        { id: 1, name: 'Nguyễn Văn An', email: 'an.nguyen@saola.dev', status: 'active' },
+        { id: 2, name: 'Trần Thị Bình', email: 'binh.tran@saola.dev', status: 'inactive' },
+        { id: 3, name: 'Lê Hoàng Cường', email: 'cuong.le@saola.dev', status: 'active' }
+    ]
+}: { users: UserItem[] })
+
+@states({
+    userList = users,
+    showForm = false,
+    isEdit = false,
+    formId = 0,
+    formName = '',
+    formEmail = '',
+    formStatus = 'active',
+    formError = '',
+    nextId = 4
+}: {
+    userList: UserItem[];
+    showForm: boolean;
+    isEdit: boolean;
+    formId: number;
+    formName: string;
+    formEmail: string;
+    formStatus: string;
+    formError: string;
+    nextId: number;
+})
+
+function showEditForm(user: UserItem) {
+    if (!user) return;
+    setFormId(user.id);
+    setFormName(user.name);
+    setFormEmail(user.email);
+    setFormStatus(user.status);
+    setFormError('');
+    setIsEdit(true);
+    setShowForm(true);
+}
+
+function handleAdd() {
+    setFormId(0);
+    setFormName('');
+    setFormEmail('');
+    setFormStatus('active');
+    setFormError('');
+    setIsEdit(false);
+    setShowForm(true);
+}
+
+function handleCancel() {
+    setShowForm(false);
+    setIsEdit(false);
+    setFormError('');
+}
+
+function handleSave() {
+    const trimmedName = formName.trim();
+    const trimmedEmail = formEmail.trim();
+
+    if (trimmedName === '') {
+        setFormError(App.Helper.trans('site.item_editor_page.errors.name_required'));
+        return;
+    }
+
+    if (trimmedEmail === '' || !trimmedEmail.includes('@')) {
+        setFormError(App.Helper.trans('site.item_editor_page.errors.email_invalid'));
+        return;
+    }
+
+    if (isEdit) {
+        const updated = userList.map((u: UserItem) => {
+            if (u.id === formId) {
+                return { ...u, name: trimmedName, email: trimmedEmail, status: formStatus };
+            }
+            return u;
+        });
+        setUserList(updated);
+    } else {
+        const newId = nextId;
+        setNextId(newId + 1);
+        const newUser: UserItem = {
+            id: newId,
+            name: trimmedName,
+            email: trimmedEmail,
+            status: formStatus
+        };
+        setUserList([...userList, newUser]);
+    }
+
+    setShowForm(false);
+    setIsEdit(false);
+    setFormError('');
+}
+
+function deleteUser(id: number) {
+    setUserList(userList.filter((u: UserItem) => u.id !== id));
+}
+
+function reverseUserList() {
+    setUserList([...userList].reverse());
+}
+
+function resetDefault() {
+    setUserList([
+        { id: 1, name: 'Nguyễn Văn An', email: 'an.nguyen@saola.dev', status: 'active' },
+        { id: 2, name: 'Trần Thị Bình', email: 'binh.tran@saola.dev', status: 'inactive' },
+        { id: 3, name: 'Lê Hoàng Cường', email: 'cuong.le@saola.dev', status: 'active' }
+    ]);
+    setNextId(4);
+}
+</script>
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.item_editor_page.meta.title'))
+    @section('meta:description', trans('site.item_editor_page.meta.description'))
+    @section('meta:keywords', 'saola modal editor, quan ly item, bind directive, key reconciliation, crud demo')
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.item_editor_page.hero.kicker') }}</span></p>
+        <h1>{{ trans('site.item_editor_page.hero.title') }}</h1>
+        <p class="lab-lead">
+            {!! trans('site.item_editor_page.hero.lead') !!}
+        </p>
+        <div class="lab-toolbar editor-toolbar">
+            <button class="button button-primary" @click(handleAdd())>
+                <span>{{ trans('site.item_editor_page.hero.btn_add') }}</span>
+            </button>
+            <button class="button" @click(reverseUserList())>
+                <span>{{ trans('site.item_editor_page.hero.btn_reverse') }}</span>
+            </button>
+            <button class="button" @click(resetDefault())>
+                <span>{{ trans('site.item_editor_page.hero.btn_reset') }}</span>
+            </button>
+            <div class="editor-pill-group">
+                <span class="editor-pill">{{ trans('site.item_editor_page.hero.total') }} <strong>{{ userList.length }}</strong></span>
+            </div>
+        </div>
+
+        @if (showForm)
+            <div class="modal-overlay" @click(handleCancel())></div>
+            <div class="modal-dialog" role="dialog" aria-modal="true">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>{{ isEdit ? trans('site.item_editor_page.hero.modal_edit') : trans('site.item_editor_page.hero.modal_new') }}</h2>
+                        <button class="modal-close-btn" @click(handleCancel()) aria-label="{{ trans('site.item_editor_page.modal.close_aria') }}">&times;</button>
+                    </div>
+
+                    <div #if="formError !== ''" class="modal-alert" role="alert">
+                        <span>⚠️</span> {{ formError }}
+                    </div>
+
+                    <div class="modal-body">
+                        <form class="modal-form" @submit.prevent(handleSave())>
+                            <div class="form-group">
+                                <label for="name">{{ trans('site.item_editor_page.hero.lbl_name') }} <span class="text-danger">*</span></label>
+                                <input type="text" id="name" placeholder="{{ trans('site.item_editor_page.modal.ph_name') }}" @bind(formName) />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">{{ trans('site.item_editor_page.hero.lbl_email') }} <span class="text-danger">*</span></label>
+                                <input type="email" id="email" placeholder="{{ trans('site.item_editor_page.modal.ph_email') }}" @bind(formEmail) />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">{{ trans('site.item_editor_page.hero.lbl_status') }}</label>
+                                <select id="status" @bind(formStatus)>
+                                    <option value="active">{{ trans('site.item_editor_page.modal.status_active') }}</option>
+                                    <option value="inactive">{{ trans('site.item_editor_page.modal.status_inactive') }}</option>
+                                </select>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="button" @click(handleCancel())>{{ trans('site.item_editor_page.hero.btn_cancel') }}</button>
+                                <button type="submit" class="button button-primary">{{ isEdit ? trans('site.item_editor_page.hero.btn_save_edit') : trans('site.item_editor_page.hero.btn_save_new') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <div class="user-list">
+            <div #foreach="userList as user" #key="user['id']" class="user-card">
+                <div class="user-card__lead">
+                    <div class="user-avatar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-title-row">
+                            <strong class="user-name">{{ user['name'] }}</strong>
+                            <span class="user-id">#{{ user['id'] }}</span>
+                        </div>
+                        <div class="user-email">{{ user['email'] }}</div>
+                    </div>
+                </div>
+                <div class="user-card__tail">
+                    <span @class({'status-badge', 'status-active': user['status'] === 'active', 'status-inactive': user['status'] !== 'active'})>
+                        {{ user['status'] === 'active' ? trans('site.item_editor_page.table.status_active_dot') : trans('site.item_editor_page.table.status_inactive_dot') }}
+                    </span>
+                    <div class="user-card__actions">
+                        <button class="btn-action btn-edit" title="{{ trans('site.item_editor_page.hero.btn_edit_title') }}" @click(showEditForm(user))>
+                            <span>{{ trans('site.item_editor_page.table.btn_edit') }}</span>
+                        </button>
+                        <button class="btn-action btn-delete" title="{{ trans('site.item_editor_page.hero.btn_delete_title') }}" @click(deleteUser(user['id']))>
+                            <span>{{ trans('site.item_editor_page.table.btn_delete') }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div #if="userList.length === 0" class="empty-state">
+                <div class="empty-icon">👥</div>
+                <h3>{{ trans('site.item_editor_page.table.empty_title') }}</h3>
+                <p>{{ trans('site.item_editor_page.table.empty_desc') }}</p>
+                <button class="button button-primary" @click(handleAdd())>{{ trans('site.item_editor_page.hero.btn_add') }}</button>
+            </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.item_editor_page.hero.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.item_editor_page.aside_item1') !!}</li>
+            <li>{!! trans('site.item_editor_page.aside_item2') !!}</li>
+            <li>{!! trans('site.item_editor_page.aside_item3') !!}</li>
+            <li>{!! trans('site.item_editor_page.aside_item4') !!}</li>
+        </ul>
+        <p class="lab-note">
+            {{ trans('site.item_editor_page.aside_tip') }}
+        </p>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.item_editor_page.hero.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.item_editor_page.hero.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;props({ users: [] }: { users: UserItem[] })
+
+&#64;states({
+    userList: users,
+    showForm: false,
+    formName: ''
+})
+
+&lt;template&gt;
+    &#64;foreach(userList as user)
+        &#64;key(user['id'])
+        &lt;tr&gt;
+            &lt;td&gt;{{ user['name'] }}&lt;/td&gt;
+            &lt;td&gt;&lt;button &#64;click(showEditForm(user))&gt;Sửa&lt;/button&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+    &#64;endforeach
+
+    &#64;if(showForm)
+        &lt;form &#64;submit.prevent(save())&gt;
+            &lt;input type="text" &#64;bind(formName)&gt;
+        &lt;/form&gt;
+    &#64;endif
+&lt;/template&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<style scoped>
+    .editor-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: 24px 0 28px;
+    }
+
+    .editor-pill-group {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+    }
+
+    .editor-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--fog);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .editor-pill strong {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* User List */
+    .user-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .user-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--r-card);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .user-card:hover {
+        border-color: rgba(217, 58, 17, 0.35);
+        box-shadow: var(--shadow-card);
+        transform: translateY(-1px);
+    }
+
+    .user-card__lead {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .user-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(217, 58, 17, 0.12), rgba(255, 138, 101, 0.18));
+        color: var(--river);
+    }
+
+    .user-info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .user-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .user-name {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-id {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--fog);
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .user-email {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-card__tail {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-shrink: 0;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-active {
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .status-inactive {
+        background: rgba(107, 114, 128, 0.1);
+        color: #4b5563;
+        border: 1px solid rgba(107, 114, 128, 0.25);
+    }
+
+    .user-card__actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        cursor: pointer;
+        transition: all .2s ease;
+        color: var(--text);
+    }
+
+    .btn-edit:hover {
+        border-color: var(--river);
+        color: var(--river);
+        background: var(--sky-soft);
+    }
+
+    .btn-delete:hover {
+        border-color: #ef4444;
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 56px 24px;
+        background: var(--paper);
+        border: 2px dashed var(--line);
+        border-radius: var(--r-card);
+        margin-top: 20px;
+    }
+
+    .empty-icon {
+        font-size: 44px;
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--ink);
+    }
+
+    .empty-state p {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 1000;
+        animation: editorFadeIn .2s ease;
+    }
+
+    .modal-dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1001;
+        width: min(480px, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+        background: var(--paper);
+        border-radius: var(--r-card);
+        border: 1px solid var(--line);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        animation: editorModalIn .25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px 16px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        color: var(--ink);
+    }
+
+    .modal-close-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        font-size: 24px;
+        line-height: 1;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+    .modal-close-btn:hover {
+        background: var(--fog);
+        color: var(--ink);
+    }
+
+    .modal-alert {
+        margin: 16px 24px 0;
+        padding: 10px 14px;
+        border-radius: var(--r);
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .modal-body {
+        padding: 20px 24px 24px;
+    }
+
+    .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .text-danger {
+        color: #dc2626;
+        margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        font-size: 14px;
+        color: var(--ink);
+        background: var(--paper);
+        transition: border-color .2s, box-shadow .2s;
+        outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--river);
+        box-shadow: 0 0 0 3px rgba(217, 58, 17, 0.12);
+    }
+
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    @keyframes editorFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes editorModalIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -46%) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .user-card {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .user-card__tail {
+            justify-content: space-between;
+        }
+
+        .editor-pill-group {
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+</style>

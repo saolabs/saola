@@ -1,0 +1,135 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.permission.meta.title'))
+    @section('meta:description', trans('docs.permission.meta.description'))
+    @section('meta:keywords', trans('docs.permission.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>05</span> {{ trans('docs.permission.hero.kicker') }}</p>
+                <h1>{{ trans('docs.permission.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.permission.hero.desc') !!}</p>
+                <dl>
+                    <div><dt>Composer</dt><dd>saola/permission</dd></div>
+                    <div><dt>Core</dt><dd>saola/core ^2.2</dd></div>
+                    <div><dt>Directive</dt><dd>#permission / canRoute()</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>{{ trans('docs.permission.s1_kicker') }}</span> {{ trans('docs.permission.s1_sub') }}</p>
+            <h2>{{ trans('docs.permission.s1_title') }}</h2>
+            <p>{!! trans('docs.permission.s1_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>Saola\Core\Routing\Permission</b></div>
+                <pre><code class="language-php">use Saola\Core\Routing\Permission;
+
+Permission::ACCESS;
+Permission::READ;
+Permission::CREATE;
+Permission::UPDATE;
+Permission::DELETE;
+Permission::RESTORE;
+Permission::FORCE_DELETE;
+Permission::EXTRA;</code></pre>
+            </div>
+
+            <div class="ov-note">
+                {!! trans('docs.permission.s1_note') !!}
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.permission.s2_kicker') }}</span> {{ trans('docs.permission.s2_sub') }}</p>
+            <h2>{{ trans('docs.permission.s2_title') }}</h2>
+            <p>{!! trans('docs.permission.s2_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>routes / ModuleServiceProvider.php</b></div>
+                <pre><code class="language-php">use Saola\Core\Routing\Permission;
+use Saola\Core\System;
+
+System::admin([
+    'prefix' => 'admin',
+    'permission' => Permission::ACCESS,
+    'middleware' => ['web', 'auth', 'saola.permission.route'],
+])->module('users', ['prefix' => 'people'])
+    ->permission(Permission::ACCESS)
+    ->group(function ($router) {
+        $router->get('/', [UserController::class, 'index'])
+            ->name('index')->permission(Permission::READ);
+        $router->put('/{id}', [UserController::class, 'update'])
+            ->name('update')->permission(Permission::UPDATE);
+        $router->post('/export', [UserController::class, 'export'])
+            ->name('export')->permission(Permission::EXTRA);
+    });</code></pre>
+            </div>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>context + module_path + operation</code></div><span>{!! trans('docs.permission.rule_scope') !!}</span><b>scope</b></div>
+                <div><div class="dt-key"><code>Permission::ACCESS</code></div><span>{!! trans('docs.permission.rule_access') !!}</span><b>inherit</b></div>
+                <div><div class="dt-key"><code>PermissionRegistry</code></div><span>{!! trans('docs.permission.rule_registry') !!}</span><b>matrix</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.permission.s3_kicker') }}</span> {{ trans('docs.permission.s3_sub') }}</p>
+            <h2>{{ trans('docs.permission.s3_title') }}</h2>
+            <p>{!! trans('docs.permission.s3_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>CLI</span><b>Install & Sync Permissions</b></div>
+                <pre><code class="language-bash">composer require saola/permission
+php artisan vendor:publish --tag=saola-permission-config
+php artisan vendor:publish --tag=saola-permission-migrations
+php artisan migrate
+php artisan saola:permission:sync --dry-run
+php artisan saola:permission:sync --context=admin</code></pre>
+            </div>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>User & Role API</b></div>
+                <pre><code class="language-php">use Saola\Core\Routing\Permission;
+use Saola\Permission\Models\Role;
+
+$editor = Role::firstOrCreate(['name' => 'Editor']);
+$editor->grantPermissionTo('admin', [], Permission::ACCESS);
+$editor->grantPermissionTo('admin', ['articles'], Permission::READ, Permission::CREATE, Permission::UPDATE);
+$user->assignRole($editor);
+
+$user->hasPermissionTo('admin', ['articles'], Permission::READ);</code></pre>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.permission.s4_kicker') }}</span> {{ trans('docs.permission.s4_sub') }}</p>
+            <h2>{{ trans('docs.permission.s4_title') }}</h2>
+            <p>{!! trans('docs.permission.s4_desc') !!}</p>
+
+            <div class="code-window">
+                <div class="window-bar"><span>SAO</span><b>UI Permission Directive & Helper</b></div>
+                <pre><code class="language-html">&lt;button #permission="'admin.roles.destroy'"&gt;Delete&lt;/button&gt;
+&lt;a #if="canRoute('admin.mail.index')" href="/admin/mail"&gt;Mail&lt;/a&gt;</code></pre>
+            </div>
+
+            <div class="code-window">
+                <div class="window-bar"><span>PHP</span><b>RequirePermission & Gate</b></div>
+                <pre><code class="language-php">use Saola\Permission\Http\Middleware\RequirePermission;
+use Saola\Permission\Data\PermissionRequirement;
+
+Route::get('/articles', [ArticleController::class, 'index'])->middleware([
+    'auth',
+    RequirePermission::using('admin', ['articles'], Permission::READ),
+]);
+
+Gate::authorize('saola.permission', new PermissionRequirement('admin', ['articles'], Permission::READ));</code></pre>
+            </div>
+
+            <div class="next-row">
+                <a href="{{ site_url('docs/user-module') }}" class="next-card">
+                    <span>{{ trans('docs.permission.next_label') }}</span>
+                    <strong>{{ trans('docs.permission.next_title') }}</strong>
+                </a>
+            </div>
+        </div>
+    @endblock
+</template>

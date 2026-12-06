@@ -38,7 +38,7 @@ async function runColumn(page: any, scope: string) {
             tags: text('out-tags'),
             // Bỏ nhãn nguồn để so được hai cột với nhau
             log: [...document.querySelectorAll('#out-log li')]
-                .map((li) => li.textContent!.replace(/thẻ|include|cháu/g, '·')),
+                .map((li) => li.textContent!.replace(/\b(?:tag|include|grandchild)\b/g, '·')),
         };
     });
 }
@@ -63,10 +63,10 @@ describe.skipIf(!serverUp)(`sự kiện con → cha @ ${BASE}/examples/emit`, ()
                 // tham chiếu trần, emit không payload, gọi hai lần
                 bumps: '2',
                 // @on('row:tagged', ({id, tag}) => …) — tên có ':', tham số gỡ rối
-                tags: '1:nóng',
+                tags: '1:hot',
                 log: [
                     // (id, title) => … nhận ĐỦ hai payload
-                    'rename(2, Hàng hai (đã sửa))',
+                    'rename(2, Hàng hai (edited))',
                     // emit trả về true  → con đóng
                     'close(1, ·)',
                     // emit trả về false → con dừng và báo lại

@@ -1,0 +1,253 @@
+@import(__component__ + 'code-block')
+@import(__module__ + 'board.card' as boardcard)
+
+@vars(columns: BoardColumn[] = [])
+
+{{-- Dữ liệu tới từ controller. Không có @await thì điều hướng SPA dựng view
+     KHI CHƯA có dữ liệu: mọi @foreach ra rỗng, chỉ tải thẳng URL mới đúng.
+     Cổng parity SSR↔CSR bắt được đúng lỗi này. --}}
+@await
+
+@states({
+    board: columns,
+    dragId: 0,
+    overColumn: '',
+    busy: false,
+    note: '',
+    error: '',
+    editingId: 0,
+    draftText: ''
+}: {board: BoardColumn[]; dragId: number; overColumn: string; busy: boolean; note: string; error: string; editingId: number; draftText: string})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @section('meta:title', trans('site.board_page.meta.title'))
+    @section('meta:description', trans('site.board_page.meta.description'))
+    @section('meta:keywords', trans('site.board_page.meta.keywords'))
+
+    @block('main')
+        <p class="kicker"><span>{{ trans('site.board_page.hero.kicker') }}</span></p>
+        <h1>{{ trans('site.board_page.hero.title') }}</h1>
+        <p class="kb-lead">
+            {!! trans('site.board_page.hero.lead') !!}
+        </p>
+
+        <form class="kb-new" @submit(addCard(event))>
+            <input type="text" maxlength="120" placeholder="{{ trans('site.board_page.add_placeholder') }}" @bind(note) aria-label="{{ trans('site.board_page.add_aria') }}">
+            <button type="submit" class="kb-mini" @disabled(busy || note.trim() === '')>{{ trans('site.board_page.add_button') }}</button>
+        </form>
+
+        <p #if="error !== ''" class="kb-error" role="alert">{{ error }}</p>
+
+        <div class="kb-board">
+            <section #foreach="board as col" #key="col['key']"
+                     @class({'kb-col', 'is-over': overColumn === col['key']})
+                     :data-col="col['key']"
+                     @dragover(allowDrop(event, col['key']))
+                     @dragleave(setOverColumn(''))
+                     @drop(onDrop(event, col['key']))>
+                <header class="kb-col-head">
+                    <h2>{{ col['label'] }}</h2>
+                    <span class="kb-count">{{ col['cards'].length }}</span>
+                </header>
+
+                <div class="kb-col-body">
+                    <boardcard #foreach="col['cards'] as card" #key="card['id']"
+                               :card="card" :column="col['key']" :busy="busy"
+                               :editing="editingId === card['id']" :draftSeed="draftText"
+                               @drag(setDragId) @edit(openEditor) @draft(setDraftText)
+                               @cancel(closeEditor) @rename(rename) @delete(remove) />
+
+                    <p #if="col['cards'].length === 0" class="kb-empty">{{ trans('site.board_page.empty_drop') }}</p>
+                </div>
+            </section>
+        </div>
+    @endblock
+
+    @block('aside')
+        <h2>{{ trans('site.board_page.aside_title') }}</h2>
+        <ul class="check-list">
+            <li>{!! trans('site.board_page.aside_item1') !!}</li>
+            <li>{!! trans('site.board_page.aside_item2') !!}</li>
+            <li>{!! trans('site.board_page.aside_item3') !!}</li>
+            <li>{!! trans('site.board_page.aside_item4') !!}</li>
+            <li>{!! trans('site.board_page.aside_item5') !!}</li>
+        </ul>
+    @endblock
+
+    @block('source')
+        <h2 class="lab-source-title">{{ trans('site.board_page.source_title') }}</h2>
+        <p class="lab-source-note">{{ trans('site.board_page.source_note') }}</p>
+        <code-block lang="sao">
+@verbatim
+&#64;import('web.modules.board.card' as boardcard)
+
+&lt;template&gt;
+    &#64;foreach(col['cards'] as card)
+        &#64;key(card['id'])
+        &lt;boardcard :card="card" :busy="busy" :editing="editingId === card['id']"
+                   &#64;drag(setDragId) &#64;edit(openEditor) &#64;draft(setDraftText)
+                   &#64;cancel(closeEditor) &#64;rename(rename) &#64;delete(remove) /&gt;
+    &#64;endforeach
+&lt;/template&gt;
+@endverbatim
+        </code-block>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/board.css">
+
+<script setup lang="ts">
+    import type { BoardColumn } from '@web/app/services/DemoTypes';
+    import type { HttpResponse } from '@saolabs/client';
+    import { errorMessage } from '@web/app/services/Errors';
+
+    /**
+     * Trạng thái đang-sửa nằm ở CHA, không nằm trong thẻ.
+     *
+     * Kéo thẻ sang cột khác là chuyển khoá sang vùng @foreach khác nên
+     * instance con bị dựng lại — bản nháp giữ trong con sẽ bay mất. Giữ ở
+     * cha thì con chỉ việc soi lại từ prop trong started().
+     */
+    function openEditor(id: number) {
+        const card = findCard(id);
+        setDraftText(card ? card['title'] : '');
+        setEditingId(id);
+    }
+
+    function closeEditor() {
+        setEditingId(0);
+        setDraftText('');
+    }
+
+    function findCard(id: number) {
+        for (const col of board) {
+            const found = col['cards'].find((card) => card['id'] === id);
+            if (found) return found;
+        }
+        return null;
+    }
+
+    function allowDrop(event: DragEvent, column: string) {
+        // Không preventDefault thì trình duyệt từ chối thả — mặc định của
+        // HTML5 drag-and-drop là "không cho".
+        event.preventDefault();
+        if (overColumn !== column) setOverColumn(column);
+    }
+
+    async function onDrop(event: DragEvent, column: string) {
+        event.preventDefault();
+        setOverColumn('');
+        if (!dragId || busy) return;
+
+        const index = indexIn(column, event.clientY);
+        const snapshot = board;
+        setBoard(moveLocally(board, dragId, column, index));
+
+        await commit(
+            () => App.Http.post('/examples/board/move', { id: dragId, column, index }, options()),
+            snapshot,
+        );
+        setDragId(0);
+    }
+
+    /** Vị trí thả suy từ toạ độ chuột so với tâm từng thẻ đang hiển thị. */
+    function indexIn(column: string, clientY: number) {
+        const body = document.querySelector('[data-col="' + column + '"] .kb-col-body');
+        if (!body) return 0;
+
+        const cards = [...body.querySelectorAll('.kb-card')];
+        for (let i = 0; i < cards.length; i++) {
+            const box = cards[i].getBoundingClientRect();
+            if (clientY < box.top + box.height / 2) return i;
+        }
+        return cards.length;
+    }
+
+    /** Dựng lại bảng ngay phía client để giao diện phản hồi tức thì. */
+    function moveLocally(columns: BoardColumn[], id: number, target: string, index: number): BoardColumn[] {
+        const moving = columns.flatMap(col => col.cards).find(card => card.id === id);
+        if (!moving) return columns;
+        const stripped = columns.map((col) => ({
+            key: col['key'],
+            label: col['label'],
+            cards: col['cards'].filter(card => card['id'] !== id),
+        }));
+
+        return stripped.map((col) => {
+            if (col['key'] !== target) return col;
+            const cards = [...col['cards']];
+            cards.splice(Math.max(0, Math.min(index, cards.length)), 0, moving);
+            return { key: col['key'], label: col['label'], cards };
+        });
+    }
+
+    async function addCard(event: Event) {
+        event.preventDefault();
+        const title = note.trim();
+        if (!title || busy) return;
+
+        setNote('');
+        await commit(() => App.Http.post('/examples/board/cards', { title }, options()), board);
+    }
+
+    /**
+     * Bản nháp nằm ở CHA nên cha tự đọc lấy — con chỉ báo "thẻ này xin lưu".
+     * Đọc `draftText` tại đây là đọc giá trị của phím vừa gõ xong: setter chạy
+     * đồng bộ, không phải đợi vòng flush đẩy prop xuống con rồi vọng lại.
+     */
+    async function rename(id: number) {
+        const title = draftText.trim();
+        if (!title) return;
+
+        const snapshot = board;
+        setBoard(board.map((col) => ({
+            key: col['key'],
+            label: col['label'],
+            cards: col['cards'].map((card) =>
+                card['id'] === id ? { ...card, title } : card),
+        })));
+
+        closeEditor();
+        await commit(
+            () => App.Http.put('/examples/board/cards/' + id, { title }, options()),
+            snapshot,
+        );
+    }
+
+    async function remove(id: number) {
+        const snapshot = board;
+        setBoard(board.map((col) => ({
+            key: col['key'],
+            label: col['label'],
+            cards: col['cards'].filter((card) => card['id'] !== id),
+        })));
+
+        await commit(() => App.Http.delete('/examples/board/cards/' + id, options()), snapshot);
+    }
+
+    /** Gửi mutation; hỏng thì trả bảng về đúng ảnh chụp trước khi đổi. */
+    async function commit(request: () => Promise<HttpResponse<{data: {columns: BoardColumn[]}}>>, snapshot: BoardColumn[]) {
+        setBusy(true);
+        setError('');
+        try {
+            const response = await request();
+            setBoard(response.data.data.columns);
+        } catch (failure) {
+            setBoard(snapshot);
+            setError(App.Helper.trans('site.board_page.save_failed_reverted') + ': ' + errorMessage(failure));
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function options() {
+        return {
+            headers: {
+                Accept: 'application/json',
+                'X-Sao-Response': 'json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+            },
+        };
+    }
+</script>

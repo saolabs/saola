@@ -17,7 +17,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser, Page } from 'playwright';
-import { BASE, collectErrors, launchBrowser, norm, openHydrated, probeServer, textOf, waitHydrated } from './support';
+import { BASE, appPath, collectErrors, launchBrowser, norm, openHydrated, probeServer, textOf, waitHydrated } from './support';
 
 const PAGE_A = '/docs/sao-file';
 const PAGE_B = '/docs/directives';
@@ -28,7 +28,7 @@ let browser: Browser;
 
 /** Điều hướng SPA sang `href`, đợi nội dung khác `prev`, trả text mới. */
 async function spaNavigate(page: Page, href: string, prev: string): Promise<string> {
-    await page.click(`.docs-nav a[href="${href}"]`);
+    await page.click(`.docs-nav a[href="${appPath(href)}"]`);
     await page.waitForURL(`**${href}`);
     await page.waitForFunction(`${textOf(MAIN)} !== ${JSON.stringify(prev)}`, null, { timeout: 10000 });
     return norm(await page.locator(MAIN).innerText());

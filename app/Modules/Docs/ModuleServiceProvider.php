@@ -10,23 +10,33 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 {
     public function register(): void
     {
-        // Tài liệu là view tĩnh — không có service nào để bind.
     }
 
     public function routes(): void
     {
-        System::context('web')->module('docs', ['prefix' => '/docs', 'priority' => 2])
-            ->controller(DocsController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
+        foreach (config('site.locales', ['en' => ['prefix' => '']]) as $locale => $settings) {
+            $prefix = trim($settings['prefix'] . '/docs', '/');
 
-                // Mỗi mục là một route tĩnh chứ không phải một route {slug}: router
-                // phía client dựng bản đồ path → component từ danh sách này, route
-                // tham số không có component cố định nên bị loại khỏi bản đồ đó
-                // và trang sẽ chỉ chạy SSR, không hydrate được.
-                foreach (DocsController::PAGES as $slug) {
-                    $module->get('/' . $slug, 'page')->name($slug);
-                }
-            });
+            System::context('web')->module('docs', ['prefix' => '/' . $prefix, 'priority' => 2])
+                ->controller(DocsController::class)
+                ->group(function ($module) use ($locale) {
+                    $suffix = $locale === 'en' ? '' : '.' . $locale;
+                    $module->get('/', 'index')->name('index' . $suffix)->viewModule('index');
+                    $module->get('.html', 'index')->name('index.html' . $suffix)->viewModule('index');
+
+                    $module->get('/rust', 'rustIndex')->name('rust.index' . $suffix)->viewModule('rust.index');
+                    $module->get('/rust.html', 'rustIndex')->name('rust.index.html' . $suffix)->viewModule('rust.index');
+
+                    foreach (DocsController::RUST_PAGES as $slug) {
+                        $module->get('/rust/' . $slug, 'rustPage')->name('rust.' . $slug . $suffix)->viewModule('rust.' . $slug);
+                        $module->get('/rust/' . $slug . '.html', 'rustPage')->name('rust.' . $slug . '.html' . $suffix)->viewModule('rust.' . $slug);
+                    }
+
+                    foreach (DocsController::PAGES as $slug) {
+                        $module->get('/' . $slug, 'page')->name($slug . $suffix)->viewModule($slug);
+                        $module->get('/' . $slug . '.html', 'page')->name($slug . '.html' . $suffix)->viewModule($slug);
+                    }
+                });
+        }
     }
 }

@@ -50,7 +50,7 @@ const readTags = (page: Page, selector: string, attr: string) =>
 /** Bấm "Đồng bộ ngay" và đợi response của API roster. */
 async function syncNow(page: Page) {
     await Promise.all([
-        page.waitForResponse((r) => r.url().includes('/api/api/roster') && r.request().method() === 'GET'),
+        page.waitForResponse((r) => r.url().includes('/api/roster') && r.request().method() === 'GET'),
         page.getByRole('button', { name: SYNC_BTN }).click(),
     ]);
     await page.waitForLoadState('networkidle');
@@ -116,7 +116,7 @@ describe.skipIf(!serverUp).concurrent(`@foreach @key + state view con @ ${BASE}$
         await nameInput.fill(edited);
 
         await Promise.all([
-            page.waitForResponse((r) => r.url().includes('/api/api/roster/') && r.request().method() === 'PUT'),
+            page.waitForResponse((r) => r.url().includes('/api/roster/') && r.request().method() === 'PUT'),
             page.getByRole('button', { name: 'Lưu thay đổi' }).first().click(),
         ]);
         await page.waitForSelector('.rs-row--edit', { state: 'detached' });
@@ -133,7 +133,7 @@ describe.skipIf(!serverUp).concurrent(`@foreach @key + state view con @ ${BASE}$
         await nameInput.waitFor();
         await nameInput.fill(original);
         await Promise.all([
-            page.waitForResponse((r) => r.url().includes('/api/api/roster/') && r.request().method() === 'PUT'),
+            page.waitForResponse((r) => r.url().includes('/api/roster/') && r.request().method() === 'PUT'),
             page.getByRole('button', { name: 'Lưu thay đổi' }).first().click(),
         ]);
         await page.close();

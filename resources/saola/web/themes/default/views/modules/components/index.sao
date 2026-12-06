@@ -1,0 +1,410 @@
+@import(__module__ + 'components.statcard')
+@states({
+    count: 0,
+    name: 'Saola',
+    agree: true,
+    tone: 'sky',
+    textSize: 'md',
+    status: 'ready',
+    runtime: 'blade',
+    items: [
+        { id: 1, label: 'Blade SSR' },
+        { id: 2, label: 'Hydrate' },
+        { id: 3, label: 'SPA takeover' }
+    ],
+    nextId: 4,
+    draft: '',
+    visible: true,
+    locked: false,
+    clicks: 0,
+    onceLeft: 1,
+    selfHits: 0,
+    price: 120,
+    qty: 2
+})
+
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('site.components_page.meta.title'))
+    @section('meta:description', trans('site.components_page.meta.description'))
+    @section('meta:keywords', trans('site.components_page.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>10</span> {{ trans('site.components_page.hero.kicker') }}</p>
+                <h1>{{ trans('site.components_page.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('site.components_page.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="cmp-page">
+            <div class="cmp-groups">
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g1.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g1.desc') }}</p>
+                    </div>
+                    <div class="cmp-list">
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.counter.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.counter.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;states</span><span class="ov-tag">&#64;click</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-num">{{ count }}</div>
+                                    <div class="cmp-row">
+                                        <button @click(setCount(count - 1))>−</button>
+                                        <button class="is-primary" @click(setCount(count + 1))>+</button>
+                                        <button @click(setCount(0))>{{ trans('site.components_page.items.counter.reset') }}</button>
+                                    </div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;states({ count: 0 })</span><span class="code-line"></span><span class="code-line">&lt;div&gt;<span class="mustache-token">count</span>&lt;/div&gt;</span><span class="code-line">&lt;button &#64;click(setCount(count + 1))&gt;+&lt;/button&gt;</span><span class="code-line">&lt;button &#64;click(setCount(0))&gt;Reset&lt;/button&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.modifier.title') }}</h3>
+                                    <p>{!! trans('site.components_page.items.modifier.desc') !!}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">.once</span><span class="ov-tag ov-tag--brand">.self</span><span class="ov-tag">.stop</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <button @click.once(setOnceLeft(0))>{{ trans('site.components_page.items.modifier.btn_once') }}</button>
+                                        <span class="cmp-chip cmp-chip--slate">{{ trans('site.components_page.items.modifier.remaining') }} {{ onceLeft }}</span>
+                                    </div>
+                                    <div class="cmp-box" @click.self(setSelfHits(selfHits + 1))>
+                                        {{ trans('site.components_page.items.modifier.click_bg') }}
+                                        <button @click.stop(setClicks(clicks + 1))>{{ trans('site.components_page.items.modifier.btn_inside') }}</button>
+                                        {{ trans('site.components_page.items.modifier.click_no') }}
+                                    </div>
+                                    <p class="cmp-note">{{ trans('site.components_page.items.modifier.note_bg') }}: {{ selfHits }} · {{ trans('site.components_page.items.modifier.note_btn') }}: {{ clicks }}</p>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&lt;button &#64;click.once(setOnceLeft(0))&gt;…&lt;/button&gt;</span><span class="code-line"></span><span class="code-line">&lt;div &#64;click.self(setSelfHits(selfHits + 1))&gt;</span><span class="code-line">  &lt;button &#64;click.stop(setClicks(clicks + 1))&gt;…&lt;/button&gt;</span><span class="code-line">&lt;/div&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.derived.title') }}</h3>
+                                    <p>{!! trans('site.components_page.items.derived.desc') !!}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">output</span><span class="ov-tag">stateKeys</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <label>{{ trans('site.components_page.items.derived.lbl_price') }} <input type="number" @bind(price)></label>
+                                        <label>{{ trans('site.components_page.items.derived.lbl_qty') }} <input type="number" @bind(qty)></label>
+                                    </div>
+                                    <div class="cmp-out">{{ trans('site.components_page.items.derived.out_total') }} {{ price * qty }}</div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;states({ price: 120, qty: 2 })</span><span class="code-line"></span><span class="code-line">&lt;input type="number" &#64;bind(price)&gt;</span><span class="code-line">&lt;input type="number" &#64;bind(qty)&gt;</span><span class="code-line">&lt;div&gt;Thành tiền: <span class="mustache-token">price * qty</span>&lt;/div&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g2.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g2.desc') }}</p>
+                    </div>
+                    <div class="cmp-list">
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.text_input.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.text_input.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;bind</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <input type="text" placeholder="{{ trans('site.components_page.items.text_input.ph_name') }}" @bind(name)>
+                                        <button @click(setName('Saola'))>{{ trans('site.components_page.items.text_input.btn_reset') }}</button>
+                                    </div>
+                                    <div class="cmp-out">{{ trans('site.components_page.items.text_input.out_hello') }} {{ name }}.</div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;states({ name: 'Saola' })</span><span class="code-line"></span><span class="code-line">&lt;input type="text" &#64;bind(name)&gt;</span><span class="code-line">&lt;div&gt;Xin chào, <span class="mustache-token">name</span>.&lt;/div&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.select_check.title') }}</h3>
+                                    <p>{!! trans('site.components_page.items.select_check.desc') !!}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;bind</span><span class="ov-tag">&#64;disabled</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <select @bind(tone)>
+                                            <option value="sky">sky</option>
+                                            <option value="indigo">indigo</option>
+                                            <option value="slate">slate</option>
+                                        </select>
+                                        <label><input type="checkbox" @bind(agree)> {{ trans('site.components_page.items.select_check.chk_agree') }}</label>
+                                        <button class="is-primary" @disabled(!agree)>{{ trans('site.components_page.items.select_check.btn_send') }}</button>
+                                    </div>
+                                    <div class="cmp-row">
+                                        <span @class({'cmp-chip', 'cmp-chip--sky': tone === 'sky', 'cmp-chip--indigo': tone === 'indigo', 'cmp-chip--slate': tone === 'slate'})>tone = {{ tone }}</span>
+                                    </div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&lt;select &#64;bind(tone)&gt;…&lt;/select&gt;</span><span class="code-line">&lt;input type="checkbox" &#64;bind(agree)&gt;</span><span class="code-line">&lt;button &#64;disabled(!agree)&gt;Gửi&lt;/button&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g3.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g3.desc') }}</p>
+                    </div>
+                    <div class="cmp-list">
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.dyn_class.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.dyn_class.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;class</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <button @click(setTextSize('sm'))>{{ trans('site.components_page.items.dyn_class.btn_sm') }}</button>
+                                        <button @click(setTextSize('md'))>{{ trans('site.components_page.items.dyn_class.btn_md') }}</button>
+                                        <button @click(setTextSize('lg'))>{{ trans('site.components_page.items.dyn_class.btn_lg') }}</button>
+                                    </div>
+                                    <div @class({'cmp-box', 'txt-sm': textSize === 'sm', 'txt-lg': textSize === 'lg'})>{{ trans('site.components_page.items.dyn_class.out_size') }} {{ textSize }}.</div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;states({ textSize: 'md' })</span><span class="code-line"></span><span class="code-line">&lt;div &#64;class({'box', 'txt-lg': textSize === 'lg'})&gt;…&lt;/div&gt;</span><span class="code-line">&lt;button &#64;click(setTextSize('lg'))&gt;Lớn&lt;/button&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.toggle_readonly.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.toggle_readonly.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;class</span><span class="ov-tag ov-tag--brand">&#64;readonly</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <button @click(setVisible(!visible))>{{ trans('site.components_page.items.toggle_readonly.btn_toggle') }}</button>
+                                        <label><input type="checkbox" @bind(locked)> {{ trans('site.components_page.items.toggle_readonly.chk_lock') }}</label>
+                                    </div>
+                                    <div @class({'cmp-box', 'is-hidden': !visible})>{{ trans('site.components_page.items.toggle_readonly.box_hidden') }}</div>
+                                    <input type="text" @bind(draft) @readonly(locked) placeholder="{{ trans('site.components_page.items.toggle_readonly.ph_draft') }}">
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&lt;div &#64;class({'box', 'is-hidden': !visible})&gt;…&lt;/div&gt;</span><span class="code-line">&lt;input &#64;bind(draft) &#64;readonly(locked)&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g4.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g4.desc') }}</p>
+                    </div>
+                    <div class="cmp-list">
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.if_else.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.if_else.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;if</span><span class="ov-tag">&#64;elseif</span><span class="ov-tag">&#64;else</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <button @click(setStatus('ready'))>ready</button>
+                                        <button @click(setStatus('building'))>building</button>
+                                        <button @click(setStatus('error'))>error</button>
+                                    </div>
+                                    <div #if="status === 'ready'" class="cmp-out">{{ trans('site.components_page.items.if_else.out_ready') }}</div>
+                                    <div #elseif="status === 'building'" class="cmp-box">{{ trans('site.components_page.items.if_else.out_building') }}</div>
+                                    <div #else class="cmp-box">{!! trans('site.components_page.items.if_else.out_error') !!}</div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;if(status === 'ready')</span><span class="code-line">    &lt;div&gt;Sẵn sàng…&lt;/div&gt;</span><span class="code-line">&#64;elseif(status === 'building')</span><span class="code-line">    &lt;div&gt;Đang biên dịch…&lt;/div&gt;</span><span class="code-line">&#64;else</span><span class="code-line">    &lt;div&gt;Có lỗi…&lt;/div&gt;</span><span class="code-line">&#64;endif</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.switch.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.switch.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;switch</span><span class="ov-tag">&#64;case</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <button @click(setRuntime('blade'))>Blade</button>
+                                        <button @click(setRuntime('client'))>Client</button>
+                                        <button @click(setRuntime('api'))>API</button>
+                                    </div>
+                                    <div #switch="runtime">
+                                        <div #case="'blade'" class="cmp-out">{{ trans('site.components_page.items.switch.out_blade') }}</div>
+                                        <div #case="'client'" class="cmp-out">{{ trans('site.components_page.items.switch.out_client') }}</div>
+                                        <div #default class="cmp-out">{{ trans('site.components_page.items.switch.out_default') }}</div>
+                                    </div>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;switch(runtime)</span><span class="code-line">    &#64;case('blade')</span><span class="code-line">        &lt;div&gt;Server render…&lt;/div&gt;</span><span class="code-line">        &#64;break</span><span class="code-line">    &#64;default</span><span class="code-line">        &lt;div&gt;Context api…&lt;/div&gt;</span><span class="code-line">&#64;endswitch</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.foreach_key.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.foreach_key.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;foreach</span><span class="ov-tag ov-tag--brand">&#64;key</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <div class="cmp-row">
+                                        <input type="text" placeholder="{{ trans('site.components_page.items.foreach_key.ph_draft') }}" @bind(draft)>
+                                        <button class="is-primary" @click(addItem())>{{ trans('site.components_page.items.foreach_key.btn_add') }}</button>
+                                    </div>
+                                    <ul class="cmp-ul">
+                                        <li #foreach="items as item" #key="item['id']">
+                                            <span>{{ item['label'] }}</span>
+                                            <button @click(removeItem(item['id']))>{{ trans('site.components_page.items.foreach_key.btn_delete') }}</button>
+                                        </li>
+                                    </ul>
+                                    <p #if="items.length === 0" class="cmp-note">{{ trans('site.components_page.items.foreach_key.empty') }}</p>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;foreach(items as item)</span><span class="code-line">    &#64;key(item['id'])</span><span class="code-line">    &lt;li&gt;</span><span class="code-line">        &lt;span&gt;<span class="mustache-token">item['label']</span>&lt;/span&gt;</span><span class="code-line">        &lt;button &#64;click(removeItem(item['id']))&gt;Xoá&lt;/button&gt;</span><span class="code-line">    &lt;/li&gt;</span><span class="code-line">&#64;endforeach</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g5.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g5.desc') }}</p>
+                    </div>
+                    <div class="cmp-list">
+
+                        <article class="cmp-item">
+                            <div class="cmp-head">
+                                <div>
+                                    <h3>{{ trans('site.components_page.items.props_children.title') }}</h3>
+                                    <p>{{ trans('site.components_page.items.props_children.desc') }}</p>
+                                </div>
+                                <div class="ov-tags"><span class="ov-tag ov-tag--brand">&#64;include</span><span class="ov-tag ov-tag--brand">&#64;props</span><span class="ov-tag">&#64;children</span></div>
+                            </div>
+                            <div class="cmp-body">
+                                <div class="cmp-preview">
+                                    <statcard :label="trans('site.components_page.items.props_children.stat_label')" :value="count" :tone="tone" />
+                                    <p class="cmp-note">{{ trans('site.components_page.items.props_children.note') }}</p>
+                                </div>
+                                <div class="cmp-source">
+                                    <pre><code><span class="code-line">&#64;props({ label: 'Label', value: '0', tone: 'sky' })</span><span class="code-line"></span><span class="code-line">&lt;div &#64;class({'card', 'card--indigo': tone === 'indigo'})&gt;</span><span class="code-line">  &lt;span&gt;<span class="mustache-token">label</span>&lt;/span&gt;</span><span class="code-line">  &lt;strong&gt;<span class="mustache-token">value</span>&lt;/strong&gt;</span><span class="code-line">  &#64;children</span><span class="code-line">&lt;/div&gt;</span></code></pre>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="cmp-group">
+                    <div class="cmp-group-head">
+                        <h2>{{ trans('site.components_page.groups.g6.title') }}</h2>
+                        <p>{{ trans('site.components_page.groups.g6.desc') }}</p>
+                    </div>
+                    <div class="ov-grid ov-grid--3">
+                        <a class="ov-card" href="{{ site_url('examples') }}">
+                            <span>{{ trans('site.components_page.groups.g6.card1_tag') }}</span>
+                            <h3>Showcase &amp; Examples →</h3>
+                            <p>{{ trans('site.components_page.groups.g6.card1_desc') }}</p>
+                        </a>
+                        <a class="ov-card" href="{{ site_url('todo-list') }}">
+                            <span>{{ trans('site.components_page.groups.g6.card2_tag') }}</span>
+                            <h3>Todo workspace →</h3>
+                            <p>{{ trans('site.components_page.groups.g6.card2_desc') }}</p>
+                        </a>
+                        <a class="ov-card" href="{{ site_url('roster') }}">
+                            <span>{{ trans('site.components_page.groups.g6.card3_tag') }}</span>
+                            <h3>Roster sync →</h3>
+                            <p>{{ trans('site.components_page.groups.g6.card3_desc') }}</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs') }}">
+            <div><span>{{ trans('site.components_page.footer.back') }}</span><strong>{{ trans('site.components_page.footer.docs_toc') }}</strong></div>
+            <span class="button button-primary">{{ trans('site.components_page.footer.open_docs') }}</span>
+        </a>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    function addItem() {
+        const label = draft.trim();
+        if (!label) return;
+        setItems([...items, { id: nextId, label }]);
+        setNextId(nextId + 1);
+        setDraft('');
+    }
+
+    function removeItem(id: number) {
+        setItems(items.filter((i: {id: number; label: string}) => i.id !== id));
+    }
+</script>

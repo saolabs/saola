@@ -3,7 +3,7 @@
     name: 'Aurora'
 })
 <template>
-    {{-- __layout__ là biến của CẢ context nên nó trỏ themes.aurora.layouts.*
+    {{-- __layout__ là biến của CẢ context nên nó trỏ web.aurora.layouts.*
          khi theme đang bật. Vì vậy theme phải mang đủ chuỗi layout của mình —
          xem ghi chú "giới hạn" trong báo cáo. --}}
     @extends(__layout__ + "public")

@@ -27,7 +27,7 @@ class MarketController extends WebController
         // array_merge chứ KHÔNG phải `$snapshot + [...]`: toán tử union giữ vế
         // TRÁI khi trùng khoá, nên `book` đã enrich ở dưới sẽ bị chính bản thô
         // trong $snapshot đè mất.
-        return $this->response(array_merge($snapshot, [
+        return $this->responseModule(array_merge($snapshot, [
             'symbols' => array_map(
                 static fn (string $code, array $meta): array => ['code' => $code] + $meta,
                 array_keys(MarketFeed::SYMBOLS),
@@ -50,7 +50,7 @@ class MarketController extends WebController
                 'bids' => $this->withText($snapshot['book']['bids']),
                 'asks' => $this->withText($snapshot['book']['asks']),
             ],
-        ]));
+        ]), 'index');
     }
 
     /**

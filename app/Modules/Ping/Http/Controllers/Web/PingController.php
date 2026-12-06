@@ -9,7 +9,7 @@ use App\Http\Controllers\WebController;
  *
  * index() trả $this->response([]) (giống HomeController): không truyền bladePath,
  * nên ResponseMethods::response() tự resolve route 'web.ping.index'
- * → view 'web.modules.ping.index' (blade do sao-compile sinh ra).
+ * → view 'web.themes.default.views.modules.ping.index' (blade do sao-compile sinh ra).
  */
 class PingController extends WebController
 {
@@ -17,6 +17,6 @@ class PingController extends WebController
 
     public function index()
     {
-        return $this->response([]);
+        return $this->responseModule([], 'index');
     }
 }

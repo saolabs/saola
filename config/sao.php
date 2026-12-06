@@ -1,12 +1,24 @@
 <?php
 
 return [
+    // Same locale-first seed convention as Composer packages. Keys come from
+    // returned arrays, not the file name; Laravel validation/auth stay separate.
+    'i18n' => [
+        'source_files' => ['saola'],
+        'demo_enabled' => env('SAOLA_LANGUAGE_DEMO', false),
+        // Visibility allowlist; it does not impose a context/module key schema.
+        'client_scopes' => [
+            'language-demo' => ['keys' => ['save', 'auth.keep_login', 'language_demo'], 'public' => true],
+        ],
+    ],
     /*
     |--------------------------------------------------------------------------
     | Theme
     |--------------------------------------------------------------------------
     |
-    | `directory` là namespace Blade gốc của theme (`themes.{slug}`).
+    | Namespace Blade của theme là `{context}.{slug}` (vd `web.aurora`); `directory`
+    | chỉ còn nhận diện bản cài cũ ở `themes.{slug}` (tương thích một bản phát hành).
+    | `public_path` là gốc asset: `{public_path}/{context}/{slug}`.
     | `path` là nơi gói theme được cài — NGOÀI mọi outDir của Vite, vì
     | `emptyOutDir` xoá sạch outDir mỗi lần build và sẽ cuốn theo theme của
     | khách hàng. Xem docs/EXTENSION_ARCHITECTURE.md §10.1.
@@ -15,7 +27,6 @@ return [
     'themes' => [
         'directory' => 'themes',
         'path' => base_path('themes'),
-        'public_path' => public_path('static/saola/themes'),
     ],
 
     /*

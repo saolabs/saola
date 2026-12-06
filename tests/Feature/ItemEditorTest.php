@@ -1,7 +1,7 @@
 <?php
 
 test('item editor renders through Laravel SSR with initial users list and modal markup', function () {
-    $response = $this->get('/examples/item-editor');
+    $response = $this->get('/vn/examples/item-editor');
     $response->assertOk();
     $response->assertSee('Modal Editor &amp; Quản lý Item.', false);
     $response->assertSee('Nguyễn Văn An');
@@ -11,6 +11,13 @@ test('item editor renders through Laravel SSR with initial users list and modal 
     $response->assertSee('Tổng:');
     $response->assertSee('Thêm người dùng');
     $response->assertSee('Đảo thứ tự');
+
+    // Verify English route
+    $enResponse = $this->get('/examples/item-editor');
+    $enResponse->assertOk();
+    $enResponse->assertSee('Modal Editor &amp; Item Management.', false);
+    $enResponse->assertSee('Total:');
+    $enResponse->assertSee(__('site.item_editor_page.hero.btn_add', [], 'en'));
 });
 
 test('item editor json response returns users payload', function () {

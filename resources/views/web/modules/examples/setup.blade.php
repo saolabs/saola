@@ -1,3 +1,104 @@
+<?php $__helper->addStyle('.setup-grid.sfea88e94 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 20px 0 28px;
+    }
+
+    .setup-card.sfea88e94 {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 20px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--r-card);
+        box-shadow: var(--shadow-card);
+        transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .setup-card.sfea88e94:hover {
+        border-color: var(--river);
+        transform: translateY(-1px);
+    }
+
+    .setup-card__label.sfea88e94 {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+    }
+
+    .setup-card__value.sfea88e94 {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+    }
+
+    .setup-num.sfea88e94 {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -.03em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+    }
+
+    .setup-num--accent.sfea88e94 {
+        color: var(--river);
+    }
+
+    .setup-chip.sfea88e94 {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--mist);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+
+    .setup-chip--active.sfea88e94 {
+        background: rgba(14, 124, 134, .12);
+        color: #0e7c86;
+        border: 1px solid rgba(14, 124, 134, .3);
+    }
+
+    .setup-asset-code.sfea88e94 {
+        font-size: 12.5px;
+        padding: 4px 8px;
+        background: var(--mist);
+        border-radius: 6px;
+        color: var(--river);
+        word-break: break-all;
+    }
+
+    .setup-card__hint.sfea88e94 {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+
+    .setup-card__hint code.sfea88e94 {
+        font-size: 11px;
+    }
+
+    .setup-import-preview.sfea88e94 {
+        margin: 24px 0 36px;
+    }
+
+    .setup-code-section.sfea88e94 {
+        margin-top: 36px;
+    }
+
+    .setup-code-section h2.sfea88e94 {
+        margin-bottom: 6px;
+    }'); ?>
 
 <?php if(!array_key_exists('initial', get_defined_vars())) $initial = 0; if(!array_key_exists('title', get_defined_vars())) $title = 'Khai báo trong setup'; ?>
 @let($cardPath = $__base__ . 'modules.components.statcard')

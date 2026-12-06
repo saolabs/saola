@@ -1,0 +1,102 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.contexts.meta.title'))
+    @section('meta:description', trans('docs.contexts.meta.description'))
+    @section('meta:keywords', trans('docs.contexts.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>02</span> {{ trans('docs.contexts.hero.kicker') }}</p>
+                <h1>{{ trans('docs.contexts.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.contexts.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>CONTEXT</span> {{ trans('docs.contexts.section1.kicker') }}</p>
+            <h2>{{ trans('docs.contexts.section1.title') }}</h2>
+            <p>{{ trans('docs.contexts.section1.desc') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>web</code></div><span>{{ trans('docs.contexts.section1.web_desc') }}</span><b>prefix /</b></div>
+                <div><div class="dt-key"><code>admin</code></div><span>{!! trans('docs.contexts.section1.admin_desc') !!}</span><b>prefix /admin</b></div>
+                <div><div class="dt-key"><code>api</code></div><span>{{ trans('docs.contexts.section1.api_desc') }}</span><b>prefix /api</b></div>
+                <div><div class="dt-key"><code>mobile</code></div><span>{{ trans('docs.contexts.section1.mobile_desc') }}</span><b>configurable</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.contexts.section1.reg_title') }}</p>
+            <code-window label="PHP" title="app/Providers/ModuleServiceProvider.php" lang="php">
+@verbatim
+System::context('admin', [
+    'prefix' => 'admin',
+    'middleware' => ['web', 'auth', 'permission:admin'],
+    'permission' => ['admin'],
+]);
+@endverbatim
+            </code-window>
+            <div class="ov-note">
+                {!! trans('docs.contexts.section1.note') !!}
+            </div>
+
+            <p class="kicker"><span>MODULES</span> {{ trans('docs.contexts.section2.kicker') }}</p>
+            <h2>{{ trans('docs.contexts.section2.title') }}</h2>
+            <p>{!! trans('docs.contexts.section2.desc') !!}</p>
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>{{ trans('docs.contexts.section2.card1_tag') }}</span>
+                    <h3>{{ trans('docs.contexts.section2.card1_title') }}</h3>
+                    <p>{!! trans('docs.contexts.section2.card1_desc1') !!}</p>
+                    <p>{!! trans('docs.contexts.section2.card1_desc2') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('docs.contexts.section2.card2_tag') }}</span>
+                    <h3>{{ trans('docs.contexts.section2.card2_title') }}</h3>
+                    <p>{!! trans('docs.contexts.section2.card2_desc1') !!}</p>
+                    <p>{!! trans('docs.contexts.section2.card2_desc2') !!}</p>
+                </div>
+            </div>
+            <code-window label="PHP" title="app/Modules/Roster/ModuleServiceProvider.php" lang="php">
+@verbatim
+System::context('api')->module('roster', ['prefix' => '/roster', 'priority' => 5])
+    ->controller(RosterController::class)
+    ->group(function ($module) {
+        $module->get('/', 'index')->name('index');
+        $module->post('/', 'store')->name('store');
+        $module->put('/{uuid}', 'update')->name('update');
+        $module->delete('/{uuid}', 'destroy')->name('destroy');
+    });
+@endverbatim
+            </code-window>
+
+            <p class="kicker"><span>CONTROLLER</span> {{ trans('docs.contexts.section3.kicker') }}</p>
+            <h2>{{ trans('docs.contexts.section3.title') }}</h2>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>WebController</code></div><span>{!! trans('docs.contexts.section3.web_desc') !!}</span><b>web</b></div>
+                <div><div class="dt-key"><code>AdminController</code></div><span>{{ trans('docs.contexts.section3.admin_desc') }}</span><b>admin</b></div>
+                <div><div class="dt-key"><code>ApiController</code></div><span>{!! trans('docs.contexts.section3.api_desc') !!}</span><b>api</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.contexts.section3.shape_title') }}</p>
+            <code-window label="JSON" title="ApiResponse" lang="json">
+@verbatim
+{
+    "success": true,
+    "statusCode": 200,
+    "statusText": "ok",
+    "message": "Success",
+    "errors": [],
+    "data": {}
+}
+@endverbatim
+            </code-window>
+            <div class="ov-note">
+                {!! trans('docs.contexts.section3.note') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/context-packages') }}">
+            <div><span>{{ trans('docs.contexts.next.label') }}</span><strong>{{ trans('docs.contexts.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.contexts.next.button') }}</span>
+        </a>
+    @endblock
+</template>

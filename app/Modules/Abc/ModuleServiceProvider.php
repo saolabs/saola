@@ -21,11 +21,16 @@ class ModuleServiceProvider extends CoreModuleServiceProvider
 
     public function routes(): void
     {
-        System::context('web')->module('abc', ['prefix' => '/abc', 'priority' => 9])
-            ->controller(AbcController::class)
-            ->group(function ($module) {
-                $module->get('/', 'index')->name('index');
-                $module->get('/sub', 'sub')->name('sub.index');
-            });
+        foreach (config('site.locales', ['en' => ['prefix' => '']]) as $locale => $settings) {
+            $prefix = trim($settings['prefix'] . '/abc', '/');
+            $suffix = $locale === 'en' ? '' : '.' . $locale;
+
+            System::context('web')->module('abc', ['prefix' => '/' . $prefix, 'priority' => 9])
+                ->controller(AbcController::class)
+                ->group(function ($module) use ($suffix) {
+                    $module->get('/', 'index')->name('index' . $suffix)->viewModule('index');
+                    $module->get('/sub', 'sub')->name('sub.index' . $suffix)->viewModule('sub.index');
+                });
+        }
     }
 }

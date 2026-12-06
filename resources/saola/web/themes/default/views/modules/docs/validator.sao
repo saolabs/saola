@@ -1,0 +1,71 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.validator.meta.title'))
+    @section('meta:description', trans('docs.validator.meta.description'))
+    @section('meta:keywords', trans('docs.validator.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>09</span> {{ trans('docs.validator.hero.kicker') }}</p>
+                <h1>{{ trans('docs.validator.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.validator.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>RULES</span> {{ trans('docs.validator.s1.kicker') }}</p>
+            <h2>{{ trans('docs.validator.s1.title') }}</h2>
+            <code-window label="PHP" title="app/Modules/User/Validators/UserValidator.php" lang="php">
+@verbatim
+class UserValidator extends Validator
+{
+    public function rules()
+    {
+        return [
+            'name'  => 'required|max:255',
+            'email' => 'required|email',
+        ];
+    }
+}
+@endverbatim
+            </code-window>
+            <p>{!! trans('docs.validator.s1.desc') !!}</p>
+
+            <p class="kicker"><span>LIFECYCLE</span> {{ trans('docs.validator.s2.kicker') }}</p>
+            <h2>{{ trans('docs.validator.s2.title') }}</h2>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>init()</code></div><span>{{ trans('docs.validator.s2.init') }}</span><b>1</b></div>
+                <div><div class="dt-key"><code>addDefaultRules()</code></div><span>{{ trans('docs.validator.s2.default_rules') }}</span><b>2</b></div>
+                <div><div class="dt-key"><code>extends()</code></div><span>{{ trans('docs.validator.s2.extends') }}</span><b>3</b></div>
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.validator.s2.methods_title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>addRule()</code></div><span>{{ trans('docs.validator.s2.add_rule') }}</span><b>rule</b></div>
+                <div><div class="dt-key"><code>checkUniqueProp()</code></div><span>{{ trans('docs.validator.s2.check_unique') }}</span><b>db</b></div>
+                <div><div class="dt-key"><code>checkRef()</code></div><span>{{ trans('docs.validator.s2.check_ref') }}</span><b>db</b></div>
+                <div><div class="dt-key"><code>checkArrDate()</code></div><span>{{ trans('docs.validator.s2.check_date') }}</span><b>format</b></div>
+                <div><div class="dt-key"><code>parseInputs()</code></div><span>{{ trans('docs.validator.s2.parse_inputs') }}</span><b>sanitize</b></div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.validator.s2.note') !!}
+            </div>
+
+            <p class="kicker"><span>PLACEMENT</span> {{ trans('docs.validator.s3.kicker') }}</p>
+            <h2>{{ trans('docs.validator.s3.title') }}</h2>
+            <p>{!! trans('docs.validator.s3.desc') !!}</p>
+
+            <p class="ov-note">
+                {!! trans('docs.validator.s3.note') !!}
+            </p>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/response') }}">
+            <div><span>{{ trans('docs.validator.next.label') }}</span><strong>{{ trans('docs.validator.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.validator.next.button') }}</span>
+        </a>
+    @endblock
+</template>

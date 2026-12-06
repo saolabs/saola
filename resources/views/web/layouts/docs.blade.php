@@ -29,21 +29,22 @@
                     <a @class([$__VIEW_ID__ . '-Bcontent111e14_']) @attr(['href' => '/docs/runtime'])>Runtime &amp; Hydration</a>
                     <a @class([$__VIEW_ID__ . '-Bcontent111e15_']) @attr(['href' => '/docs/router'])>Router &amp; PageCache</a>
                     <a @class([$__VIEW_ID__ . '-Bcontent111e16_']) @attr(['href' => '/docs/client-services'])>Dịch vụ phía client</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e17_']) @attr(['href' => '/docs/context-packages'])>Nguồn context, App &amp; theme</a>
 
-                    <p @class([$__VIEW_ID__ . '-Bcontent111e17_', 'docs-nav-group'])>Kiến trúc Backend Laravel</p>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e18_']) @attr(['href' => '/docs/contexts'])>Context, module &amp; controller</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e19_']) @attr(['href' => '/docs/services'])>Service &amp; tầng nghiệp vụ</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e20_']) @attr(['href' => '/docs/repository'])>Repository &amp; truy vấn</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e21_']) @attr(['href' => '/docs/mask'])>Mask, model &amp; collection</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e22_']) @attr(['href' => '/docs/validator'])>Validator &amp; dữ liệu vào</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e23_']) @attr(['href' => '/docs/response'])>Response &amp; thương lượng đầu ra</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e24_']) @attr(['href' => '/docs/core-kit'])>Hạ tầng lõi Core Kit</a>
+                    <p @class([$__VIEW_ID__ . '-Bcontent111e18_', 'docs-nav-group'])>Kiến trúc Backend Laravel</p>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e19_']) @attr(['href' => '/docs/contexts'])>Context, module &amp; controller</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e20_']) @attr(['href' => '/docs/services'])>Service &amp; tầng nghiệp vụ</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e21_']) @attr(['href' => '/docs/repository'])>Repository &amp; truy vấn</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e22_']) @attr(['href' => '/docs/mask'])>Mask, model &amp; collection</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e23_']) @attr(['href' => '/docs/validator'])>Validator &amp; dữ liệu vào</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e24_']) @attr(['href' => '/docs/response'])>Response &amp; thương lượng đầu ra</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e25_']) @attr(['href' => '/docs/core-kit'])>Hạ tầng lõi Core Kit</a>
 
-                    <p @class([$__VIEW_ID__ . '-Bcontent111e25_', 'docs-nav-group'])>Công cụ &amp; Vận hành</p>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e26_']) @attr(['href' => '/docs/compiler'])>Compiler &amp; AST Engine</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e27_']) @attr(['href' => '/docs/build'])>Build, CLI &amp; cấu hình</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e28_']) @attr(['href' => '/components'])>Thư viện component</a>
-                    <a @class([$__VIEW_ID__ . '-Bcontent111e29_']) @attr(['href' => '/docs/status'])>Giới hạn kỹ thuật &amp; Roadmap</a>
+                    <p @class([$__VIEW_ID__ . '-Bcontent111e26_', 'docs-nav-group'])>Công cụ &amp; Vận hành</p>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e27_']) @attr(['href' => '/docs/compiler'])>Compiler &amp; AST Engine</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e28_']) @attr(['href' => '/docs/build'])>Build, CLI &amp; cấu hình</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e29_']) @attr(['href' => '/components'])>Thư viện component</a>
+                    <a @class([$__VIEW_ID__ . '-Bcontent111e30_']) @attr(['href' => '/docs/status'])>Giới hạn kỹ thuật &amp; Roadmap</a>
                 </div>
             </aside>
 

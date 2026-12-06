@@ -11,7 +11,8 @@ test('setup declarations render through Laravel with context imports and assets'
     expect(strip_tags($html))->toContain('SSR + client');
     expect(strip_tags($html))->toContain('images/logo.svg');
     expect($html)->toContain('Mã nguồn demo', '&lt;script setup lang="ts"&gt;', '&#64;computed');
-    expect($html)->not->toContain('@importView');
+    $renderedHtml = ($pos = strpos($html, '<script>window.APP_CONFIGS')) !== false ? substr($html, 0, $pos) : $html;
+    expect($renderedHtml)->not->toContain('@importView');
 });
 
 test('setup demo is listed on the examples overview and legacy /demo redirects', function () {

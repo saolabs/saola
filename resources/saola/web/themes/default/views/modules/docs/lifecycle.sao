@@ -1,0 +1,95 @@
+@states({ hookCount: 1 }: { hookCount: number })
+
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.lifecycle.meta.title'))
+    @section('meta:description', trans('docs.lifecycle.meta.description'))
+    @section('meta:keywords', trans('docs.lifecycle.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>06</span> {{ trans('docs.lifecycle.hero.kicker') }}</p>
+                <h1>{{ trans('docs.lifecycle.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.lifecycle.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>LIFECYCLE</span> {{ trans('docs.lifecycle.section1.kicker') }}</p>
+            <h2>{{ trans('docs.lifecycle.section1.title') }}</h2>
+            <p>{!! trans('docs.lifecycle.section1.desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>mounting · mounted</code></div><span>{{ trans('docs.lifecycle.section1.mounting') }}</span><b>mount</b></div>
+                <div><div class="dt-key"><code>starting · started</code></div><span>{{ trans('docs.lifecycle.section1.starting') }}</span><b>start</b></div>
+                <div><div class="dt-key"><code>pausing · paused</code></div><span>{{ trans('docs.lifecycle.section1.pausing') }}</span><b>pause</b></div>
+                <div><div class="dt-key"><code>resuming · resumed</code></div><span>{{ trans('docs.lifecycle.section1.resuming') }}</span><b>resume</b></div>
+                <div><div class="dt-key"><code>stopping · stopped</code></div><span>{{ trans('docs.lifecycle.section1.stopping') }}</span><b>stop</b></div>
+                <div><div class="dt-key"><code>unmounting · unmounted</code></div><span>{{ trans('docs.lifecycle.section1.unmounting') }}</span><b>unmount</b></div>
+                <div><div class="dt-key"><code>destroying · destroyed</code></div><span>{{ trans('docs.lifecycle.section1.destroying') }}</span><b>destroy</b></div>
+            </div>
+            <div class="ov-note">
+                {!! trans('docs.lifecycle.section1.note') !!}
+            </div>
+
+            <p class="kicker"><span>DEMO</span> {{ trans('docs.lifecycle.demo.kicker') }}</p>
+            <h2>{{ trans('docs.lifecycle.demo.title') }}</h2>
+            <p>{!! trans('docs.lifecycle.demo.desc') !!}</p>
+
+            <div class="ov-card" style="margin-bottom: 2rem; border-color: var(--primary, #0284c7); padding: 1.5rem;">
+                <span style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--primary, #0284c7); margin-bottom: 0.5rem; text-transform: uppercase;">{{ trans('docs.lifecycle.demo.card_tag') }}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></span>
+                            <strong style="font-size: 1.05rem;">{!! trans('docs.lifecycle.demo.status') !!}</strong>
+                            <span style="font-size: 0.8rem; color: #6b7280;">{{ trans('docs.lifecycle.demo.status_sub') }}</span>
+                        </div>
+                        <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary, #4b5563);">
+                            {{ trans('docs.lifecycle.demo.interactions_prefix') }} <strong>{{ hookCount }}</strong> · {!! trans('docs.lifecycle.demo.interactions_suffix') !!}
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" class="button button-sm button-primary" @click(setHookCount(hookCount + 1))>
+                            <span>{{ trans('docs.lifecycle.demo.btn') }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="kicker"><span>HYDRATION</span> {{ trans('docs.lifecycle.hydration.kicker') }}</p>
+            <h2>{{ trans('docs.lifecycle.hydration.title') }}</h2>
+            <p>{!! trans('docs.lifecycle.hydration.desc') !!}</p>
+            <div class="code-window code-window-dark">
+                <div class="window-bar"><span>MARKER</span><b>format</b></div>
+                <pre><code><span class="code-line">&lt;!--s:{type}:{id}-s--&gt;   ...content...   &lt;!--s:{type}:{id}-e--&gt;</span></code></pre>
+            </div>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>v</code></div><span>{!! trans('docs.lifecycle.hydration.m_v') !!}</span><b>view</b></div>
+                <div><div class="dt-key"><code>r</code></div><span>{!! trans('docs.lifecycle.hydration.m_r') !!}</span><b>reactive</b></div>
+                <div><div class="dt-key"><code>o</code></div><span>{!! trans('docs.lifecycle.hydration.m_o') !!}</span><b>output</b></div>
+                <div><div class="dt-key"><code>b</code> / <code>bo</code></div><span>{!! trans('docs.lifecycle.hydration.m_b') !!}</span><b>layout</b></div>
+                <div><div class="dt-key"><code>c</code> / <code>frg</code> / <code>y</code></div><span>{!! trans('docs.lifecycle.hydration.m_c') !!}</span><b>structure</b></div>
+                <div><div class="dt-key"><code>fe</code> / <code>fls</code> / <code>ea</code></div><span>{!! trans('docs.lifecycle.hydration.m_fe') !!}</span><b>loop</b></div>
+            </div>
+            <p class="ov-sub">{{ trans('docs.lifecycle.hydration.order_title') }}</p>
+            <p>{!! trans('docs.lifecycle.hydration.order_desc') !!}</p>
+            <ul class="check-list">
+                <li>{!! trans('docs.lifecycle.hydration.step1') !!}</li>
+                <li>{!! trans('docs.lifecycle.hydration.step2') !!}</li>
+                <li>{!! trans('docs.lifecycle.hydration.step3') !!}</li>
+                <li>{!! trans('docs.lifecycle.hydration.step4') !!}</li>
+                <li>{!! trans('docs.lifecycle.hydration.step5') !!}</li>
+            </ul>
+            <div class="ov-note">
+                {!! trans('docs.lifecycle.hydration.note') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/router') }}">
+            <div><span>{{ trans('docs.lifecycle.next.label') }}</span><strong>{{ trans('docs.lifecycle.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.lifecycle.next.button') }}</span>
+        </a>
+    @endblock
+</template>

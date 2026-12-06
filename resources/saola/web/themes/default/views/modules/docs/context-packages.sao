@@ -1,0 +1,103 @@
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.context_packages.meta.title'))
+    @section('meta:description', trans('docs.context_packages.meta.description'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>{{ trans('docs.context_packages.hero.kicker_badge') }}</span> {{ trans('docs.context_packages.hero.kicker') }}</p>
+                <h1>{{ trans('docs.context_packages.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{{ trans('docs.context_packages.hero.desc') }}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <div class="ov-note">
+                {{ trans('docs.context_packages.note1') }}
+            </div>
+
+            <h2>{{ trans('docs.context_packages.h2_structure') }}</h2>
+            <p>{{ trans('docs.context_packages.p_structure') }}</p>
+            <div class="code-window">
+                <div class="window-bar"><span>SOURCE</span><b>resources/saola/studio/</b></div>
+                <pre><code>app/                     # bootstrap, service, controller, types
+assets/                  # shared resources
+views/pages/home.sao     # custom views</code></pre>
+            </div>
+            <p>{!! trans('docs.context_packages.p_env') !!}</p>
+            <div class="code-window">
+                <div class="window-bar"><span>ENV</span><b>.env</b></div>
+                <pre><code>SAOLA_CONTEXT_MODE=auto
+SAOLA_STUDIO_MODE=standalone</code></pre>
+            </div>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>standalone</code></div><span>{{ trans('docs.context_packages.mode_standalone') }}</span><b>local</b></div>
+                <div><div class="dt-key"><code>theme</code></div><span>{{ trans('docs.context_packages.mode_theme') }}</span><b>local</b></div>
+                <div><div class="dt-key"><code>package</code></div><span>{{ trans('docs.context_packages.mode_package') }}</span><b>package</b></div>
+                <div><div class="dt-key"><code>published</code></div><span>{{ trans('docs.context_packages.mode_published') }}</span><b>compat</b></div>
+                <div><div class="dt-key"><code>auto</code></div><span>{{ trans('docs.context_packages.mode_auto') }}</span><b>default</b></div>
+            </div>
+            <p>{!! trans('docs.context_packages.p_env_rules') !!}</p>
+
+            <h2>{{ trans('docs.context_packages.h2_app') }}</h2>
+            <p>{{ trans('docs.context_packages.p_app1') }}</p>
+            <div class="code-window">
+                <div class="window-bar"><span>TS</span><b>studio/app/bootstrap.ts</b></div>
+                <pre><code>import {defineBundle} from '&#64;saolabs/client';
+
+class Demo {
+    next(value: number): number { return value + 1; }
+}
+
+export default defineBundle({
+    name: 'project/studio',
+    services: {Demo},
+});</code></pre>
+            </div>
+            <p>{!! trans('docs.context_packages.p_app2') !!}</p>
+            <p>{{ trans('docs.context_packages.p_app3') }}</p>
+
+            <h2>{{ trans('docs.context_packages.h2_theme') }}</h2>
+            <div class="code-window">
+                <div class="window-bar"><span>SOURCE</span><b>resources/saola/studio/</b></div>
+                <pre><code>app/
+assets/
+themes/paper/views/pages/home.sao
+themes/paper/assets/css/app.css
+themes/night/views/pages/home.sao
+themes/night/assets/css/app.css</code></pre>
+            </div>
+            <div class="code-window">
+                <div class="window-bar"><span>ENV</span><b>Local Theme</b></div>
+                <pre><code>SAOLA_STUDIO_MODE=theme
+SAOLA_STUDIO_THEME=paper</code></pre>
+            </div>
+            <p>{!! trans('docs.context_packages.p_theme_detail') !!}</p>
+
+            <h2>{{ trans('docs.context_packages.h2_build') }}</h2>
+            <div class="code-window">
+                <div class="window-bar"><span>JS</span><b>vite.config.mjs</b></div>
+                <pre><code>import {defineConfig} from 'vite';
+import saola from '&#64;saolabs/builder/vite';
+export default defineConfig({plugins: [saola({context: 'studio'})]});</code></pre>
+            </div>
+            <div class="code-window">
+                <div class="window-bar"><span>CLI</span><b>Compile &amp; bundle</b></div>
+                <pre><code>npx sao-compile studio
+npx vite build</code></pre>
+            </div>
+            <p>{!! trans('docs.context_packages.p_build1') !!}</p>
+            <p>{{ trans('docs.context_packages.p_build2') }}</p>
+            <div class="ov-note">
+                {!! trans('docs.context_packages.note2') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/compiler') }}">
+            <div><span>{{ trans('docs.context_packages.next.label') }}</span><strong>{{ trans('docs.context_packages.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.context_packages.next.button') }}</span>
+        </a>
+    @endblock
+</template>

@@ -1,0 +1,68 @@
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('site.docs_router.meta.title'))
+    @section('meta:description', trans('site.docs_router.meta.description'))
+    @section('meta:keywords', trans('site.docs_router.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>07</span> {{ trans('site.docs_router.hero.kicker') }}</p>
+                <h1>{{ trans('site.docs_router.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('site.docs_router.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>ROUTER</span> {{ trans('site.docs_router.section1.kicker') }}</p>
+            <h2>{{ trans('site.docs_router.section1.title') }}</h2>
+            <p>{!! trans('site.docs_router.section1.desc') !!}</p>
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>Cache</span>
+                    <h3>{{ trans('site.docs_router.section1.card1_title') }}</h3>
+                    <p>{!! trans('site.docs_router.section1.card1_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Layout</span>
+                    <h3>{{ trans('site.docs_router.section1.card2_title') }}</h3>
+                    <p>{!! trans('site.docs_router.section1.card2_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Guard</span>
+                    <h3>{{ trans('site.docs_router.section1.card3_title') }}</h3>
+                    <p>{!! trans('site.docs_router.section1.card3_desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>Escape hatch</span>
+                    <h3>{{ trans('site.docs_router.section1.card4_title') }}</h3>
+                    <p>{!! trans('site.docs_router.section1.card4_desc') !!}</p>
+                </div>
+            </div>
+
+            <p class="kicker"><span>NAVIGATION API</span> {{ trans('site.docs_router.section2.kicker') }}</p>
+            <h2>{!! trans('site.docs_router.section2.title') !!}</h2>
+            <p>{!! trans('site.docs_router.section2.desc') !!}</p>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>App.Router.push(url)</code></div><span>{!! trans('site.docs_router.section2.push') !!}</span><b>navigate</b></div>
+                <div><div class="dt-key"><code>App.Router.replace(url)</code></div><span>{!! trans('site.docs_router.section2.replace') !!}</span><b>navigate</b></div>
+                <div><div class="dt-key"><code>App.Router.href(name, params?, opts?)</code></div><span>{!! trans('site.docs_router.section2.href') !!}</span><b>link</b></div>
+                <div><div class="dt-key"><code>App.Router.go(name, params?, opts?)</code></div><span>{!! trans('site.docs_router.section2.go') !!}</span><b>navigate</b></div>
+                <div><div class="dt-key"><code>App.Router.back()</code></div><span>{!! trans('site.docs_router.section2.back') !!}</span><b>history</b></div>
+                <div><div class="dt-key"><code>App.Router.beforeEach(fn)</code></div><span>{!! trans('site.docs_router.section2.before_each') !!}</span><b>guard</b></div>
+                <div><div class="dt-key"><code>App.Router.afterEach(fn)</code></div><span>{!! trans('site.docs_router.section2.after_each') !!}</span><b>hook</b></div>
+                <div><div class="dt-key"><code>App.Router.current()</code></div><span>{!! trans('site.docs_router.section2.current') !!}</span><b>state</b></div>
+            </div>
+
+            <div class="ov-note" style="margin-top: 32px;">
+                <strong>{!! trans('site.docs_router.note') !!}</strong>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/client-services') }}">
+            <div><span>{{ trans('site.docs_router.next.label') }}</span><strong>{{ trans('site.docs_router.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('site.docs_router.next.button') }}</span>
+        </a>
+    @endblock
+</template>

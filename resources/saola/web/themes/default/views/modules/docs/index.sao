@@ -1,0 +1,248 @@
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('site.docs.index.meta.title'))
+    @section('meta:description', trans('site.docs.index.meta.description'))
+    @section('meta:keywords', trans('site.docs.index.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>01</span> {{ trans('site.docs.index.hero.kicker') }}</p>
+                <h1>{{ trans('site.docs.index.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('site.docs.index.hero.desc') !!}</p>
+                <dl>
+                    <div><dt>Backend</dt><dd>Laravel 13 (PHP)</dd></div>
+                    <div><dt>Runtime</dt><dd>&#64;saolabs/client</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>PACKAGES</span> {{ trans('site.docs.index.packages.kicker') }}</p>
+            <h2>{{ trans('site.docs.index.packages.title') }}</h2>
+            <p>{!! trans('site.docs.index.packages.desc') !!}</p>
+            <div class="ov-grid">
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.core.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.core.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.core.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.compiler.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.compiler.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.compiler.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.builder.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.builder.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.builder.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.client.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.client.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.client.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.admin.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.admin.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.admin.desc') !!}</p>
+                </div>
+                <div class="ov-card">
+                    <span>{{ trans('site.docs.index.package_cards.permission.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.package_cards.permission.title') }}</h3>
+                    <p>{!! trans('site.docs.index.package_cards.permission.desc') !!}</p>
+                </div>
+            </div>
+            <div class="ov-note">
+                <strong>{{ trans('site.docs.index.packages.note') }}</strong>
+            </div>
+            <div class="ov-note">
+                {!! trans('site.docs.index.rust_callout', ['url' => site_url('docs/rust')]) !!}
+            </div>
+
+            <p class="kicker"><span>REQUEST</span> {{ trans('site.docs.index.request.kicker') }}</p>
+            <h2>{{ trans('site.docs.index.request.title') }}</h2>
+            <p>{!! trans('site.docs.index.request.desc') !!}</p>
+            <ol class="flow-timeline">
+                <li>
+                    <span>01</span>
+                    <div>
+                        <strong>{{ trans('site.docs.index.steps.s1.title') }}</strong>
+                        <p>{!! trans('site.docs.index.steps.s1.desc') !!}</p>
+                    </div>
+                    <code>GET /roster</code>
+                </li>
+                <li>
+                    <span>02</span>
+                    <div>
+                        <strong>{{ trans('site.docs.index.steps.s2.title') }}</strong>
+                        <p>{!! trans('site.docs.index.steps.s2.desc') !!}</p>
+                    </div>
+                    <code>context: web</code>
+                </li>
+                <li>
+                    <span>03</span>
+                    <div>
+                        <strong>{{ trans('site.docs.index.steps.s3.title') }}</strong>
+                        <p>{!! trans('site.docs.index.steps.s3.desc') !!}</p>
+                    </div>
+                    <code>SSR / READY</code>
+                </li>
+                <li>
+                    <span>04</span>
+                    <div>
+                        <strong>{{ trans('site.docs.index.steps.s4.title') }}</strong>
+                        <p>{!! trans('site.docs.index.steps.s4.desc') !!}</p>
+                    </div>
+                    <code>HYDRATE / CLAIM</code>
+                </li>
+                <li>
+                    <span>05</span>
+                    <div>
+                        <strong>{{ trans('site.docs.index.steps.s5.title') }}</strong>
+                        <p>{!! trans('site.docs.index.steps.s5.desc') !!}</p>
+                    </div>
+                    <code>SPA / ACTIVE</code>
+                </li>
+            </ol>
+
+            <p class="kicker"><span>{{ trans('site.docs.index.toc_section.badge') }}</span> {{ trans('site.docs.index.toc_section.kicker') }}</p>
+            <h2>{{ trans('site.docs.index.toc_section.title') }}</h2>
+            <p>{{ trans('site.docs.index.toc_section.desc') }}</p>
+            <div class="ov-grid">
+                <a class="ov-card" href="{{ site_url('docs/getting-started') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.getting_started.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.getting_started.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.getting_started.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/architecture') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.architecture.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.architecture.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.architecture.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/contexts') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.contexts.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.contexts.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.contexts.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/compiler') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.compiler.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.compiler.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.compiler.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/sao-file') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.sao_file.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.sao_file.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.sao_file.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/directives') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.directives.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.directives.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.directives.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/tag-directives') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.tag_directives.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.tag_directives.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.tag_directives.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/reactivity') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.reactivity.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.reactivity.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.reactivity.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/runtime') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.runtime.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.runtime.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.runtime.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/lifecycle') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.lifecycle.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.lifecycle.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.lifecycle.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/router') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.router.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.router.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.router.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/client-services') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.client_services.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.client_services.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.client_services.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/admin') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.admin.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.admin.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.admin.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/permission') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.permission.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.permission.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.permission.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/user-module') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.user_module.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.user_module.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.user_module.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/language') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.language.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.language.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.language.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/build') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.build.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.build.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.build.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('docs/status') }}">
+                    <span>{{ trans('site.docs.index.toc_cards.status.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.toc_cards.status.title') }}</h3>
+                    <p>{{ trans('site.docs.index.toc_cards.status.desc') }}</p>
+                </a>
+            </div>
+
+            <p class="kicker"><span>LIVE</span> {{ trans('site.docs.index.live.kicker') }}</p>
+            <h2>{{ trans('site.docs.index.live.title') }}</h2>
+            <p>{{ trans('site.docs.index.live.desc') }}</p>
+            <div class="ov-grid">
+                <a class="ov-card" href="{{ site_url('examples') }}">
+                    <span>{{ trans('site.docs.index.live_cards.examples.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.examples.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.examples.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('language-demo') }}">
+                    <span>{{ trans('site.docs.index.live_cards.language_demo.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.language_demo.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.language_demo.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('users/profile') }}">
+                    <span>{{ trans('site.docs.index.live_cards.profile.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.profile.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.profile.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('todo-list') }}">
+                    <span>{{ trans('site.docs.index.live_cards.todo.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.todo.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.todo.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('roster') }}">
+                    <span>{{ trans('site.docs.index.live_cards.roster.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.roster.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.roster.desc') }}</p>
+                </a>
+                <a class="ov-card" href="{{ site_url('ping') }}">
+                    <span>{{ trans('site.docs.index.live_cards.ping.tag') }}</span>
+                    <h3>{{ trans('site.docs.index.live_cards.ping.title') }}</h3>
+                    <p>{{ trans('site.docs.index.live_cards.ping.desc') }}</p>
+                </a>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/getting-started') }}">
+            <div><span>{{ trans('site.docs.index.next.label') }}</span><strong>{{ trans('site.docs.index.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('site.docs.index.next.button') }}</span>
+        </a>
+    @endblock
+</template>

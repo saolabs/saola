@@ -1,0 +1,42 @@
+@states({
+    count: 0,
+    name: 'Saola',
+    pings: []
+})
+<template>
+    @extends(__layout__ + "public")
+    @section('meta:title', trans('site.ping_page.meta_title'))
+    @section('meta:description', trans('site.ping_page.meta_description'))
+    @section('meta:keywords', trans('site.ping_page.meta_keywords'))
+    @block('content')
+        <section @class({'ping', 'active': count !== 0})>
+            <h1>{{ trans('site.ping_page.heading') }}</h1>
+            <p>{{ trans('site.ping_page.hello', ['name' => name]) }}</p>
+
+            <div>
+                <button @click(setCount(count + 1))>{{ trans('site.ping_page.btn_ping') }}</button>
+                <button @click(reset())>{{ trans('site.ping_page.btn_reset') }}</button>
+                <span>{{ trans('site.ping_page.count', ['count' => count]) }}</span>
+            </div>
+
+            <div>
+                <label>{{ trans('site.ping_page.name_label') }}</label>
+                <input type="text" name="name" placeholder="{{ trans('site.ping_page.name_placeholder') }}" @bind(name) />
+            </div>
+
+            <button @click(addPing())>{{ trans('site.ping_page.btn_add') }}</button>
+            <ul>
+                <li #for="i = 0; i < count; i++">{{ trans('site.ping_page.item', ['num' => i + 1]) }}</li>
+            </ul>
+        </section>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    function reset(){
+        setCount(0);
+    }
+    function addPing(){
+        setCount(count + 1);
+    }
+</script>

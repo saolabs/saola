@@ -3,6 +3,7 @@
 .env
 .env.backup
 .env.production
+.deploy.env
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -30,8 +31,6 @@ vendor
 Homestead.json
 Homestead.yaml
 Thumbs.db
-composer.lock
-package-lock.json
 yarn.lock
 .pnpm-lock.yaml
 npm-debug.log*
@@ -54,6 +53,13 @@ pnpm-debug.log*
 /public/static/saola/admin/
 /public/static/saola/mobile/
 /public/static/saola/app/
+/public/static/saola/default/
+/resources/js/saola/app.default.js
 
 
-themes/
+/themes/
+/public/static/saola/themes/
+
+/dist/
+/dist-static/
+/.saola-dist-*/

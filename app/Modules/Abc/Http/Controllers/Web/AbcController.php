@@ -11,12 +11,12 @@ class AbcController extends WebController
     /** route `web.abc.index` → `{base}.modules.abc.index` */
     public function index()
     {
-        return $this->response([]);
+        return $this->responseModule([], 'index');
     }
 
     /** route `web.abc.sub.index` → `{base}.modules.abc.sub.index` */
     public function sub()
     {
-        return $this->response([]);
+        return $this->responseModule([], 'sub.index');
     }
 }

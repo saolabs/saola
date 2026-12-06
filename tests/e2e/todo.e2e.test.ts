@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from 'vitest';
-import { BASE, launchBrowser, openHydrated, probeServer, waitHydrated } from './support';
+import { BASE, appPath, launchBrowser, openHydrated, probeServer, waitHydrated } from './support';
 
 const serverUp = await probeServer('/todo-list');
 
@@ -12,7 +12,7 @@ it.skipIf(!serverUp)('persists todos through SSR, hydration, @await navigation a
     try {
         const created = page.waitForResponse(r => r.url().endsWith('/todo-list') && r.request().method() === 'POST');
         await page.fill('#new-task', text);
-        await page.getByRole('button', { name: 'Add task' }).click();
+        await page.locator('.todo-entry button[type="submit"]').click();   // nhãn đổi theo ngôn ngữ
         const response = await created;
         expect(response.status()).toBe(201);
         id = (await response.json()).data.initialTodos.find((todo: any) => todo.text === text).id;
@@ -22,7 +22,7 @@ it.skipIf(!serverUp)('persists todos through SSR, hydration, @await navigation a
         expect(ssr).toContain(text);
         let hydrateFetches = 0;
         page.on('request', r => {
-            if (r.resourceType() === 'fetch' && new URL(r.url()).pathname === '/todo-list' && r.method() === 'GET') hydrateFetches++;
+            if (r.resourceType() === 'fetch' && ['/todo-list', appPath('/todo-list')].includes(new URL(r.url()).pathname) && r.method() === 'GET') hydrateFetches++;
         });
         await page.reload();
         await waitHydrated(page);
@@ -33,8 +33,9 @@ it.skipIf(!serverUp)('persists todos through SSR, hydration, @await navigation a
         await row.getByRole('button', { name: 'Toggle task' }).click();
         await page.waitForFunction(t => [...document.querySelectorAll('.todo-row.completed')].some(el => el.textContent?.includes(t)), text);
 
+        // API của view gọi thẳng `/todo-list`, không kèm tiền tố ngôn ngữ.
         const refreshed = page.waitForResponse(r => new URL(r.url()).pathname === '/todo-list' && r.request().method() === 'GET');
-        await page.getByRole('button', { name: 'Refresh list' }).click();
+        await page.locator('.todo-toolbar > button.clear-button').first().click();   // «Làm mới danh sách»
         const refresh = await refreshed;
         expect(refresh.request().headers()['x-sao-response']).toBe('json');
         expect(refresh.headers()['content-type']).toContain('application/json');
@@ -42,11 +43,11 @@ it.skipIf(!serverUp)('persists todos through SSR, hydration, @await navigation a
         await page.waitForLoadState('networkidle');
 
         // Start elsewhere so the return navigation must use @await, with no cached todo view.
-        await page.goto(`${BASE}/about`);
+        await page.goto(`${BASE}/about.html`);
         await waitHydrated(page);
         await page.evaluate(() => ((window as any).__TODO_SPA__ = true));
-        const awaited = page.waitForResponse(r => new URL(r.url()).pathname === '/todo-list' && r.request().method() === 'GET');
-        await page.locator('a[href="/todo-list"]:visible').first().click();
+        const awaited = page.waitForResponse(r => new URL(r.url()).pathname === appPath('/todo-list') && r.request().method() === 'GET');
+        await page.locator(`a[href="${appPath('/todo-list')}"]:visible`).first().click();
         const loaded = await awaited;
         expect(loaded.request().resourceType()).toBe('fetch');
         expect(loaded.request().headers()['x-sao-response']).toBe('json');

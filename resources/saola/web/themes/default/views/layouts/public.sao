@@ -1,0 +1,90 @@
+<template>
+    @extends(__layout__ + "base")
+    @block('shell')
+        <div class="site-frame">
+            <div class="lang-banner" hidden id="lang-banner">
+                <div class="site-shell lang-banner-inner">
+                    <span id="lang-banner-text"></span>
+                    <button type="button" id="lang-banner-close" aria-label="{{ trans('site.layout.accessibility.close') }}">×</button>
+                </div>
+            </div>
+            <header class="site-header">
+                <div class="site-shell">
+                    <div class="site-header-row">
+                        <a class="site-logo" href="{{ site_url('') }}" aria-label="{{ trans('site.layout.accessibility.home') }}">
+                            <span class="site-logo-mark" aria-hidden="true"><img src="/static/saola/brand/saola-mark.svg" alt=""></span>
+                            <span><span class="logo-saola">Sao</span><span class="logo-labs">la</span></span>
+                        </a>
+
+                        <div class="site-header-collapse">
+                            <nav class="site-nav" aria-label="{{ trans('site.layout.accessibility.navigation') }}">
+                                <a href="{{ site_url('about') }}">{{ trans('site.navigation.about') }}</a>
+                                <a href="{{ site_url('examples') }}">{{ trans('site.navigation.examples') }}</a>
+                                <a href="{{ site_url('docs') }}">{{ trans('site.navigation.docs') }}</a>
+                            </nav>
+                            <div class="site-header-actions">
+                                <a class="site-header-cta" href="{{ site_url('docs/getting-started') }}">{{ trans('site.navigation.getting_started') }} <span>↗</span></a>
+                            </div>
+                        </div>
+
+                        <details class="site-mobile-menu">
+                            <summary aria-label="{{ trans('site.layout.accessibility.open_menu') }}">☰</summary>
+                            <nav aria-label="{{ trans('site.layout.accessibility.mobile_nav') }}">
+                                <a href="{{ site_url('about') }}">{{ trans('site.navigation.about') }}</a>
+                                <a href="{{ site_url('examples') }}">{{ trans('site.navigation.examples') }}</a>
+                                <a href="{{ site_url('todo-list') }}">{{ trans('site.navigation.todo_workspace') }}</a>
+                                <a href="{{ site_url('roster') }}">{{ trans('site.navigation.roster_sync') }}</a>
+                                <a href="{{ site_url('docs') }}">{{ trans('site.navigation.docs') }}</a>
+                                <a class="site-header-cta" href="{{ site_url('docs/getting-started') }}">{{ trans('site.navigation.getting_started') }} →</a>
+                            </nav>
+                        </details>
+                    </div>
+                </div>
+            </header>
+
+            <main class="site-main">
+                @useBlock('content')
+            </main>
+
+            <footer class="site-footer">
+                <div class="footer-intro">
+                    <a class="site-logo site-logo-footer" href="{{ site_url('') }}" aria-label="{{ trans('site.layout.accessibility.home') }}">
+                        <span class="site-logo-mark" aria-hidden="true"><img src="/static/saola/brand/saola-mark.svg" alt=""></span>
+                        <span><span class="logo-saola">Sao</span><span class="logo-labs">la</span></span>
+                    </a>
+                    <p>{{ trans('site.layout.footer.description') }}</p>
+                </div>
+                <div class="footer-map">
+                    <div>
+                        <span>{{ trans('site.layout.footer.sections.docs') }}</span>
+                        <a href="{{ site_url('docs') }}">{{ trans('site.layout.footer.links.table_of_contents') }}</a>
+                        <a href="{{ site_url('docs/getting-started') }}">{{ trans('site.layout.footer.links.getting_started') }}</a>
+                        <a href="{{ site_url('docs/directives') }}">{{ trans('site.layout.footer.links.directives') }}</a>
+                        <a href="{{ site_url('docs/status') }}">{{ trans('site.layout.footer.links.limitations') }}</a>
+                    </div>
+                    <div>
+                        <span>{{ trans('site.layout.footer.sections.practice') }}</span>
+                        <a href="{{ site_url('components') }}">{{ trans('site.layout.footer.links.components') }}</a>
+                        <a href="{{ site_url('examples') }}">{{ trans('site.layout.footer.links.examples') }}</a>
+                        <a href="{{ site_url('roster') }}">{{ trans('site.layout.footer.links.roster') }}</a>
+                        <a href="{{ site_url('about') }}">{{ trans('site.layout.footer.links.about') }}</a>
+                    </div>
+                    <div>
+                        <span>{{ trans('site.layout.footer.sections.legal') }}</span>
+                        <a href="{{ site_url('privacy') }}">{{ trans('site.layout.footer.links.privacy') }}</a>
+                        <a href="{{ site_url('terms') }}">{{ trans('site.layout.footer.links.terms') }}</a>
+                    </div>
+                </div>
+                <div class="footer-bottom-row" style="grid-column: 1 / -1;">
+                    <small class="footer-copy">{{ trans('site.layout.footer.copyright') }}</small>
+                    <div class="footer-languages">
+                        <svg class="lang-icon" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <a #foreach="site_languages() as language" #key="language['locale']" href="{{ language['url'] }}" data-language-link="true" lang="{{ language['locale'] }}" hreflang="{{ language['locale'] }}" aria-current="{{ language['current'] ? 'page' : 'false' }}">{{ language['label'] }}</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    @endblock
+</template>
+
+<link rel="stylesheet" href="/static/saola/demo-site.css">

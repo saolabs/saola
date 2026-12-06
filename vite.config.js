@@ -62,7 +62,6 @@ function saolaAssets({ context, root }) {
         },
     };
 }
-const useLocalSaolaClient = process.env.SAOLA_LOCAL_CLIENT === 'true';
 const devHost = process.env.VITE_DEV_HOST || '127.0.0.1';
 const hmrHost = process.env.VITE_HMR_HOST || '127.0.0.1';
 const devPort = Number(process.env.VITE_DEV_PORT || 5173);
@@ -78,6 +77,10 @@ export default defineConfig({
             input: [
                 `resources/js/saola/app.${context}.js`,  // Entry SINH RA bởi builder
                 `resources/css/app.css`,      // Tailwind v4 entry → static/saola/{ctx}/css/app.css
+                ...(context === 'admin' ? [
+                    'resources/saola/admin/themes/classic/assets/css/admin.css',
+                    'resources/saola/admin/themes/material/assets/css/admin.css',
+                ] : []),
             ],
             // Full-reload the browser on PHP changes. `refresh: true` only covers
             // Livewire/View-Components; add app/** so editing Controllers/Models
@@ -94,9 +97,6 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            ...(useLocalSaolaClient ? {
-                '@saolabs/client': path.resolve(__dirname, '../client/dist/index.js'),
-            } : {}),
             // Source directories (for IDE and Vite dev) — trỏ CÂY SOURCE, là chỗ
             // hand-write duy nhất. Alias gốc theo context → '@web/app' (service/helper,
             // import trong <script setup> của .sao), '@web/assets' (asset import-by-JS
@@ -113,17 +113,6 @@ export default defineConfig({
             '@compiled': path.resolve(__dirname, 'resources/js/saola'),
             '@views': path.resolve(__dirname, `resources/js/saola/${context}`),
         }
-    },
-    // Local client is rebuilt before every dev run. Vite's dependency cache is
-    // keyed mainly by config/lockfile, so without force it can keep serving an
-    // older prebundle even though ../client/dist changed underneath it.
-    // In local mode `tsc --watch` (npm:dev:client) rewrites ../client/dist on
-    // every edit, so exclude it from prebundling: Vite then serves the aliased
-    // file directly and hot-reloads when it changes instead of serving a stale
-    // prebundle.
-    optimizeDeps: {
-        force: useLocalSaolaClient,
-        ...(useLocalSaolaClient ? { exclude: ['@saolabs/client'] } : {}),
     },
     publicDir: false,
     build: {
@@ -181,10 +170,5 @@ export default defineConfig({
             // trông y như form submit không bị preventDefault.
             ignored: ['**/storage/**'],
         },
-        // The local client lives outside this project root (../client/dist).
-        // Allow Vite to read+watch it so tsc --watch rebuilds hot-reload.
-        ...(useLocalSaolaClient ? {
-            fs: { allow: [path.resolve(__dirname, '..')] },
-        } : {}),
     },
 });

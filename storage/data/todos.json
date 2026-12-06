@@ -1,5 +1,5 @@
 {
-    "nextId": 32,
+    "nextId": 52,
     "todos": [
         {
             "id": 1,
@@ -10,6 +10,21 @@
             "id": 2,
             "text": "Create a image about UFO",
             "completed": false
+        },
+        {
+            "id": 33,
+            "text": "Todo persistence E2E 1794393907421",
+            "completed": true
+        },
+        {
+            "id": 34,
+            "text": "Todo persistence E2E 1794394130508",
+            "completed": true
+        },
+        {
+            "id": 35,
+            "text": "Todo persistence E2E 1794397546624",
+            "completed": true
         }
     ]
 }

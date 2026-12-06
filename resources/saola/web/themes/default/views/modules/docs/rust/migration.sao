@@ -1,0 +1,51 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs", { docsTrack: 'rust' })
+    @section('meta:title', trans('docs.rust.migration.meta.title'))
+    @section('meta:description', trans('docs.rust.migration.meta.description'))
+    @section('meta:keywords', trans('docs.rust.migration.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>06</span> {{ trans('docs.rust.migration.hero.kicker') }}</p>
+                <h1>{{ trans('docs.rust.migration.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.rust.migration.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>PARITY</span> {{ trans('docs.rust.migration.s1.kicker') }}</p>
+            <h2>{{ trans('docs.rust.migration.s1.title') }}</h2>
+            <p>{!! trans('docs.rust.migration.s1.desc') !!}</p>
+
+            <div class="directive-table">
+                <div><div class="dt-key"><code>bcrypt ($2y$)</code></div><span>{!! trans('docs.rust.migration.s1.items.password') !!}</span><b>auth</b></div>
+                <div><div class="dt-key"><code>personal_access_tokens</code></div><span>{!! trans('docs.rust.migration.s1.items.tokens') !!}</span><b>sanctum</b></div>
+                <div><div class="dt-key"><code>scope_key SHA-256</code></div><span>{!! trans('docs.rust.migration.s1.items.rbac') !!}</span><b>4 tables</b></div>
+                <div><div class="dt-key"><code>UUID v7 &amp; Legacy ID</code></div><span>{!! trans('docs.rust.migration.s1.items.uuid') !!}</span><b>PostgreSQL</b></div>
+            </div>
+
+            <p class="kicker"><span>CHECKLIST</span> {{ trans('docs.rust.migration.s2.kicker') }}</p>
+            <h2>{{ trans('docs.rust.migration.s2.title') }}</h2>
+            <p>{!! trans('docs.rust.migration.s2.desc') !!}</p>
+
+            <ul class="check-list">
+                <li>{{ trans('docs.rust.migration.s2.c1') }}</li>
+                <li>{{ trans('docs.rust.migration.s2.c2') }}</li>
+                <li>{{ trans('docs.rust.migration.s2.c3') }}</li>
+                <li>{{ trans('docs.rust.migration.s2.c4') }}</li>
+            </ul>
+
+            <div class="ov-note">
+                {!! trans('docs.rust.migration.s2.note') !!}
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/sao-file') }}">
+            <div><span>{{ trans('docs.rust.migration.next.label') }}</span><strong>{{ trans('docs.rust.migration.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.rust.migration.next.button') }}</span>
+        </a>
+    @endblock
+</template>

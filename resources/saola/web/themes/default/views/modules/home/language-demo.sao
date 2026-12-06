@@ -1,0 +1,39 @@
+@vars(dictionaryBase: string = '')
+@await
+@states({draft: '', notice: ''}: {draft: string; notice: string})
+
+<template>
+    @extends(__layout__ + 'lab')
+    @block('main')
+        <h1 id="language-title">{{ __('language_demo.title') }}</h1>
+        <p>{{ __('language_demo.description') }}</p>
+        <div>
+            <button id="language-en" type="button" @click(switchLanguage('en'))>{{ trans('site.languages.en') }}</button>
+            <button id="language-vi" type="button" @click(switchLanguage('vi'))>{{ trans('site.languages.vi') }}</button>
+        </div>
+        <p id="language-save">{{ __('save') }}</p>
+        <p>{{ __('auth.keep_login') }}</p>
+        <label for="language-draft">{{ __('language_demo.draft') }}</label>
+        <input id="language-draft" type="text" @bind(draft)>
+        <button id="language-clear" type="button" @click(clearDraft())>{{ __('language_demo.clear') }}</button>
+        <p #if="notice !== ''" role="alert">{{ text(notice) }}</p>
+    @endblock
+</template>
+
+<script setup lang="ts">
+    function clearDraft() { setDraft(''); setNotice(''); }
+
+    async function switchLanguage(locale: string) {
+        setNotice('');
+        try {
+            const changed = await App.Helper.changeLanguage(locale, async (code: string) => {
+                const response = await fetch(dictionaryBase + encodeURIComponent(code), {credentials: 'same-origin', headers: {Accept: 'application/json'}});
+                if (!response.ok) throw new Error('Dictionary request failed');
+                return response.json();
+            }, () => draft === '');
+            if (!changed && draft !== '') setNotice('language_demo.blocked');
+        } catch {
+            setNotice('language_demo.failed');
+        }
+    }
+</script>

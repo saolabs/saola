@@ -1,0 +1,229 @@
+@props({
+    uid: '',
+    record: null
+})
+
+@states({
+    editing: false,
+    base: null,
+    busy: false,
+    note: '',
+    fName: '',
+    fEmail: '',
+    fGender: 'other',
+    fBirthdate: ''
+})
+
+<template>
+    <article @class({'rs-row', 'rs-row--edit': editing, 'rs-row--gone': record === null})>
+        @if(editing)
+            {{-- Bị người khác XOÁ khi đang sửa: parent giữ hàng lại, record = null --}}
+            <div #if="record === null" class="rs-alert rs-alert--danger">
+                <strong>{{ trans('site.roster_page.item.alert_deleted_title') }}</strong>
+                <p>{{ trans('site.roster_page.item.alert_deleted_desc') }}</p>
+                <div class="rs-alert-actions">
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-primary" @click(recreate())>{{ trans('site.roster_page.item.btn_recreate') }}</button>
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-plain" @click(cancelEdit())>{{ trans('site.roster_page.item.btn_discard') }}</button>
+                </div>
+            </div>
+            <div #elseif="base !== null && record['updated_at'] !== base['updated_at']" class="rs-alert">
+                {{-- Bị người khác SỬA khi đang sửa: version lệch so với lúc mở form --}}
+                <strong>{{ trans('site.roster_page.item.alert_modified_title') }}</strong>
+                <p>{{ trans('site.roster_page.item.alert_modified_desc') }}</p>
+                <ul class="rs-diff">
+                    <li #if="record['name'] !== base['name']">
+                        <span class="rs-diff-key">name</span>
+                        <span class="rs-diff-theirs"><em>{{ trans('site.roster_page.item.theirs') }}</em><b>{{ record['name'] }}</b></span>
+                        <span class="rs-diff-mine"><em>{{ trans('site.roster_page.item.mine') }}</em><b>{{ fName }}</b></span>
+                    </li>
+                    <li #if="record['email'] !== base['email']">
+                        <span class="rs-diff-key">email</span>
+                        <span class="rs-diff-theirs"><em>{{ trans('site.roster_page.item.theirs') }}</em><b>{{ record['email'] }}</b></span>
+                        <span class="rs-diff-mine"><em>{{ trans('site.roster_page.item.mine') }}</em><b>{{ fEmail }}</b></span>
+                    </li>
+                    <li #if="record['gender'] !== base['gender']">
+                        <span class="rs-diff-key">gender</span>
+                        <span class="rs-diff-theirs"><em>{{ trans('site.roster_page.item.theirs') }}</em><b>{{ record['gender'] }}</b></span>
+                        <span class="rs-diff-mine"><em>{{ trans('site.roster_page.item.mine') }}</em><b>{{ fGender }}</b></span>
+                    </li>
+                    <li #if="record['birthdate'] !== base['birthdate']">
+                        <span class="rs-diff-key">birthdate</span>
+                        <span class="rs-diff-theirs"><em>{{ trans('site.roster_page.item.theirs') }}</em><b>{{ record['birthdate'] }}</b></span>
+                        <span class="rs-diff-mine"><em>{{ trans('site.roster_page.item.mine') }}</em><b>{{ fBirthdate }}</b></span>
+                    </li>
+                </ul>
+                <div class="rs-alert-actions">
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-ghost" @click(takeTheirs())>{{ trans('site.roster_page.item.btn_take_theirs') }}</button>
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-primary" @click(keepMine())>{{ trans('site.roster_page.item.btn_keep_mine') }}</button>
+                </div>
+            </div>
+
+            <form class="rs-edit-form" @submit(save(event))>
+                <div class="rs-edit-grid">
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.item.field_name') }}</span>
+                        <input type="text" placeholder="{{ trans('site.roster_page.item.field_name') }}" @bind(fName)>
+                    </label>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.item.field_email') }}</span>
+                        <input type="email" placeholder="{{ trans('site.roster_page.item.field_email') }}" @bind(fEmail)>
+                    </label>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.item.field_gender') }}</span>
+                        <select @bind(fGender)>
+                            <option value="male">male</option>
+                            <option value="female">female</option>
+                            <option value="other">other</option>
+                        </select>
+                    </label>
+                    <label class="rs-field">
+                        <span>{{ trans('site.roster_page.item.field_birthdate') }}</span>
+                        <input type="date" @bind(fBirthdate)>
+                    </label>
+                </div>
+                <div class="rs-edit-foot">
+                    <span #if="base !== null" class="rs-ver">base v{{ base['updated_at'] }}</span>
+                    <span class="rs-spacer"></span>
+                    {{-- Bản ghi đã biến mất thì Lưu chỉ ăn 404 — chỉ còn đường tạo lại
+                         hoặc bỏ nháp, hai nút đó nằm trong khối cảnh báo phía trên. --}}
+                    <button #if="record !== null" type="button" class="rs-btn rs-btn-sm rs-btn-plain" @click(cancelEdit())>{{ trans('site.roster_page.item.btn_cancel') }}</button>
+                    <button #if="record !== null" type="submit" class="rs-btn rs-btn-sm rs-btn-primary" @disabled(busy)>{{ trans('site.roster_page.item.btn_save') }}</button>
+                </div>
+            </form>
+        @else
+            <div #if="record === null" class="rs-row-view">
+                <span class="rs-avatar rs-avatar--gone"></span>
+                <div class="rs-row-id">
+                    <strong>{{ trans('site.roster_page.item.record_deleted') }}</strong>
+                    <span>{{ trans('site.roster_page.item.record_deleted_note') }}</span>
+                </div>
+            </div>
+            <div #else class="rs-row-view">
+                <span @class({'rs-avatar', 'rs-avatar--f': record['gender'] === 'female', 'rs-avatar--m': record['gender'] === 'male'})></span>
+                <div class="rs-row-id">
+                    <strong>{{ record['name'] }}</strong>
+                    <span>{{ record['email'] }}</span>
+                </div>
+                <div class="rs-row-meta">
+                    <span class="rs-tag rs-tag--brand">{{ record['gender'] }}</span>
+                    <span class="rs-tag">{{ record['birthdate'] }}</span>
+                    <span class="rs-ver">v{{ record['updated_at'] }}</span>
+                </div>
+                <div class="rs-row-actions">
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-ghost" @click(beginEdit())>{{ trans('site.roster_page.item.btn_edit') }}</button>
+                    <button type="button" class="rs-btn rs-btn-sm rs-btn-danger" @click(remove())>{{ trans('site.roster_page.item.btn_delete') }}</button>
+                </div>
+            </div>
+        @endif
+
+        <p #if="note !== ''" class="rs-note">{{ note }}</p>
+    </article>
+</template>
+
+<script setup lang="ts">
+    import { errorMessage, httpStatus } from '@web/app/services/Errors';
+    const API = '/api/roster';
+
+    /** Mở form: chụp lại bản server đang cầm làm mốc so sánh (base). */
+    function beginEdit() {
+        if (!record) return;
+        setBase(record);
+        setFName(record.name);
+        setFEmail(record.email);
+        setFGender(record.gender);
+        setFBirthdate(record.birthdate);
+        setNote('');
+        setEditing(true);
+        App.Event.emit('roster:editing', uid, true);
+    }
+
+    function cancelEdit() {
+        setEditing(false);
+        setBase(null);
+        setNote('');
+        App.Event.emit('roster:editing', uid, false);
+        App.Event.emit('roster:refresh');
+    }
+
+    /** Bỏ bản nháp, nạp lại nguyên bản của người kia. */
+    function takeTheirs() {
+        beginEdit();
+    }
+
+    /** Giữ nguyên form, chỉ dời mốc version để lần lưu tới không bị 409. */
+    function keepMine() {
+        setBase(record);
+        setNote(App.i18n.t('site.roster_page.item.overwrite_note'));
+    }
+
+    async function save(event: Event) {
+        event.preventDefault();
+        if (busy) return;
+        setBusy(true);
+        try {
+            const res = await App.Http.put(API + '/' + uid, {
+                name: fName,
+                email: fEmail,
+                gender: fGender,
+                birthdate: fBirthdate,
+                version: base ? base.updated_at : null
+            });
+            // Đẩy thẳng bản vừa lưu lên cha thay vì chờ vòng fetch kế tiếp —
+            // nếu không, hàng quay về chế độ xem với `record` cũ và loé lên
+            // dữ liệu lỗi thời (tệ nhất là bản của người kia sau khi hoà giải).
+            const saved = res.data.data;
+            setBase(saved);
+            setEditing(false);
+            setNote('');
+            App.Event.emit('roster:editing', uid, false);
+            App.Event.emit('roster:record', saved);
+        } catch (e) {
+            // 409/404: server đã đi trước ta. Kéo bản mới về, khối so sánh
+            // phía trên tự bật lên vì record.updated_at lệch base.
+            const code = httpStatus(e);
+            if (code === 409) {
+                setNote(App.i18n.t('site.roster_page.item.conflict_note'));
+                App.Event.emit('roster:refresh');
+            } else if (code === 404) {
+                setNote(App.i18n.t('site.roster_page.item.deleted_note'));
+                App.Event.emit('roster:refresh');
+            } else {
+                setNote(App.i18n.t('site.roster_page.item.save_failed') + errorMessage(e));
+            }
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function remove() {
+        try {
+            await App.Http.delete(API + '/' + uid);
+        } catch (e) {
+            setNote(App.i18n.t('site.roster_page.item.delete_failed') + errorMessage(e));
+        }
+        App.Event.emit('roster:refresh');
+    }
+
+    /** Bản ghi đã mất trên server — POST lại bản nháp thành user mới. */
+    async function recreate() {
+        setBusy(true);
+        try {
+            const res = await App.Http.post(API, {
+                name: fName,
+                email: fEmail,
+                gender: fGender,
+                birthdate: fBirthdate
+            });
+            setEditing(false);
+            setBase(null);
+            setNote('');
+            App.Event.emit('roster:editing', uid, false);
+            App.Event.emit('roster:record', res.data.data);
+            App.Event.emit('roster:refresh');
+        } catch (e) {
+            setNote(App.i18n.t('site.roster_page.item.recreate_failed') + errorMessage(e));
+        } finally {
+            setBusy(false);
+        }
+    }
+</script>

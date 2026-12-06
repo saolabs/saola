@@ -1,0 +1,87 @@
+@import(__component__ + 'code-window')
+<template>
+    @extends(__layout__ + "docs")
+    @section('meta:title', trans('docs.client_services.meta.title'))
+    @section('meta:description', trans('docs.client_services.meta.description'))
+    @section('meta:keywords', trans('docs.client_services.meta.keywords'))
+    @block('doc')
+        <header class="page-hero">
+            <div>
+                <p class="kicker"><span>08</span> {{ trans('docs.client_services.hero.kicker') }}</p>
+                <h1>{{ trans('docs.client_services.hero.title') }}</h1>
+            </div>
+            <div class="page-hero-aside">
+                <p>{!! trans('docs.client_services.hero.desc') !!}</p>
+            </div>
+        </header>
+
+        <div class="doc-body">
+            <p class="kicker"><span>{{ trans('docs.client_services.table.kicker_badge') }}</span> {{ trans('docs.client_services.table.kicker') }}</p>
+            <h2>{{ trans('docs.client_services.table.title') }}</h2>
+            <div class="directive-table">
+                <div><div class="dt-key"><code>App.Event</code></div><span>{!! trans('docs.client_services.table.event_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_comm') }}</b></div>
+                <div><div class="dt-key"><code>App.Store</code></div><span>{!! trans('docs.client_services.table.store_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_state') }}</b></div>
+                <div><div class="dt-key"><code>App.Storage</code></div><span>{!! trans('docs.client_services.table.storage_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_storage') }}</b></div>
+                <div><div class="dt-key"><code>App.Http</code></div><span>{!! trans('docs.client_services.table.http_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_net') }}</b></div>
+                <div><div class="dt-key"><code>App.API</code></div><span>{!! trans('docs.client_services.table.api_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_net') }}</b></div>
+                <div><div class="dt-key"><code>App.Router</code></div><span>{!! trans('docs.client_services.table.router_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_nav') }}</b></div>
+                <div><div class="dt-key"><code>App.View</code></div><span>{!! trans('docs.client_services.table.view_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_view') }}</b></div>
+                <div><div class="dt-key"><code>App.Registry</code></div><span>{!! trans('docs.client_services.table.registry_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_view') }}</b></div>
+                <div><div class="dt-key"><code>App.Head</code></div><span>{!! trans('docs.client_services.table.head_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_doc') }}</b></div>
+                <div><div class="dt-key"><code>App.Marker</code></div><span>{!! trans('docs.client_services.table.marker_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_hydrate') }}</b></div>
+                <div><div class="dt-key"><code>App.Helper</code></div><span>{!! trans('docs.client_services.table.helper_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_util') }}</b></div>
+                <div><div class="dt-key"><code>App.Logger</code></div><span>{!! trans('docs.client_services.table.logger_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_util') }}</b></div>
+                <div><div class="dt-key"><code>App.Devtools</code></div><span>{!! trans('docs.client_services.table.devtools_desc') !!}</span><b>{{ trans('docs.client_services.table.cat_util') }}</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.client_services.section2.kicker_badge') }}</span> {{ trans('docs.client_services.section2.kicker') }}</p>
+            <h2>{!! trans('docs.client_services.section2.title') !!}</h2>
+            <p>{!! trans('docs.client_services.section2.desc') !!}</p>
+            <code-window label="TS" title="modules/roster/index.sao — &lt;script setup&gt;" lang="js">
+@verbatim
+let off = [];
+
+function mounted() {
+    off = [
+        App.Event.on('roster:editing', (uid, on) => { /* … */ }),
+        App.Event.on('roster:refresh', () => load()),
+    ];
+}
+
+function destroyed() {
+    off.forEach(dispose => dispose());
+    off = [];
+}
+@endverbatim
+            </code-window>
+            <div class="ov-note">
+                {!! trans('docs.client_services.section2.note') !!}
+            </div>
+
+            <p class="ov-sub">{{ trans('docs.client_services.comparison.title') }}</p>
+            <div class="directive-table">
+                <div><div class="dt-key">{{ trans('docs.client_services.comparison.item1_key') }}</div><span>{!! trans('docs.client_services.comparison.item1_val') !!}</span><b>state</b></div>
+                <div><div class="dt-key">{{ trans('docs.client_services.comparison.item2_key') }}</div><span>{!! trans('docs.client_services.comparison.item2_val') !!}</span><b>store</b></div>
+                <div><div class="dt-key">{{ trans('docs.client_services.comparison.item3_key') }}</div><span>{!! trans('docs.client_services.comparison.item3_val') !!}</span><b>storage</b></div>
+                <div><div class="dt-key">{{ trans('docs.client_services.comparison.item4_key') }}</div><span>{!! trans('docs.client_services.comparison.item4_val') !!}</span><b>event</b></div>
+            </div>
+
+            <p class="kicker"><span>{{ trans('docs.client_services.internal.kicker_badge') }}</span> {{ trans('docs.client_services.internal.kicker') }}</p>
+            <h2>{{ trans('docs.client_services.internal.title') }}</h2>
+            <p>{{ trans('docs.client_services.internal.desc') }}</p>
+            <div class="tag-cloud">
+                <span class="tag">{!! trans('docs.client_services.internal.asset') !!}</span>
+                <span class="tag">{!! trans('docs.client_services.internal.block') !!}</span>
+                <span class="tag">{!! trans('docs.client_services.internal.section') !!}</span>
+                <span class="tag">{!! trans('docs.client_services.internal.dom') !!}</span>
+                <span class="tag">{!! trans('docs.client_services.internal.foreach') !!}</span>
+                <span class="tag">{!! trans('docs.client_services.internal.element') !!}</span>
+            </div>
+        </div>
+
+        <a class="doc-next" href="{{ site_url('docs/build') }}">
+            <div><span>{{ trans('docs.client_services.next.label') }}</span><strong>{{ trans('docs.client_services.next.title') }}</strong></div>
+            <span class="button button-primary">{{ trans('docs.client_services.next.button') }}</span>
+        </a>
+    @endblock
+</template>
