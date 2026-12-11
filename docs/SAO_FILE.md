@@ -95,6 +95,8 @@ Component nhỏ vẫn có thể viết không cần script hay wrapper:
 Khai báo `@...` trong setup phải ở cấp ngoài cùng, không nằm trong method,
 vòng lặp hay điều kiện. Khai báo đầu vào trước biểu thức sử dụng nó. JavaScript
 `import` và `import type` giữ nguyên cú pháp; `@importView` dành cho view `.sao`.
+
+> Dự án dùng compiler Rust: nạp view bằng `@use(path as Name)`, import JS/TS bằng `@import({ a } from '…')`, và có thể bỏ ngoặc ở khai báo đầu file. Xem `docs/SAO_DECLARATION_STANDARD_2026-12-11.md` (ecosystem).
 Không khai báo cùng một biến ở cả setup lẫn ngoài setup.
 
 `@states({...}: {...})` hữu ích khi cần khai báo nhiều state cùng lúc.
