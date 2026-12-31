@@ -80,7 +80,7 @@ saola-project/
 │
 ├── resources/
 │   ├── saola/                     # AUTHORED: Nơi duy nhất con người viết code frontend
-│   │   ├── _app/                  # LOGIC DÙNG CHUNG TOÀN HỆ THỐNG
+│   │   ├── _common/               # LOGIC DÙNG CHUNG TOÀN HỆ THỐNG
 │   │   │   ├── bootstrap.ts       # export default defineBundle({...}) - providers, services chung
 │   │   │   ├── providers/
 │   │   │   ├── services/
@@ -105,7 +105,7 @@ saola-project/
 │   │
 │   ├── js/
 │   │   └── saola/                 # GENERATED 100%: TypeScript sinh ra từ .sao (đã gitignore)
-│   │       ├── app.web.js         # Entry point sinh tự động: gộp _app + web/app + registry
+│   │       ├── app.web.js         # Entry point sinh tự động: gộp _common + web/app + registry
 │   │       ├── views.ts           # Combined view registry
 │   │       └── web/               # Registry & compiled views của Web context
 │   │
@@ -270,7 +270,7 @@ class ModuleServiceProvider extends CoreServiceProvider
             @exec($__env->startSection($__ONE_COMPONENT_REGISTRY__['code-window'].'_3'))
 @verbatim
 resources/saola/
-├── _app/                          # LOGIC DÙNG CHUNG CỦA TOÀN BỘ ỨNG DỤNG
+├── _common/                       # LOGIC DÙNG CHUNG CỦA TOÀN BỘ ỨNG DỤNG
 │   ├── bootstrap.ts               # Khai báo bundle chung cho mọi context: defineBundle({...})
 │   ├── providers/                 # Client service providers chung
 │   ├── services/                  # Các service client dùng chung (Http, Event, Storage...)
@@ -337,7 +337,7 @@ export default defineBundle({
 @endverbatim
 @exec($__env->stopSection())
 @exec($__code_window__4_content = $__env->yieldContent($__ONE_COMPONENT_REGISTRY__['code-window'].'_4'))
-@include($__component__ . 'code-window', ['label' => "TYPESCRIPT", 'title' => "resources/saola/_app/bootstrap.ts", 'lang' => "typescript", '__ONE_CHILDREN_CONTENT__' => $__code_window__4_content])
+@include($__component__ . 'code-window', ['label' => "TYPESCRIPT", 'title' => "resources/saola/_common/bootstrap.ts", 'lang' => "typescript", '__ONE_CHILDREN_CONTENT__' => $__code_window__4_content])
 @endMarker('component', 'sdoc-2c5')
 
             <p @class([$__VIEW_ID__ . '-sdoc-2e28_', 'ov-sub'])>{{ trans('docs.architecture.s4.view_path_sub') }}</p>

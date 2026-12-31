@@ -53,7 +53,7 @@ User admin đăng ký trực tiếp `menu()`, `list()` và `form()` trên module
 app/Modules/User/
   Models/ Repositories/ Services/ Policies/ Http/
 resources/saola/
-  _app/                       helper dùng chung
+  _common/                    helper dùng chung
   web/themes/default/views/   source web, gồm profile
   admin/app/                  bootstrap host + bundle được publish
   admin/themes/classic/       source theme được publish

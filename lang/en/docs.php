@@ -2656,7 +2656,7 @@ return array (
       array (
         'kicker' => 'Directory Layout',
         'title' => 'Standard layout of a Saola Rust project',
-        'desc' => 'The authored frontend tree <code>resources/saola/</code> and path aliases (<code>@</code> / <code>@sao/_app</code> for <code>_app</code>, <code>@web</code>, <code>@admin</code>, <code>@app</code> per context) stay identical to PHP:',
+        'desc' => 'The authored frontend tree <code>resources/saola/</code> and path aliases (<code>@common</code> for <code>_common</code>, <code>@web</code>, <code>@admin</code>, <code>@app</code> per context) stay identical to PHP:',
       ),
       's2' => 
       array (

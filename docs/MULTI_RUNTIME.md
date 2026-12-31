@@ -99,7 +99,7 @@ rust-saoc view-ssr resources/saola/web/themes/default/views/modules/home/index.s
   > resources/views/web/modules/home/index.html
 ```
 
-Cây thư mục nguồn giao diện `resources/saola/` và quy ước alias (`@` / `@sao/_app` cho lớp hệ thống dùng chung `_app`, `@<context>` như `@web`, `@admin`, `@app` cho từng context) giữ nguyên hoàn toàn như trên bản PHP.
+Cây thư mục nguồn giao diện `resources/saola/` và quy ước alias (`@common` cho lớp hệ thống dùng chung `_common`, `@<context>` như `@web`, `@admin`, `@app` cho từng context) giữ nguyên hoàn toàn như trên bản PHP.
 
 ---
 

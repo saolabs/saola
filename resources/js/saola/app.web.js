@@ -1,16 +1,16 @@
 /**
  * ĐƯỢC SINH TỰ ĐỘNG bởi @saolabs/builder — đừng sửa file này.
- * Sinh lúc: 2026-12-06T10:05:40.466Z
+ * Sinh lúc: 2026-12-31T05:38:39.378Z
  *
  * Muốn thêm provider / service / helper thì sửa:
- *   resources/saola/_app/bootstrap.ts     (mọi context)
+ *   resources/saola/_common/bootstrap.ts     (mọi context)
  *   resources/saola/web/app/bootstrap.ts     (riêng web)
  */
 
 import * as SaolaRuntime from '@saolabs/client';
 import { app, App, mergeBundles, bootBundles } from '@saolabs/client';
 import registry from './web/registry.js';
-import sharedBundle from '@sao/_app/bootstrap';
+import sharedBundle from '@sao/_common/bootstrap';
 import contextBundle from '@sao/web/app/bootstrap';
 
 const container = app();

@@ -14,7 +14,7 @@
     "paths": {
       "@/*": ["resources/js/*"],
       "@sao/*": ["resources/saola/*"],
-      "@app/*": ["resources/saola/_app/*"],
+      "@common/*": ["resources/saola/_common/*"],
       "@web/*": ["resources/saola/web/*"],
       "@admin/*": ["resources/saola/admin/*"],
       "@mobile/*": ["resources/saola/mobile/*"]

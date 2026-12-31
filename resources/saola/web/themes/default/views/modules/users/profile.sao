@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-    import { submitUserForm } from '@app/UserForms';
+    import { submitUserForm } from '@common/UserForms';
     async function save(event: Event) {
         if (busy) { event.preventDefault(); return; }
         setBusy(true); setError('');

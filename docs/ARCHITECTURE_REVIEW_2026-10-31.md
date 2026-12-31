@@ -132,7 +132,7 @@ Nếu đích của project là admin package dùng chung, bước tiếp theo ph
 - Source `.sao` và helper authored nằm trong `resources/saola`; generated Blade/JS do builder sinh.
 - App không sửa compiler/vendor/runtime để né lỗi view.
 - Base view web từ `configureViews()` khớp namespace compiler; admin dùng base `admin` riêng.
-- Registry và bundle tách context; helper dùng chung nằm ở `_app` thay vì chép logic giữa theme/context.
+- Registry và bundle tách context; helper dùng chung nằm ở `_common` thay vì chép logic giữa theme/context.
 - Source compiler đi qua parser/emitter chung; builder không dùng các converter Blade legacy trong core làm đường compile chính của starter.
 
 ## 5. Thứ tự xử lý đề nghị

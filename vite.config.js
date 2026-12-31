@@ -104,7 +104,7 @@ export default defineConfig({
             // '@web/views'. PHẢI khớp "paths" trong tsconfig.json.
             '@': path.resolve(__dirname, 'resources/js'),
             '@sao': path.resolve(__dirname, 'resources/saola'),
-            '@app': path.resolve(__dirname, 'resources/saola/_app'),
+            '@common': path.resolve(__dirname, 'resources/saola/_common'),
             '@web': path.resolve(__dirname, 'resources/saola/web'),
             '@admin': path.resolve(__dirname, 'resources/saola/admin'),
             '@mobile': path.resolve(__dirname, 'resources/saola/mobile'),

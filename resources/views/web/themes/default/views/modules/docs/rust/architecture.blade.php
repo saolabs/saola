@@ -35,7 +35,7 @@
 │       └── models.rs            # Model ánh xạ bảng (UUID v7, UTC)
 ├── resources/
 │   ├── saola/                   # AUTHORED: giống 100% cấu trúc PHP
-│   │   ├── _app/                # Hệ thống dùng chung (@ / @sao/_app)
+│   │   ├── _common/             # Hệ thống dùng chung (@common)
 │   │   ├── web/                 # Context web (@web)
 │   │   └── admin/               # Context admin (@admin)
 │   ├── js/saola/                # GENERATED: TypeScript từ rust-saoc view-file

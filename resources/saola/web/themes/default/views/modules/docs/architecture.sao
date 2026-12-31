@@ -79,7 +79,7 @@ saola-project/
 │
 ├── resources/
 │   ├── saola/                     # AUTHORED: Nơi duy nhất con người viết code frontend
-│   │   ├── _app/                  # LOGIC DÙNG CHUNG TOÀN HỆ THỐNG
+│   │   ├── _common/               # LOGIC DÙNG CHUNG TOÀN HỆ THỐNG
 │   │   │   ├── bootstrap.ts       # export default defineBundle({...}) - providers, services chung
 │   │   │   ├── providers/
 │   │   │   ├── services/
@@ -104,7 +104,7 @@ saola-project/
 │   │
 │   ├── js/
 │   │   └── saola/                 # GENERATED 100%: TypeScript sinh ra từ .sao (đã gitignore)
-│   │       ├── app.web.js         # Entry point sinh tự động: gộp _app + web/app + registry
+│   │       ├── app.web.js         # Entry point sinh tự động: gộp _common + web/app + registry
 │   │       ├── views.ts           # Combined view registry
 │   │       └── web/               # Registry & compiled views của Web context
 │   │
@@ -257,7 +257,7 @@ class ModuleServiceProvider extends CoreServiceProvider
             <code-window label="DIRECTORY" :title="trans('docs.architecture.s4.cw_title')" lang="none">
 @verbatim
 resources/saola/
-├── _app/                          # LOGIC DÙNG CHUNG CỦA TOÀN BỘ ỨNG DỤNG
+├── _common/                       # LOGIC DÙNG CHUNG CỦA TOÀN BỘ ỨNG DỤNG
 │   ├── bootstrap.ts               # Khai báo bundle chung cho mọi context: defineBundle({...})
 │   ├── providers/                 # Client service providers chung
 │   ├── services/                  # Các service client dùng chung (Http, Event, Storage...)
@@ -301,7 +301,7 @@ themes/                            # GÓI THEME ĐỘC LẬP (Không đụng và
             <p class="ov-sub">{{ trans('docs.architecture.s4.bundle_sub') }}</p>
             <p>{!! trans('docs.architecture.s4.bundle_desc') !!}</p>
 
-            <code-window label="TYPESCRIPT" title="resources/saola/_app/bootstrap.ts" lang="typescript">
+            <code-window label="TYPESCRIPT" title="resources/saola/_common/bootstrap.ts" lang="typescript">
 @verbatim
 import { defineBundle } from '@saolabs/client';
 

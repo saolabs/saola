@@ -2654,7 +2654,7 @@ return array (
       array (
         'kicker' => 'Cấu trúc thư mục',
         'title' => 'Bố cục chuẩn của một dự án Saola Rust',
-        'desc' => 'Cây nguồn frontend <code>resources/saola/</code> và quy ước alias (<code>@</code> / <code>@sao/_app</code> cho <code>_app</code>, <code>@web</code>, <code>@admin</code>, <code>@app</code> cho từng context) giữ nguyên như bản PHP:',
+        'desc' => 'Cây nguồn frontend <code>resources/saola/</code> và quy ước alias (<code>@common</code> cho <code>_common</code>, <code>@web</code>, <code>@admin</code>, <code>@app</code> cho từng context) giữ nguyên như bản PHP:',
       ),
       's2' => 
       array (
